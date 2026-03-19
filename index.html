@@ -665,6 +665,46 @@ footer p{color:var(--text2);font-size:0.78rem}
 .las-content{font-size:0.83rem;color:var(--text2);line-height:1.7}
 .las-loading{display:flex;align-items:center;gap:0.6rem;color:var(--text2);font-size:0.82rem}
 
+
+/* ═══════════════════════════════════════════
+   LATEX EDITOR — GeoGebra-style
+═══════════════════════════════════════════ */
+.latex-editor-wrap{border:1.5px solid rgba(240,180,41,0.2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.02);transition:border-color 0.2s}
+.latex-editor-wrap:focus-within{border-color:rgba(240,180,41,0.45);box-shadow:0 0 0 3px rgba(240,180,41,0.06)}
+
+/* Toolbar */
+.le-toolbar{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px;background:rgba(255,255,255,0.025);border-bottom:1px solid rgba(255,255,255,0.06);align-items:center}
+.le-toolbar-sep{width:1px;height:22px;background:rgba(255,255,255,0.08);margin:0 4px;flex-shrink:0}
+.le-tab-row{display:flex;gap:2px;padding:4px 8px;background:rgba(255,255,255,0.015);border-bottom:1px solid rgba(255,255,255,0.05);flex-wrap:wrap}
+.le-tab{background:none;border:1px solid transparent;color:var(--text2);padding:2px 10px;border-radius:6px;font-size:0.73rem;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;transition:all 0.18s;white-space:nowrap}
+.le-tab:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.le-tab.active{background:rgba(240,180,41,0.1);border-color:rgba(240,180,41,0.25);color:var(--gold)}
+
+/* Symbol buttons */
+.le-sym-grid{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px;background:rgba(255,255,255,0.015);border-bottom:1px solid rgba(255,255,255,0.05);min-height:42px}
+.le-sym{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;padding:3px 7px;min-width:34px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;position:relative;flex-shrink:0}
+.le-sym:hover{background:rgba(240,180,41,0.1);border-color:rgba(240,180,41,0.3);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,0.2)}
+.le-sym:active{transform:translateY(0)}
+.le-sym-label{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text);line-height:1}
+.le-sym[data-display]::after{content:attr(data-display)}
+.le-sym-tooltip{position:absolute;bottom:calc(100% + 6px);right:50%;transform:translateX(50%);background:rgba(10,13,25,0.95);border:1px solid rgba(255,255,255,0.1);color:var(--text);font-size:0.68rem;padding:3px 7px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.15s;font-family:'IBM Plex Sans Arabic',sans-serif;z-index:100}
+.le-sym:hover .le-sym-tooltip{opacity:1}
+
+/* Textarea */
+.le-textarea{width:100%;background:transparent;border:none;outline:none;padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:0.88rem;color:var(--text);resize:vertical;min-height:80px;line-height:1.7;direction:ltr;text-align:left}
+.le-textarea::placeholder{color:var(--text3);font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;text-align:right;font-size:0.82rem}
+
+/* Preview */
+.le-preview{padding:10px 14px;background:rgba(255,255,255,0.01);border-top:1px solid rgba(255,255,255,0.05);min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.le-preview-label{font-size:0.65rem;color:var(--text3);font-weight:700;letter-spacing:0.8px;font-family:'JetBrains Mono',monospace;flex-shrink:0;white-space:nowrap}
+.le-preview-math{color:var(--text);font-size:1rem;flex:1;min-width:0;word-break:break-word}
+.le-preview-empty{color:var(--text3);font-size:0.78rem;font-style:italic}
+
+/* Quick-insert toolbar top row */
+.le-quick-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;color:var(--text2);padding:3px 9px;height:28px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:0.72rem;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;transition:all 0.15s;white-space:nowrap;flex-shrink:0}
+.le-quick-btn:hover{background:rgba(240,180,41,0.08);border-color:rgba(240,180,41,0.25);color:var(--gold)}
+.le-quick-btn .le-quick-icon{font-family:'JetBrains Mono',monospace;font-size:0.8rem}
+
 </style>
 </head>
 <body>
@@ -2638,11 +2678,51 @@ async function renderAdminSection(section) {
           <div class="form-field"><label>النوع</label><select class="form-select" id="q-type" onchange="adminToggleQType()"><option value="mcq">اختيار متعدد</option><option value="number">إجابة رقمية</option></select></div>
           <div class="form-field"><label>الصعوبة</label><select class="form-select" id="q-diff2"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div>
         </div>
-        <div class="form-field"><label>نص السؤال (LaTeX مدعوم)</label><textarea class="form-textarea" id="q-text" placeholder="اكتب السؤال... مثال: احسب \\(\\lim_{x\\to 0}\\frac{\\sin x}{x}\\)"></textarea></div>
+        <div class="form-field">
+          <label style="margin-bottom:0.5rem;display:block">نص السؤال <span style="color:var(--gold);font-size:0.72rem;font-family:JetBrains Mono,monospace">LaTeX</span></label>
+          <div class="latex-editor-wrap" id="le-wrap-qtext">
+            <!-- Quick-insert top row -->
+            <div class="le-toolbar" id="le-quick-qtext">
+              <button class="le-quick-btn" onclick="leInsert('q-text','\\(','\\)')"><span class="le-quick-icon">∫</span> إدراج معادلة</button>
+              <button class="le-quick-btn" onclick="leInsert('q-text','\\[','\\]')"><span class="le-quick-icon">∑</span> معادلة مستقلة</button>
+              <div class="le-toolbar-sep"></div>
+              <button class="le-quick-btn" onclick="leInsert('q-text','\\frac{','}{}')">x/y كسر</button>
+              <button class="le-quick-btn" onclick="leInsert('q-text','\\sqrt{','}')">√ جذر</button>
+              <button class="le-quick-btn" onclick="leInsert('q-text','^{','}')">xⁿ أس</button>
+              <button class="le-quick-btn" onclick="leInsert('q-text','_{','}')">xₙ تحت</button>
+              <div class="le-toolbar-sep"></div>
+              <button class="le-quick-btn" onclick="leWrapSelection('q-text')">⚡ لفّ التحديد</button>
+              <button class="le-quick-btn" onclick="leClear('q-text')" style="margin-right:auto;color:var(--red)">✕ مسح</button>
+            </div>
+            <!-- Symbol tabs -->
+            <div class="le-tab-row" id="le-tabs-qtext">
+              <button class="le-tab active" onclick="leShowTab('qtext','calc',this)">تفاضل وتكامل</button>
+              <button class="le-tab" onclick="leShowTab('qtext','algebra',this)">جبر</button>
+              <button class="le-tab" onclick="leShowTab('qtext','trig',this)">مثلثات</button>
+              <button class="le-tab" onclick="leShowTab('qtext','greek',this)">يوناني</button>
+              <button class="le-tab" onclick="leShowTab('qtext','sets',this)">مجموعات</button>
+              <button class="le-tab" onclick="leShowTab('qtext','misc',this)">متفرقات</button>
+            </div>
+            <!-- Symbol grids (one per tab) -->
+            <div class="le-sym-grid" id="le-grid-qtext-calc"></div>
+            <div class="le-sym-grid" id="le-grid-qtext-algebra" style="display:none"></div>
+            <div class="le-sym-grid" id="le-grid-qtext-trig" style="display:none"></div>
+            <div class="le-sym-grid" id="le-grid-qtext-greek" style="display:none"></div>
+            <div class="le-sym-grid" id="le-grid-qtext-sets" style="display:none"></div>
+            <div class="le-sym-grid" id="le-grid-qtext-misc" style="display:none"></div>
+            <!-- Textarea -->
+            <textarea class="le-textarea" id="q-text" placeholder="اكتب نص السؤال هنا... مثال: احسب \(\lim_{x\to 0}\frac{\sin x}{x}\)" oninput="lePreview('q-text','le-preview-qtext')" rows="3"></textarea>
+            <!-- Live preview -->
+            <div class="le-preview">
+              <span class="le-preview-label">PREVIEW</span>
+              <span class="le-preview-math" id="le-preview-qtext"><span class="le-preview-empty">ستظهر المعادلة هنا...</span></span>
+            </div>
+          </div>
+        </div>
         <div id="q-mcq-sec">
           <div class="form-field"><label>الخيارات (اضغط "صحيح" على الإجابة الصحيحة)</label>
             <div class="opts-builder">
-              ${[0,1,2,3].map(i=>`<div class="opt-row"><input class="form-input" id="qopt-${i}" placeholder="الخيار ${['أ','ب','ج','د'][i]}"/><button class="opt-correct-btn${i===0?' selected':''}" id="qcorr-${i}" onclick="adminSetCorrect(${i})">✓ صحيح</button></div>`).join('')}
+              ${[0,1,2,3].map(i=>`<div class="opt-row" style="flex-wrap:wrap;gap:0.4rem"><div style="display:flex;gap:0.4rem;flex:1;min-width:0"><input class="form-input" id="qopt-${i}" placeholder="الخيار ${['أ','ب','ج','د'][i]}" oninput="lePreviewOpt(${i})" style="flex:1"/><button type="button" onclick="leInsert('qopt-${i}','\\\\(','\\\\)')" style="flex-shrink:0;background:rgba(240,180,41,0.07);border:1px solid rgba(240,180,41,0.18);color:var(--gold);width:30px;height:36px;border-radius:8px;cursor:pointer;font-family:JetBrains Mono,monospace;font-size:0.8rem" title="إدراج معادلة">∫</button></div><button class="opt-correct-btn${i===0?' selected':''}" id="qcorr-${i}" onclick="adminSetCorrect(${i})">✓ صحيح</button><div id="opt-prev-${i}" style="width:100%;font-size:0.78rem;color:var(--text2);padding:2px 4px;min-height:18px;font-family:JetBrains Mono,monospace"></div></div>`).join('')}
             </div>
           </div>
         </div>
@@ -2650,8 +2730,38 @@ async function renderAdminSection(section) {
           <div class="form-field"><label>الإجابة الصحيحة</label><input class="form-input" id="q-answer" placeholder="مثال: 3 أو 1/2 أو 0.5"/></div>
         </div>
         <div class="form-row">
-          <div class="form-field"><label>التلميح</label><input class="form-input" id="q-hint2" placeholder="تلميح للطالب..."/></div>
-          <div class="form-field"><label>الشرح التفصيلي</label><input class="form-input" id="q-explain2" placeholder="الشرح بعد الإجابة..."/></div>
+          <div class="form-field">
+            <label style="margin-bottom:0.4rem;display:block">التلميح <span style="color:var(--text3);font-size:0.7rem">LaTeX مدعوم</span></label>
+            <div class="latex-editor-wrap" id="le-wrap-hint">
+              <div class="le-toolbar" style="padding:4px 6px;gap:2px">
+                <button class="le-quick-btn" onclick="leInsert('q-hint2','\\(','\\)')" style="font-size:0.68rem;height:24px;padding:2px 7px">∫ معادلة</button>
+                <button class="le-quick-btn" onclick="leInsert('q-hint2','\\frac{','}{}')">x/y</button>
+                <button class="le-quick-btn" onclick="leInsert('q-hint2','\\sqrt{','}')">√</button>
+                <button class="le-quick-btn" onclick="leInsert('q-hint2','^{','}')">xⁿ</button>
+              </div>
+              <textarea class="le-textarea" id="q-hint2" placeholder="تلميح للطالب..." oninput="lePreview('q-hint2','le-preview-hint')" rows="2" style="min-height:50px"></textarea>
+              <div class="le-preview" style="padding:6px 12px;min-height:34px">
+                <span class="le-preview-label">PRV</span>
+                <span class="le-preview-math" id="le-preview-hint"><span class="le-preview-empty">معاينة</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label style="margin-bottom:0.4rem;display:block">الشرح التفصيلي <span style="color:var(--text3);font-size:0.7rem">LaTeX مدعوم</span></label>
+            <div class="latex-editor-wrap" id="le-wrap-explain">
+              <div class="le-toolbar" style="padding:4px 6px;gap:2px">
+                <button class="le-quick-btn" onclick="leInsert('q-explain2','\\(','\\)')" style="font-size:0.68rem;height:24px;padding:2px 7px">∫ معادلة</button>
+                <button class="le-quick-btn" onclick="leInsert('q-explain2','\\frac{','}{}')">x/y</button>
+                <button class="le-quick-btn" onclick="leInsert('q-explain2','\\sqrt{','}')">√</button>
+                <button class="le-quick-btn" onclick="leInsert('q-explain2','^{','}')">xⁿ</button>
+              </div>
+              <textarea class="le-textarea" id="q-explain2" placeholder="الشرح بعد الإجابة..." oninput="lePreview('q-explain2','le-preview-explain')" rows="2" style="min-height:50px"></textarea>
+              <div class="le-preview" style="padding:6px 12px;min-height:34px">
+                <span class="le-preview-label">PRV</span>
+                <span class="le-preview-math" id="le-preview-explain"><span class="le-preview-empty">معاينة</span></span>
+              </div>
+            </div>
+          </div>
         </div>
         <button class="btn-gold" onclick="adminAddQuestion()">➕ إضافة التمرين</button>
       </div>
@@ -2670,6 +2780,8 @@ async function renderAdminSection(section) {
     adminLoadLessonsForQ();
     adminSelectedCategory = 'application';
     if(units.length){ const first=document.querySelector('#q-unit-tabs .admin-tab-btn'); if(first){first.classList.add('active'); adminFilterQ(units[0].id,first);} }
+    // Initialize LaTeX editors
+    setTimeout(leInitEditors, 50);
   }
 
   else if(section==='users') {
@@ -2870,6 +2982,8 @@ window.adminAddQuestion = async function() {
 
     showAdminMsg('q-msg','تم إضافة التمرين ✅','success');
     document.getElementById('q-text').value=''; document.getElementById('q-hint2').value=''; document.getElementById('q-explain2').value='';
+    // Reset previews
+    ['le-preview-qtext','le-preview-hint','le-preview-explain'].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML='<span class="le-preview-empty">ستظهر المعادلة هنا...</span>'; });
     [0,1,2,3].forEach(i=>{ const e=document.getElementById('qopt-'+i); if(e) e.value=''; });
     if(document.getElementById('q-answer')) document.getElementById('q-answer').value='';
     await loadUnits();
@@ -3537,6 +3651,277 @@ updateNavUser();
 
 const obs = new IntersectionObserver(entries => entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('v'); }),{threshold:0.08});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ═══════════════════════════════════════════════════════
+//  LATEX EDITOR SYSTEM
+// ═══════════════════════════════════════════════════════
+
+const LE_SYMBOLS = {
+  calc: [
+    { tex: '\\int',          display: '∫',       tip: 'تكامل' },
+    { tex: '\\int_{a}^{b}', display: '∫ₐᵇ',    tip: 'تكامل محدود' },
+    { tex: '\\lim_{x \\to }',display: 'lim',    tip: 'نهاية' },
+    { tex: '\\lim_{x \\to 0}',display:'lim₀',   tip: 'نهاية عند 0' },
+    { tex: '\\lim_{x \\to +\\infty}',display:'lim∞', tip: 'نهاية عند +∞' },
+    { tex: '\\frac{d}{dx}', display: 'd/dx',    tip: 'مشتقة' },
+    { tex: "f'(x)",         display: "f'",       tip: 'مشتقة f' },
+    { tex: "f''(x)",        display: "f''",      tip: 'مشتقة ثانية' },
+    { tex: '\\sum_{i=1}^{n}',display:'Σ',       tip: 'مجموع' },
+    { tex: '\\prod_{i=1}^{n}',display:'Π',      tip: 'جداء' },
+    { tex: '\\infty',       display: '∞',        tip: 'لانهاية' },
+    { tex: '\\to',          display: '→',        tip: 'يتجه نحو' },
+    { tex: '\\frac{}{}',    display: 'x/y',      tip: 'كسر' },
+    { tex: '\\sqrt{}',      display: '√',        tip: 'جذر تربيعي' },
+    { tex: '\\sqrt[3]{}',   display: '∛',        tip: 'جذر تكعيبي' },
+    { tex: '^{}',           display: 'xⁿ',       tip: 'أس' },
+    { tex: '_{}',           display: 'xₙ',       tip: 'مؤشر سفلي' },
+    { tex: '\\ln',          display: 'ln',        tip: 'لوغاريتم طبيعي' },
+    { tex: '\\log',         display: 'log',       tip: 'لوغاريتم' },
+    { tex: 'e^{}',          display: 'eˣ',        tip: 'أسي طبيعي' },
+  ],
+  algebra: [
+    { tex: '\\leq',         display: '≤',        tip: 'أصغر أو يساوي' },
+    { tex: '\\geq',         display: '≥',        tip: 'أكبر أو يساوي' },
+    { tex: '\\neq',         display: '≠',        tip: 'لا يساوي' },
+    { tex: '\\approx',      display: '≈',        tip: 'يقارب' },
+    { tex: '\\equiv',       display: '≡',        tip: 'مكافئ' },
+    { tex: '\\pm',          display: '±',        tip: 'زائد أو ناقص' },
+    { tex: '\\times',       display: '×',        tip: 'ضرب' },
+    { tex: '\\div',         display: '÷',        tip: 'قسمة' },
+    { tex: '\\cdot',        display: '·',        tip: 'نقطة ضرب' },
+    { tex: '|x|',           display: '|x|',      tip: 'قيمة مطلقة' },
+    { tex: '\\left|\\right|',display:'|.|',      tip: 'قيمة مطلقة كبيرة' },
+    { tex: 'x^{2}',         display: 'x²',       tip: 'مربع' },
+    { tex: 'x^{3}',         display: 'x³',       tip: 'مكعب' },
+    { tex: '\\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}', display:'abc',tip:'صيغة الحل العام' },
+    { tex: '\\Delta',       display: 'Δ',        tip: 'المميز' },
+    { tex: '\\begin{cases}  \\\\  \\end{cases}', display:'{}',tip:'نظام معادلات' },
+    { tex: '\\overline{}',  display: 'x̄',       tip: 'متوسط / مرافق' },
+    { tex: '\\vec{}',       display: 'v⃗',       tip: 'متجه' },
+  ],
+  trig: [
+    { tex: '\\sin',         display: 'sin',       tip: 'جيب' },
+    { tex: '\\cos',         display: 'cos',       tip: 'جيب تمام' },
+    { tex: '\\tan',         display: 'tan',       tip: 'ظل' },
+    { tex: '\\sin^{-1}',    display: 'sin⁻¹',    tip: 'جيب عكسي' },
+    { tex: '\\cos^{-1}',    display: 'cos⁻¹',    tip: 'جيب تمام عكسي' },
+    { tex: '\\tan^{-1}',    display: 'tan⁻¹',    tip: 'ظل عكسي' },
+    { tex: '\\pi',          display: 'π',         tip: 'باي' },
+    { tex: '\\frac{\\pi}{2}',display:'π/2',      tip: 'نصف باي' },
+    { tex: '\\frac{\\pi}{3}',display:'π/3',      tip: 'ثلث باي' },
+    { tex: '\\frac{\\pi}{4}',display:'π/4',      tip: 'ربع باي' },
+    { tex: '\\frac{\\pi}{6}',display:'π/6',      tip: 'سدس باي' },
+    { tex: '\\sin^2 x + \\cos^2 x = 1', display:'sin²+cos²',tip:'معادلة أساسية' },
+    { tex: '\\frac{\\pi}{180}', display:'°→rad', tip: 'درجة لراديان' },
+    { tex: '\\text{rad}',   display: 'rad',       tip: 'راديان' },
+    { tex: '\\sinh',        display: 'sinh',      tip: 'جيب زائدي' },
+    { tex: '\\cosh',        display: 'cosh',      tip: 'جيب تمام زائدي' },
+  ],
+  greek: [
+    { tex: '\\alpha',       display: 'α',         tip: 'ألفا' },
+    { tex: '\\beta',        display: 'β',         tip: 'بيتا' },
+    { tex: '\\gamma',       display: 'γ',         tip: 'غاما' },
+    { tex: '\\Gamma',       display: 'Γ',         tip: 'غاما كبير' },
+    { tex: '\\delta',       display: 'δ',         tip: 'دلتا' },
+    { tex: '\\Delta',       display: 'Δ',         tip: 'دلتا كبير' },
+    { tex: '\\epsilon',     display: 'ε',         tip: 'إبسيلون' },
+    { tex: '\\varepsilon',  display: 'ε̇',        tip: 'إبسيلون (بديل)' },
+    { tex: '\\zeta',        display: 'ζ',         tip: 'زيتا' },
+    { tex: '\\eta',         display: 'η',         tip: 'إيتا' },
+    { tex: '\\theta',       display: 'θ',         tip: 'ثيتا' },
+    { tex: '\\Theta',       display: 'Θ',         tip: 'ثيتا كبير' },
+    { tex: '\\lambda',      display: 'λ',         tip: 'لامدا' },
+    { tex: '\\mu',          display: 'μ',         tip: 'ميو' },
+    { tex: '\\nu',          display: 'ν',         tip: 'نيو' },
+    { tex: '\\xi',          display: 'ξ',         tip: 'كساي' },
+    { tex: '\\pi',          display: 'π',         tip: 'باي' },
+    { tex: '\\rho',         display: 'ρ',         tip: 'رو' },
+    { tex: '\\sigma',       display: 'σ',         tip: 'سيغما' },
+    { tex: '\\Sigma',       display: 'Σ',         tip: 'سيغما كبير' },
+    { tex: '\\tau',         display: 'τ',         tip: 'تاو' },
+    { tex: '\\phi',         display: 'φ',         tip: 'فاي' },
+    { tex: '\\Phi',         display: 'Φ',         tip: 'فاي كبير' },
+    { tex: '\\omega',       display: 'ω',         tip: 'أوميغا' },
+    { tex: '\\Omega',       display: 'Ω',         tip: 'أوميغا كبير' },
+  ],
+  sets: [
+    { tex: '\\mathbb{R}',   display: 'ℝ',         tip: 'الأعداد الحقيقية' },
+    { tex: '\\mathbb{Z}',   display: 'ℤ',         tip: 'الأعداد الصحيحة' },
+    { tex: '\\mathbb{N}',   display: 'ℕ',         tip: 'الأعداد الطبيعية' },
+    { tex: '\\mathbb{Q}',   display: 'ℚ',         tip: 'الأعداد النسبية' },
+    { tex: '\\mathbb{C}',   display: 'ℂ',         tip: 'الأعداد المركبة' },
+    { tex: '\\in',          display: '∈',         tip: 'ينتمي إلى' },
+    { tex: '\\notin',       display: '∉',         tip: 'لا ينتمي' },
+    { tex: '\\subset',      display: '⊂',         tip: 'جزء من' },
+    { tex: '\\subseteq',    display: '⊆',         tip: 'جزء أو يساوي' },
+    { tex: '\\cup',         display: '∪',         tip: 'اتحاد' },
+    { tex: '\\cap',         display: '∩',         tip: 'تقاطع' },
+    { tex: '\\emptyset',    display: '∅',         tip: 'مجموعة فارغة' },
+    { tex: '\\forall',      display: '∀',         tip: 'لكل' },
+    { tex: '\\exists',      display: '∃',         tip: 'يوجد' },
+    { tex: '[a,b]',         display: '[a,b]',     tip: 'مجال مغلق' },
+    { tex: ']a,b[',         display: ']a,b[',     tip: 'مجال مفتوح' },
+    { tex: '[a,+\\infty[',  display: '[a,+∞[',   tip: 'مجال نصف مغلق' },
+  ],
+  misc: [
+    { tex: '\\text{}',      display: 'abc',       tip: 'نص عادي داخل معادلة' },
+    { tex: '\\quad',        display: '⇥',         tip: 'مسافة كبيرة' },
+    { tex: '\\cdots',       display: '⋯',         tip: 'نقاط أفقية' },
+    { tex: '\\vdots',       display: '⋮',         tip: 'نقاط عمودية' },
+    { tex: '\\therefore',   display: '∴',         tip: 'إذن' },
+    { tex: '\\because',     display: '∵',         tip: 'لأن' },
+    { tex: '\\Rightarrow',  display: '⇒',         tip: 'يستلزم' },
+    { tex: '\\Leftrightarrow',display:'⟺',       tip: 'إذا وفقط إذا' },
+    { tex: '\\not\\Rightarrow',display:'⇏',      tip: 'لا يستلزم' },
+    { tex: '\\binom{n}{k}', display: 'C(n,k)',    tip: 'توافيق' },
+    { tex: 'n!',            display: 'n!',         tip: 'عاملي' },
+    { tex: '\\begin{pmatrix}  &  \\\\  &  \\end{pmatrix}', display:'M', tip:'مصفوفة 2×2' },
+    { tex: '\\det',         display: 'det',        tip: 'محدد' },
+    { tex: '\\overrightarrow{AB}', display:'AB⃗',tip:'متجه AB' },
+    { tex: '\\|\\|',        display: '‖‖',        tip: 'معيار المتجه' },
+    { tex: '\\perp',        display: '⊥',         tip: 'عمودي على' },
+    { tex: '\\parallel',    display: '∥',         tip: 'موازٍ لـ' },
+    { tex: '\\angle',       display: '∠',         tip: 'زاوية' },
+    { tex: '\\widehat{ABC}',display:'∠̂',         tip: 'زاوية ABC' },
+  ]
+};
+
+// Track which editor is focused
+let leActiveEditor = 'q-text';
+
+// ─── Build symbol grids ───
+function leBuildGrids(editorId) {
+  Object.entries(LE_SYMBOLS).forEach(function([tab, syms]) {
+    var gridId = 'le-grid-' + editorId + '-' + tab;
+    var grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = '';
+    syms.forEach(function(s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'le-sym';
+      btn.title = s.tip;
+      btn.innerHTML = '<span class="le-sym-label">' + s.display + '</span><span class="le-sym-tooltip">' + s.tip + '</span>';
+      btn.onclick = function() { leInsertRaw(editorId, s.tex); };
+      grid.appendChild(btn);
+    });
+  });
+}
+
+// ─── Tab switching ───
+window.leShowTab = function(editorId, tab, btn) {
+  // Hide all grids for this editor
+  ['calc','algebra','trig','greek','sets','misc'].forEach(function(t) {
+    var g = document.getElementById('le-grid-' + editorId + '-' + t);
+    if (g) g.style.display = 'none';
+  });
+  // Show selected
+  var grid = document.getElementById('le-grid-' + editorId + '-' + tab);
+  if (grid) grid.style.display = 'flex';
+  // Update tab buttons
+  var tabRow = document.getElementById('le-tabs-' + editorId);
+  if (tabRow) tabRow.querySelectorAll('.le-tab').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  leActiveEditor = editorId.replace('qtext','q-text');
+};
+
+// ─── Insert at cursor ───
+window.leInsert = function(textareaId, before, after) {
+  var ta = document.getElementById(textareaId);
+  if (!ta) return;
+  var start = ta.selectionStart, end = ta.selectionEnd;
+  var sel = ta.value.substring(start, end);
+  var ins = before + (sel || '') + after;
+  ta.value = ta.value.substring(0, start) + ins + ta.value.substring(end);
+  // Move cursor inside the inserted text
+  var newPos = start + before.length + (sel ? sel.length : 0);
+  ta.setSelectionRange(newPos, newPos);
+  ta.focus();
+  ta.dispatchEvent(new Event('input'));
+};
+
+function leInsertRaw(textareaId, tex) {
+  var ta = document.getElementById(textareaId);
+  if (!ta) return;
+  var start = ta.selectionStart, end = ta.selectionEnd;
+  var sel = ta.value.substring(start, end);
+  // Wrap in \( \) if not already inside a math context
+  var before = ta.value.substring(0, start);
+  var inMath = (before.split('\\(').length > before.split('\\)').length) ||
+               (before.split('\\[').length > before.split('\\]').length);
+  var ins = inMath ? tex + ' ' : '\\(' + tex + (sel ? ' ' + sel : '') + '\\)';
+  ta.value = ta.value.substring(0, start) + ins + ta.value.substring(end);
+  ta.setSelectionRange(start + ins.length, start + ins.length);
+  ta.focus();
+  ta.dispatchEvent(new Event('input'));
+}
+
+// ─── Wrap selection in \( \) ───
+window.leWrapSelection = function(textareaId) {
+  var ta = document.getElementById(textareaId);
+  if (!ta) return;
+  var start = ta.selectionStart, end = ta.selectionEnd;
+  var sel = ta.value.substring(start, end);
+  if (!sel.trim()) { leInsert(textareaId, '\\(', '\\)'); return; }
+  ta.value = ta.value.substring(0, start) + '\\(' + sel + '\\)' + ta.value.substring(end);
+  ta.setSelectionRange(start, start + sel.length + 6);
+  ta.focus();
+  ta.dispatchEvent(new Event('input'));
+};
+
+// ─── Clear ───
+window.leClear = function(textareaId) {
+  var ta = document.getElementById(textareaId);
+  if (!ta) return;
+  if (ta.value && !confirm('مسح نص السؤال كاملاً؟')) return;
+  ta.value = '';
+  ta.dispatchEvent(new Event('input'));
+  ta.focus();
+};
+
+// ─── Live preview ───
+window.lePreview = function(textareaId, previewId) {
+  var ta = document.getElementById(textareaId);
+  var prev = document.getElementById(previewId);
+  if (!ta || !prev) return;
+  var val = ta.value.trim();
+  if (!val) {
+    prev.innerHTML = '<span class="le-preview-empty">ستظهر المعادلة هنا...</span>';
+    return;
+  }
+  prev.innerHTML = val;
+  if (window.MathJax) {
+    MathJax.typesetPromise([prev]).catch(function(){});
+  }
+};
+
+// ─── Initialize all editors when admin questions section loads ───
+window.lePreviewOpt = function(idx) {
+  var inp = document.getElementById('qopt-' + idx);
+  var prev = document.getElementById('opt-prev-' + idx);
+  if (!inp || !prev) return;
+  var val = inp.value.trim();
+  if (!val) { prev.innerHTML = ''; return; }
+  prev.innerHTML = val;
+  if (window.MathJax) MathJax.typesetPromise([prev]).catch(function(){});
+};
+
+window.leInitEditors = function() {
+  leBuildGrids('qtext');
+  // Focus tracking
+  var ta = document.getElementById('q-text');
+  if (ta) ta.addEventListener('focus', function() { leActiveEditor = 'q-text'; });
+};
+
+// ─── Keyboard shortcut: Ctrl+M → wrap in \( \) ───
+document.addEventListener('keydown', function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
+    e.preventDefault();
+    var focused = document.activeElement;
+    if (focused && focused.classList.contains('le-textarea')) {
+      leWrapSelection(focused.id);
+    }
+  }
+});
+
 </script>
-</body>
-</html>
