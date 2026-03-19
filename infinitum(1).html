@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Infinitum – تحدّى نفسك في الرياضيات</title>
+
+<!--
+  ╔══════════════════════════════════════════════════════╗
+  ║  INFINITUM – Open Source Math Platform               ║
+  ║  Before deploying, set your own Firebase config:     ║
+  ║                                                      ║
+  ║  const firebaseConfig = {                            ║
+  ║    apiKey: "YOUR_API_KEY",                           ║
+  ║    authDomain: "YOUR_PROJECT.firebaseapp.com",       ║
+  ║    projectId: "YOUR_PROJECT_ID",                     ║
+  ║    storageBucket: "YOUR_PROJECT.appspot.com",        ║
+  ║    messagingSenderId: "YOUR_SENDER_ID",              ║
+  ║    appId: "YOUR_APP_ID"                              ║
+  ║  };                                                  ║
+  ║                                                      ║
+  ║  Also set your Gemini API key in GEMINI_API_KEY.     ║
+  ╚══════════════════════════════════════════════════════╝
+-->
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Cairo:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], tags:'none' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea'] },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+:root {
+  --bg:#07090f;--bg2:#0e1118;--bg3:#141820;--bg4:#1a1f2e;
+  --gold:#f5c518;--gold2:#ffd700;--green:#00e676;--red:#ff4444;
+  --blue:#4fc3f7;--purple:#ce93d8;--orange:#ff9800;--teal:#26c6da;
+  --text:#eef2ff;--text2:#8892a4;--text3:#5a6478;
+  --border:rgba(245,197,24,0.12);--border2:rgba(255,255,255,0.06);
+  --radius:14px;--radius-lg:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:rgba(245,197,24,0.3);border-radius:3px}
+
+/* ── BG EFFECTS ── */
+.bg-noise{position:fixed;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(245,197,24,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,197,24,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(7,9,15,0.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:0.5rem;font-family:'Tajawal',sans-serif;font-size:1.35rem;font-weight:900;color:var(--gold);cursor:pointer;text-decoration:none}
+.nav-brand .inf-sym{font-size:1.5rem;animation:spin-slow 10s linear infinite;display:inline-block}
+.nav-center{display:flex;gap:0.3rem}
+.nav-tab{background:none;border:none;color:var(--text2);padding:0.4rem 0.9rem;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;display:flex;align-items:center;gap:0.4rem}
+.nav-tab:hover{color:var(--text);background:var(--bg3)}
+.nav-tab.active{color:var(--gold);background:rgba(245,197,24,0.08)}
+.nav-right{display:flex;align-items:center;gap:0.8rem}
+.elo-badge{display:flex;align-items:center;gap:0.4rem;background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.22);border-radius:8px;padding:0.28rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--gold);font-weight:700}
+.elo-badge .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+.rank-badge{padding:0.25rem 0.7rem;border-radius:6px;font-size:0.75rem;font-weight:700;font-family:'Tajawal',sans-serif}
+.rank-bronze{background:linear-gradient(135deg,#6d4c41,#a1887f);color:#fff}
+.rank-silver{background:linear-gradient(135deg,#546e7a,#90a4ae);color:#fff}
+.rank-gold{background:linear-gradient(135deg,#b8860b,var(--gold));color:#000}
+.rank-diamond{background:linear-gradient(135deg,#4fc3f7,#ce93d8);color:#000}
+.notif-btn{position:relative;background:none;border:1px solid var(--border2);color:var(--text2);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:1rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.notif-btn:hover{border-color:rgba(245,197,24,0.3);color:var(--gold)}
+.notif-dot{position:absolute;top:4px;right:4px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg);display:none}
+.notif-dot.show{display:block}
+
+/* ── PAGES ── */
+.page{position:relative;z-index:1;display:none;padding-top:62px;min-height:100vh}
+.page.active{display:block}
+
+/* ── HOME / HERO ── */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 3rem;min-height:calc(100vh - 62px)}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(245,197,24,0.07);border:1px solid rgba(245,197,24,0.2);border-radius:50px;padding:0.35rem 1.1rem;font-size:0.82rem;color:var(--gold);margin-bottom:2rem;animation:fadeIn 0.6s ease both}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.6rem,6.5vw,5rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem;animation:fadeUp 0.7s ease 0.1s both}
+.hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 40px rgba(245,197,24,0.35)}
+.hero p{font-size:clamp(0.93rem,2vw,1.12rem);color:var(--text2);max-width:540px;margin:0 auto 2.5rem;font-weight:300;animation:fadeUp 0.7s ease 0.2s both;line-height:1.9}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.3s both}
+
+/* ── BUTTONS ── */
+.btn-gold{background:var(--gold);color:#000;padding:0.8rem 1.8rem;border-radius:10px;font-size:0.95rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;box-shadow:0 0 28px rgba(245,197,24,0.2)}
+.btn-gold:hover{background:var(--gold2);box-shadow:0 0 45px rgba(245,197,24,0.4);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text);padding:0.8rem 1.8rem;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;border:1px solid var(--border2);cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.btn-ghost:hover{border-color:rgba(245,197,24,0.3);background:rgba(245,197,24,0.04)}
+.btn-sm{padding:0.45rem 1rem;font-size:0.82rem;border-radius:8px}
+.btn-danger{background:rgba(255,68,68,0.15);color:var(--red);border:1px solid rgba(255,68,68,0.25);padding:0.4rem 0.9rem;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.btn-danger:hover{background:rgba(255,68,68,0.25)}
+.btn-green{background:var(--green);color:#000;padding:0.6rem 1.5rem;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;border:none;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.btn-green:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* ── RANKS STRIP ── */
+.ranks-strip{display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;padding:1.5rem 1.5rem;animation:fadeUp 0.7s ease 0.5s both}
+.rank-pill{display:flex;align-items:center;gap:0.45rem;background:var(--bg2);border:1px solid var(--border2);border-radius:50px;padding:0.38rem 0.95rem;font-size:0.78rem;font-weight:600;transition:all 0.2s}
+.rank-pill:hover{border-color:rgba(245,197,24,0.3);transform:translateY(-2px)}
+
+/* ── ELO CARD ── */
+.elo-section{padding:2rem 1.5rem;max-width:860px;margin:0 auto}
+.elo-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center}
+.elo-number{font-family:'JetBrains Mono',monospace;font-size:3.8rem;font-weight:700;color:var(--gold);text-shadow:0 0 40px rgba(245,197,24,0.25);line-height:1;margin-bottom:1.2rem}
+.elo-bar-wrap{background:var(--bg3);border-radius:50px;height:10px;margin:0 auto 0.8rem;max-width:480px;overflow:hidden}
+.elo-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,#b8860b,var(--gold),var(--gold2));transition:width 1s ease;box-shadow:0 0 16px rgba(245,197,24,0.35)}
+.elo-range{display:flex;justify-content:space-between;max-width:480px;margin:0 auto;font-size:0.72rem;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.ranks-row{display:flex;justify-content:center;gap:0.5rem;margin-top:1.4rem;flex-wrap:wrap}
+.rank-item{text-align:center;padding:0.5rem 0.75rem;border-radius:10px;border:1px solid var(--border2);min-width:78px;transition:all 0.2s;cursor:default}
+.rank-item.active{border-color:rgba(245,197,24,0.4);background:rgba(245,197,24,0.06)}
+.rank-item .ri2{font-size:1.3rem;margin-bottom:0.2rem}
+.rank-item .rn{font-size:0.68rem;color:var(--text2)}
+.rank-item .re{font-size:0.62rem;font-family:'JetBrains Mono',monospace;color:var(--gold);margin-top:0.1rem}
+
+/* ── STATS PANEL ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0.9rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.3rem;text-align:center;transition:all 0.3s}
+.stat-card:hover{border-color:rgba(245,197,24,0.2);transform:translateY(-3px)}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:700;color:var(--gold);margin-bottom:0.25rem}
+.stat-lbl{color:var(--text2);font-size:0.8rem}
+
+/* ── SECTION WRAPPER ── */
+.section-wrap{padding:2rem 1.5rem;max-width:900px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:2rem}
+.section-label{display:inline-block;background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);color:var(--gold);font-size:0.76rem;font-weight:700;padding:0.28rem 0.9rem;border-radius:50px;margin-bottom:0.7rem;letter-spacing:1px}
+.section-head h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:0.4rem}
+.section-head p{color:var(--text2);font-size:0.9rem;font-weight:300}
+
+/* ── DUOLINGO-STYLE PATH ── */
+.learn-page{padding:62px 0 3rem}
+.learn-layout{display:grid;grid-template-columns:1fr 280px;gap:1.5rem;max-width:980px;margin:0 auto;padding:2rem 1.5rem}
+@media(max-width:768px){.learn-layout{grid-template-columns:1fr}.learn-sidebar{display:none}}
+
+.units-path{display:flex;flex-direction:column;gap:2.5rem}
+.unit-block{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);overflow:hidden;transition:all 0.3s}
+.unit-block:hover{border-color:rgba(245,197,24,0.2)}
+.unit-header{padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer;user-select:none}
+.unit-color{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.unit-info{flex:1}
+.unit-title{font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:0.2rem}
+.unit-sub{font-size:0.78rem;color:var(--text2)}
+.unit-progress{display:flex;align-items:center;gap:0.8rem;flex-shrink:0}
+.unit-pct{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--gold)}
+.unit-prog-bar{width:80px;height:7px;background:var(--bg3);border-radius:50px;overflow:hidden}
+.unit-prog-fill{height:100%;border-radius:50px;background:var(--gold);transition:width 0.5s}
+.unit-toggle{color:var(--text2);font-size:0.8rem;transition:transform 0.3s}
+.unit-block.expanded .unit-toggle{transform:rotate(180deg)}
+
+.lessons-path{padding:0 1.5rem 1.5rem;display:none;flex-direction:column;gap:0;position:relative}
+.unit-block.expanded .lessons-path{display:flex}
+.lessons-path::before{content:'';position:absolute;top:0;bottom:0;right:22px;width:2px;background:var(--border2)}
+
+.lesson-node{display:flex;align-items:center;gap:1rem;padding:0.7rem 0;cursor:pointer;position:relative}
+.lesson-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;border:2.5px solid var(--border2);background:var(--bg3);position:relative;z-index:1;transition:all 0.25s}
+.lesson-dot.done{background:var(--green);border-color:var(--green);color:#000}
+.lesson-dot.current{background:var(--gold);border-color:var(--gold);color:#000;box-shadow:0 0 20px rgba(245,197,24,0.4)}
+.lesson-dot.locked{opacity:0.4}
+.lesson-info{flex:1}
+.lesson-name{font-size:0.9rem;font-weight:600;margin-bottom:0.15rem}
+.lesson-meta{font-size:0.74rem;color:var(--text2);font-family:'JetBrains Mono',monospace}
+.lesson-xp{font-size:0.72rem;color:var(--gold);font-weight:700;font-family:'JetBrains Mono',monospace}
+
+/* ── SIDEBAR (learn page) ── */
+.learn-sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:78px;align-self:start}
+.sidebar-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.2rem}
+.sidebar-title{font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text2);margin-bottom:0.9rem;display:flex;align-items:center;gap:0.4rem}
+.streak-display{text-align:center}
+.streak-num{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:700;color:var(--orange);margin-bottom:0.1rem}
+.streak-label{font-size:0.75rem;color:var(--text2)}
+.daily-goal{display:flex;flex-direction:column;gap:0.6rem}
+.goal-bar{background:var(--bg3);border-radius:50px;height:8px;overflow:hidden}
+.goal-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green),#69f0ae);transition:width 0.5s}
+.goal-text{font-size:0.75rem;color:var(--text2);display:flex;justify-content:space-between}
+.lives-row{display:flex;gap:0.4rem;justify-content:center;margin-top:0.5rem}
+.heart{font-size:1.4rem;transition:all 0.3s}
+.heart.lost{filter:grayscale(1);opacity:0.3}
+
+/* ── GAME ARENA ── */
+.exercise-arena{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.arena-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border2);background:var(--bg3)}
+.arena-meta{display:flex;align-items:center;gap:0.8rem}
+.chapter-tag{background:rgba(79,195,247,0.1);border:1px solid rgba(79,195,247,0.2);color:var(--blue);padding:0.22rem 0.7rem;border-radius:6px;font-size:0.76rem;font-weight:600}
+.diff-tag{padding:0.22rem 0.7rem;border-radius:6px;font-size:0.76rem;font-weight:700}
+.diff-easy{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);color:var(--green)}
+.diff-medium{background:rgba(245,197,24,0.1);border:1px solid rgba(245,197,24,0.2);color:var(--gold)}
+.diff-hard{background:rgba(255,68,68,0.1);border:1px solid rgba(255,68,68,0.2);color:var(--red)}
+.timer-box{display:flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.95rem;font-weight:700;color:var(--gold)}
+
+.arena-body{padding:1.8rem 1.5rem}
+.q-number{font-size:0.76rem;color:var(--text2);margin-bottom:0.7rem;font-family:'JetBrains Mono',monospace}
+.q-text{font-size:1.1rem;font-weight:600;line-height:1.9;margin-bottom:1.8rem;color:var(--text)}
+
+/* Progress bar for lesson */
+.lesson-progress-bar{height:8px;background:var(--bg3);position:relative}
+.lesson-progress-fill{height:100%;background:var(--green);transition:width 0.4s ease}
+
+.mcq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-bottom:1.3rem}
+.mcq-opt{background:var(--bg3);border:1.5px solid var(--border2);border-radius:12px;padding:0.85rem 1.1rem;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;gap:0.7rem;font-size:0.92rem;font-weight:500}
+.mcq-opt:hover:not(.selected):not(.correct):not(.wrong){border-color:rgba(245,197,24,0.4);background:rgba(245,197,24,0.04);transform:translateX(-3px)}
+.mcq-opt.selected{border-color:var(--gold);background:rgba(245,197,24,0.08);color:var(--gold)}
+.mcq-opt.correct{border-color:var(--green);background:rgba(0,230,118,0.08);color:var(--green)}
+.mcq-opt.wrong{border-color:var(--red);background:rgba(255,68,68,0.08);color:var(--red)}
+.opt-letter{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;flex-shrink:0}
+
+.num-input{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:12px;padding:0.9rem 1.1rem;font-size:1.05rem;font-weight:600;color:var(--text);font-family:'JetBrains Mono',monospace;outline:none;transition:border-color 0.2s;text-align:center;margin-bottom:1.3rem}
+.num-input:focus{border-color:rgba(245,197,24,0.5)}
+.num-input.correct{border-color:var(--green);color:var(--green)}
+.num-input.wrong{border-color:var(--red);color:var(--red)}
+
+.arena-footer{padding:1rem 1.5rem;border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;background:var(--bg3)}
+.hint-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:0.45rem 0.9rem;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.hint-btn:hover{border-color:rgba(245,197,24,0.3);color:var(--gold)}
+.submit-btn{background:var(--gold);color:#000;padding:0.6rem 1.6rem;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;border:none;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.next-btn{background:var(--green);color:#000;padding:0.6rem 1.6rem;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;border:none;font-family:'Cairo',sans-serif;transition:all 0.2s;display:none}
+.next-btn:hover{filter:brightness(1.1)}
+
+.hint-box{margin:0 1.5rem 0.9rem;background:rgba(79,195,247,0.05);border:1px solid rgba(79,195,247,0.15);border-radius:12px;padding:0.8rem 1.1rem;font-size:0.85rem;color:var(--blue);display:none;line-height:1.8}
+.feedback-bar{padding:0.9rem 1.5rem;display:none;align-items:center;gap:0.7rem;font-weight:600;font-size:0.9rem}
+.feedback-bar.correct{background:rgba(0,230,118,0.08);border-top:1px solid rgba(0,230,118,0.15);color:var(--green);display:flex}
+.feedback-bar.wrong{background:rgba(255,68,68,0.08);border-top:1px solid rgba(255,68,68,0.15);color:var(--red);display:flex}
+.elo-change{font-family:'JetBrains Mono',monospace;font-size:0.82rem;margin-right:auto;opacity:0.8}
+
+/* ── AI BOX ── */
+.ai-box{margin:0 1.5rem 0.9rem;border-radius:var(--radius);overflow:hidden;display:none}
+.ai-box.visible{display:block}
+.ai-box-header{display:flex;align-items:center;gap:0.5rem;padding:0.7rem 1.1rem;background:linear-gradient(135deg,rgba(206,147,216,0.12),rgba(79,195,247,0.08));border:1px solid rgba(206,147,216,0.2);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
+.ai-box-header .ai-label{font-size:0.78rem;font-weight:700;color:var(--purple);letter-spacing:0.4px}
+.ai-badge{margin-right:auto;background:rgba(206,147,216,0.15);border:1px solid rgba(206,147,216,0.3);color:var(--purple);font-size:0.65rem;font-weight:700;padding:0.12rem 0.55rem;border-radius:50px}
+.ai-box-body{background:rgba(206,147,216,0.04);border:1px solid rgba(206,147,216,0.15);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1rem 1.1rem}
+.ai-loading{display:flex;align-items:center;gap:0.7rem;color:var(--text2);font-size:0.85rem}
+.ai-dots{display:flex;gap:4px}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:ai-bounce 1.2s infinite}
+.ai-dot:nth-child(2){animation-delay:0.2s}
+.ai-dot:nth-child(3){animation-delay:0.4s}
+@keyframes ai-bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}
+.ai-content{font-size:0.87rem;line-height:1.9;color:var(--text)}
+.ai-section-title{font-weight:700;color:var(--purple);font-size:0.8rem;margin-bottom:0.25rem;margin-top:0.7rem}
+.ai-section-body{color:var(--text2);font-size:0.85rem}
+
+/* ── FRIENDS PAGE ── */
+.friends-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;max-width:980px;margin:0 auto;padding:2rem 1.5rem}
+@media(max-width:720px){.friends-layout{grid-template-columns:1fr}}
+
+.friends-list{display:flex;flex-direction:column;gap:0.7rem}
+.friend-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:all 0.2s}
+.friend-card:hover{border-color:rgba(245,197,24,0.2)}
+.friend-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.95rem;color:#000;flex-shrink:0;font-family:'Tajawal',sans-serif}
+.friend-info{flex:1;min-width:0}
+.friend-name{font-weight:700;font-size:0.92rem;margin-bottom:0.2rem}
+.friend-elo{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--gold)}
+.friend-status{font-size:0.72rem;color:var(--text2)}
+.friend-actions{display:flex;gap:0.5rem;flex-shrink:0}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 6px var(--green)}
+.offline-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0}
+
+.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-bottom:0.8rem;position:relative;overflow:hidden}
+.comp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange))}
+.comp-title{font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem;margin-bottom:0.4rem}
+.comp-meta{font-size:0.76rem;color:var(--text2);margin-bottom:0.8rem;display:flex;gap:0.8rem}
+.comp-leaderboard{display:flex;flex-direction:column;gap:0.4rem}
+.comp-row{display:flex;align-items:center;gap:0.7rem;padding:0.4rem 0.6rem;border-radius:8px;font-size:0.82rem}
+.comp-row.mine{background:rgba(245,197,24,0.07);border:1px solid rgba(245,197,24,0.15)}
+.comp-rank-num{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text2);width:20px;text-align:center}
+.comp-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:#000;flex-shrink:0}
+.comp-name{flex:1;font-weight:600}
+.comp-score{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--gold)}
+
+/* ── CHAT ── */
+.chat-page{padding:62px 0 0;height:100vh;display:none;flex-direction:column}
+.chat-page.active{display:flex}
+.chat-layout{display:grid;grid-template-columns:280px 1fr;flex:1;overflow:hidden}
+@media(max-width:680px){.chat-layout{grid-template-columns:1fr}}
+.chat-sidebar{background:var(--bg2);border-left:1px solid var(--border2);overflow-y:auto;padding:1rem}
+.chat-sidebar-title{font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text2);margin-bottom:0.8rem;padding:0 0.3rem}
+.chat-friend-item{display:flex;align-items:center;gap:0.7rem;padding:0.7rem 0.8rem;border-radius:10px;cursor:pointer;transition:all 0.2s;margin-bottom:0.3rem}
+.chat-friend-item:hover,.chat-friend-item.active-chat{background:var(--bg3)}
+.chat-friend-item.active-chat{border:1px solid rgba(245,197,24,0.2)}
+.chat-friend-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#000;flex-shrink:0}
+.chat-friend-name{font-size:0.85rem;font-weight:600;margin-bottom:0.1rem}
+.chat-last-msg{font-size:0.72rem;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.chat-main{display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.chat-topbar{padding:0.9rem 1.2rem;border-bottom:1px solid var(--border2);background:var(--bg2);display:flex;align-items:center;gap:0.8rem}
+.chat-messages{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:0.8rem}
+.chat-msg{display:flex;gap:0.7rem;max-width:75%}
+.chat-msg.mine{align-self:flex-end;flex-direction:row-reverse}
+.msg-bubble{padding:0.65rem 0.95rem;border-radius:14px;font-size:0.88rem;line-height:1.6}
+.chat-msg:not(.mine) .msg-bubble{background:var(--bg3);border:1px solid var(--border2);border-radius:14px 14px 14px 2px}
+.chat-msg.mine .msg-bubble{background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.2);border-radius:14px 14px 2px 14px;color:var(--text)}
+.msg-time{font-size:0.65rem;color:var(--text2);align-self:flex-end;flex-shrink:0}
+.chat-input-bar{padding:0.9rem 1.2rem;border-top:1px solid var(--border2);background:var(--bg2);display:flex;gap:0.7rem}
+.chat-input{flex:1;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:0.7rem 1rem;font-size:0.9rem;color:var(--text);font-family:'Cairo',sans-serif;outline:none;transition:border-color 0.2s}
+.chat-input:focus{border-color:rgba(245,197,24,0.4)}
+.chat-send-btn{background:var(--gold);color:#000;border:none;border-radius:10px;padding:0 1.1rem;cursor:pointer;font-size:1rem;transition:all 0.2s}
+.chat-send-btn:hover{background:var(--gold2)}
+.chat-empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.8rem;color:var(--text2)}
+.chat-empty-icon{font-size:3rem;opacity:0.3}
+
+/* ── LEADERBOARD ── */
+.lb-row{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:0.9rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:all 0.2s;margin-bottom:0.6rem}
+.lb-row:hover{border-color:rgba(245,197,24,0.15)}
+.lb-row.mine{border-color:rgba(245,197,24,0.3);background:rgba(245,197,24,0.04)}
+.lb-rank{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text2);width:28px;text-align:center;flex-shrink:0}
+.lb-rank.top{font-size:1.1rem}
+.lb-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:#000;flex-shrink:0}
+.lb-name{flex:1;font-weight:600;font-size:0.9rem}
+.lb-elo{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold)}
+.lb-badge{font-size:0.72rem;margin-left:0.3rem}
+
+/* ── ADMIN DASHBOARD ── */
+.admin-page{position:fixed;inset:0;z-index:900;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+.admin-page.open{display:flex}
+.admin-layout{display:grid;grid-template-columns:240px 1fr;flex:1;overflow:hidden}
+.admin-sidebar{background:var(--bg2);border-left:1px solid var(--border2);padding:1rem;overflow-y:auto}
+.admin-logo{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:900;color:var(--purple);padding:0.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem}
+.admin-menu-item{display:flex;align-items:center;gap:0.7rem;padding:0.65rem 0.8rem;border-radius:10px;cursor:pointer;transition:all 0.2s;font-size:0.85rem;font-weight:600;color:var(--text2);margin-bottom:0.2rem}
+.admin-menu-item:hover{background:var(--bg3);color:var(--text)}
+.admin-menu-item.active{background:rgba(206,147,216,0.1);color:var(--purple);border:1px solid rgba(206,147,216,0.2)}
+.admin-content{overflow-y:auto;padding:1.5rem}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.admin-page-title{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;color:var(--text)}
+.admin-close-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:0.4rem 1rem;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;transition:all 0.2s}
+.admin-close-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* admin stats */
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.8rem;margin-bottom:1.5rem}
+.admin-stat{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem;text-align:center}
+.admin-stat-val{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--purple)}
+.admin-stat-lbl{font-size:0.75rem;color:var(--text2);margin-top:0.2rem}
+
+/* forms */
+.form-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.2rem}
+.form-card h4{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--text);display:flex;align-items:center;gap:0.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-field{margin-bottom:0.9rem}
+.form-field label{display:block;font-size:0.78rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:0.65rem 0.9rem;font-size:0.88rem;color:var(--text);font-family:'Cairo',sans-serif;outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(245,197,24,0.5)}
+.form-select option{background:var(--bg3)}
+.form-textarea{resize:vertical;min-height:75px;line-height:1.6}
+.form-msg{padding:0.6rem 0.9rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.9rem;display:none}
+.form-msg.success{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);color:var(--green);display:block}
+.form-msg.error{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.2);color:var(--red);display:block}
+
+/* admin tables */
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:right;padding:0.6rem 0.8rem;font-size:0.75rem;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border2)}
+.admin-table td{padding:0.7rem 0.8rem;font-size:0.83rem;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:middle}
+.admin-table tr:hover td{background:rgba(255,255,255,0.02)}
+
+/* admin ch tabs */
+.admin-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.admin-tab-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:0.4rem 0.9rem;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:600;transition:all 0.2s}
+.admin-tab-btn:hover{color:var(--text)}
+.admin-tab-btn.active{background:rgba(206,147,216,0.1);border-color:rgba(206,147,216,0.35);color:var(--purple)}
+
+/* opts */
+.opts-builder{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.9rem}
+.opt-row{display:flex;gap:0.5rem;align-items:center}
+.opt-row input{flex:1}
+.opt-correct-btn{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.25);color:var(--green);padding:0.38rem 0.8rem;border-radius:8px;cursor:pointer;font-size:0.76rem;font-family:'Cairo',sans-serif;white-space:nowrap;transition:all 0.2s}
+.opt-correct-btn.selected{background:rgba(0,230,118,0.22);font-weight:700}
+
+/* notifications dropdown */
+.notif-panel{position:fixed;top:68px;left:1rem;width:320px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);z-index:300;display:none;max-height:400px;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.notif-panel.open{display:block}
+.notif-header{padding:0.9rem 1.1rem;border-bottom:1px solid var(--border2);font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:700}
+.notif-item{padding:0.8rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer;transition:background 0.2s}
+.notif-item:hover{background:var(--bg3)}
+.notif-item.unread{background:rgba(245,197,24,0.03)}
+.notif-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.1rem}
+.notif-text{font-size:0.82rem;line-height:1.5;color:var(--text)}
+.notif-time{font-size:0.68rem;color:var(--text2);margin-top:0.2rem}
+
+/* ── AUTH ── */
+.auth-page{position:fixed;inset:0;z-index:1000;background:var(--bg);display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.auth-page.open{display:flex}
+.auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:28px;padding:2.2rem 1.8rem;width:100%;max-width:400px;animation:popIn 0.35s ease}
+.auth-logo{text-align:center;margin-bottom:1.5rem}
+.auth-logo-text{font-family:'Tajawal',sans-serif;font-size:1.8rem;font-weight:900;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:0.4rem}
+.auth-logo-sym{animation:spin-slow 8s linear infinite;display:inline-block;font-size:2rem}
+.auth-tabs{display:flex;background:var(--bg3);border-radius:10px;padding:3px;margin-bottom:1.5rem;gap:3px}
+.auth-tab{flex:1;padding:0.55rem;border-radius:8px;border:none;background:none;color:var(--text2);font-family:'Cairo',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.auth-tab.active{background:var(--gold);color:#000}
+.auth-title{font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:800;text-align:center;margin-bottom:0.3rem}
+.auth-sub{color:var(--text2);font-size:0.85rem;text-align:center;margin-bottom:1.5rem;font-weight:300}
+.auth-error,.auth-success{padding:0.7rem 0.9rem;border-radius:10px;font-size:0.85rem;margin-bottom:0.9rem;display:none}
+.auth-error{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.2);color:var(--red)}
+.auth-success{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);color:var(--green)}
+.auth-field{margin-bottom:1rem}
+.auth-field label{display:block;font-size:0.78rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem}
+.auth-input{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:0.8rem 0.95rem;font-size:0.92rem;color:var(--text);font-family:'Cairo',sans-serif;outline:none;transition:border-color 0.2s}
+.auth-input:focus{border-color:rgba(245,197,24,0.5)}
+.auth-input.err{border-color:var(--red)}
+.auth-input::placeholder{color:var(--text2);opacity:0.5}
+.field-err{font-size:0.72rem;color:var(--red);margin-top:0.25rem;display:none}
+.auth-btn{width:100%;background:var(--gold);color:#000;padding:0.85rem;border-radius:10px;font-size:0.95rem;font-weight:700;border:none;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;margin-top:0.3rem}
+.auth-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.auth-footer-text{text-align:center;font-size:0.8rem;color:var(--text2);margin-top:1rem}
+.auth-link{color:var(--gold);cursor:pointer;font-weight:600}
+.auth-link:hover{text-decoration:underline}
+.pass-wrap{position:relative}
+.toggle-pass{position:absolute;left:0.7rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);cursor:pointer;font-size:0.95rem}
+.strength-bar{height:4px;border-radius:50px;margin-top:0.4rem;background:var(--bg3);overflow:hidden}
+.strength-fill{height:100%;border-radius:50px;transition:all 0.3s;width:0}
+.strength-text{font-size:0.7rem;color:var(--text2);margin-top:0.2rem}
+
+/* ── NAV USER ── */
+.nav-auth-btns,.nav-user{display:flex;align-items:center;gap:0.6rem}
+.nav-user{display:none}
+.nav-login-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:0.32rem 0.9rem;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
+.nav-login-btn:hover{border-color:rgba(245,197,24,0.4);color:var(--gold)}
+.nav-signup-btn{background:var(--gold);color:#000;padding:0.32rem 0.9rem;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;border:none;transition:all 0.2s}
+.nav-signup-btn:hover{background:var(--gold2)}
+.nav-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:#000;font-family:'Tajawal',sans-serif;cursor:pointer}
+.nav-username{font-size:0.85rem;font-weight:600;color:var(--text)}
+.nav-logout{background:none;border:none;color:var(--text2);cursor:pointer;font-size:0.78rem;font-family:'Cairo',sans-serif;padding:0.18rem 0.4rem;border-radius:6px;transition:color 0.2s}
+.nav-logout:hover{color:var(--red)}
+.admin-btn{background:rgba(206,147,216,0.1);border:1px solid rgba(206,147,216,0.3);color:var(--purple);padding:0.32rem 0.9rem;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;display:none}
+.admin-btn:hover{background:rgba(206,147,216,0.2)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.2rem;max-width:380px;width:90%;text-align:center;animation:popIn 0.3s ease}
+.modal h3{font-family:'Tajawal',sans-serif;font-size:1.7rem;font-weight:900;margin-bottom:0.4rem}
+.modal p{color:var(--text2);font-size:0.87rem;margin-bottom:1.2rem;font-weight:300}
+.modal .big-num{font-family:'JetBrains Mono',monospace;font-size:3.2rem;font-weight:700;margin:0.4rem 0}
+.elo-diff{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700}
+.elo-diff.up{color:var(--green)}
+.elo-diff.down{color:var(--red)}
+
+/* ── PILL TAGS ── */
+.tag-pill{display:inline-flex;align-items:center;gap:0.3rem;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.7rem;font-weight:700}
+
+/* ── MISC ── */
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--text2)}
+.empty-state .empty-icon{font-size:3rem;margin-bottom:1rem;opacity:0.3}
+.empty-state p{font-size:0.9rem}
+.badge-gold{background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.25);color:var(--gold);padding:0.18rem 0.6rem;border-radius:6px;font-size:0.72rem;font-weight:700}
+.badge-green{background:rgba(0,230,118,0.12);border:1px solid rgba(0,230,118,0.25);color:var(--green);padding:0.18rem 0.6rem;border-radius:6px;font-size:0.72rem;font-weight:700}
+.badge-red{background:rgba(255,68,68,0.12);border:1px solid rgba(255,68,68,0.25);color:var(--red);padding:0.18rem 0.6rem;border-radius:6px;font-size:0.72rem;font-weight:700}
+.badge-blue{background:rgba(79,195,247,0.12);border:1px solid rgba(79,195,247,0.25);color:var(--blue);padding:0.18rem 0.6rem;border-radius:6px;font-size:0.72rem;font-weight:700}
+.divider{height:1px;background:var(--border2);margin:1rem 0}
+.search-bar{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:0.65rem 1rem;font-size:0.88rem;color:var(--text);font-family:'Cairo',sans-serif;outline:none;transition:border-color 0.2s;margin-bottom:1rem}
+.search-bar:focus{border-color:rgba(245,197,24,0.4)}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border2);padding:1.8rem 1.5rem;text-align:center}
+.footer-brand{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;color:var(--gold);margin-bottom:0.3rem}
+footer p{color:var(--text2);font-size:0.78rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.87)}to{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake 0.3s ease}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.v{opacity:1;transform:translateY(0)}
+
+@media(max-width:580px){
+  .mcq-grid{grid-template-columns:1fr}
+  .arena-footer{flex-direction:column;gap:0.7rem}
+  .nav-center{display:none}
+  .form-row{grid-template-columns:1fr}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-sidebar{border-left:none;border-bottom:1px solid var(--border2)}
+}
+</style>
+</head>
+<body>
+<div class="bg-noise"></div>
+<div class="bg-grid"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-brand" onclick="showPage('home')"><span class="inf-sym">∞</span> Infinitum</a>
+  <div class="nav-center">
+    <button class="nav-tab active" onclick="showPage('home')" id="tab-home">🏠 الرئيسية</button>
+    <button class="nav-tab" onclick="showPage('learn')" id="tab-learn">📚 التعلم</button>
+    <button class="nav-tab" onclick="showPage('friends')" id="tab-friends">👥 الأصدقاء</button>
+    <button class="nav-tab" onclick="showPage('leaderboard')" id="tab-leaderboard">🏆 المتصدرون</button>
+    <button class="nav-tab" onclick="showPage('chat')" id="tab-chat">💬 المحادثات</button>
+  </div>
+  <div class="nav-right">
+    <div class="elo-badge"><span class="dot"></span><span id="nav-elo">1200</span> ELO</div>
+    <div class="rank-badge rank-silver" id="nav-rank">فضة</div>
+    <button class="notif-btn" onclick="toggleNotif()" id="notif-btn">🔔<span class="notif-dot" id="notif-dot"></span></button>
+    <div class="nav-auth-btns" id="nav-guest">
+      <button class="nav-login-btn" onclick="openAuth('login')">دخول</button>
+      <button class="nav-signup-btn" onclick="openAuth('signup')">حساب جديد</button>
+    </div>
+    <div class="nav-user" id="nav-user">
+      <div class="nav-avatar" id="nav-avatar">؟</div>
+      <span class="nav-username" id="nav-username"></span>
+      <button class="admin-btn" id="admin-btn" onclick="openAdmin()">⚙️ إدارة</button>
+      <button class="nav-logout" onclick="logout()">↩ خروج</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── NOTIFICATIONS ─── -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-header">🔔 الإشعارات</div>
+  <div id="notif-list"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-tag">🇩🇿 منصة البكالوريا الجزائرية</div>
+    <h1>الرياضيات<br/>كـ <em>لعبة شطرنج</em></h1>
+    <p>حلّ تمارين البكالوريا، ارفع تقييمك ELO، وتسلّق الرتب — من البرونز إلى الماسة. كل تمرين تحلّه يغيّر مسارك.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="showPage('learn')">🎯 ابدأ التعلم</button>
+      <button class="btn-ghost" onclick="showPage('leaderboard')">🏆 المتصدرون</button>
+    </div>
+  </section>
+
+  <div class="ranks-strip reveal">
+    <div class="rank-pill">🥉 برونز · 0–1199</div>
+    <div class="rank-pill">🥈 فضة · 1200–1499</div>
+    <div class="rank-pill">🥇 ذهب · 1500–1799</div>
+    <div class="rank-pill">💎 ماسة · 1800+</div>
+  </div>
+
+  <div class="elo-section reveal">
+    <div class="elo-card">
+      <div style="font-size:0.85rem;color:var(--text2);margin-bottom:0.4rem">تقييمك الحالي</div>
+      <div class="elo-number" id="elo-display">1200</div>
+      <div class="elo-bar-wrap"><div class="elo-bar" id="elo-bar" style="width:50%"></div></div>
+      <div class="elo-range"><span>0</span><span>600</span><span>1200</span><span>1800</span><span>2400</span></div>
+      <div class="ranks-row">
+        <div class="rank-item" id="rank-bronze"><div class="ri2">🥉</div><div class="rn">برونز</div><div class="re">0–1199</div></div>
+        <div class="rank-item active" id="rank-silver"><div class="ri2">🥈</div><div class="rn">فضة</div><div class="re">1200–1499</div></div>
+        <div class="rank-item" id="rank-gold"><div class="ri2">🥇</div><div class="rn">ذهب</div><div class="re">1500–1799</div></div>
+        <div class="rank-item" id="rank-diamond"><div class="ri2">💎</div><div class="rn">ماسة</div><div class="re">1800+</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap reveal">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val" id="stat-solved">0</div><div class="stat-lbl">تمارين محلولة</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-correct">0%</div><div class="stat-lbl">نسبة الصحة</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-streak">0🔥</div><div class="stat-lbl">سلسلة الانتصارات</div></div>
+      <div class="stat-card"><div class="stat-val" id="stat-best">1200</div><div class="stat-lbl">أعلى تقييم</div></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Infinitum ∞</div>
+    <p>صُنع لطلاب البكالوريا الجزائريين 🇩🇿 — مشروع مفتوح المصدر</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: LEARN
+══════════════════════════════════ -->
+<div class="page learn-page" id="page-learn">
+  <div class="learn-layout">
+    <!-- Main path -->
+    <div>
+      <div style="margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div class="section-label">✦ مسار التعلم</div>
+          <h2 style="font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:800;margin-top:0.3rem">وحداتك الدراسية</h2>
+        </div>
+        <div id="lives-display" style="display:flex;gap:0.3rem"></div>
+      </div>
+      <div class="units-path" id="units-path">
+        <div class="empty-state"><div class="empty-icon">📚</div><p>جارٍ تحميل الوحدات...</p></div>
+      </div>
+    </div>
+    <!-- Sidebar -->
+    <div class="learn-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">🔥 سلسلة الانتصارات</div>
+        <div class="streak-display">
+          <div class="streak-num" id="sb-streak">0</div>
+          <div class="streak-label">أيام متتالية</div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">🎯 الهدف اليومي</div>
+        <div class="daily-goal">
+          <div class="goal-bar"><div class="goal-fill" id="goal-fill" style="width:0%"></div></div>
+          <div class="goal-text"><span id="goal-done">0</span><span id="goal-total">/ 10 نقاط</span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-title">🏅 رتبتك</div>
+        <div style="text-align:center;padding:0.5rem 0">
+          <div style="font-size:2.5rem" id="sb-rank-emoji">🥈</div>
+          <div style="font-family:'Tajawal',sans-serif;font-weight:700;margin:0.3rem 0" id="sb-rank-name">فضة</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--gold)" id="sb-elo">1200 ELO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: GAME (exercise arena)
+     Hidden page — triggered from lesson
+══════════════════════════════════ -->
+<div class="page" id="page-game">
+  <div class="section-wrap">
+    <div style="margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between">
+      <button class="btn-ghost btn-sm" onclick="exitLesson()">← العودة</button>
+      <div>
+        <span id="game-lesson-name" style="font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.95rem"></span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text2)" id="game-progress-text">0 / 0</div>
+    </div>
+    <!-- progress bar -->
+    <div class="lesson-progress-bar" style="border-radius:50px;margin-bottom:1rem;overflow:hidden">
+      <div class="lesson-progress-fill" id="lesson-progress-fill" style="width:0%"></div>
+    </div>
+    <div class="exercise-arena">
+      <div class="arena-header">
+        <div class="arena-meta">
+          <span class="chapter-tag" id="q-chapter">—</span>
+          <span class="diff-tag diff-medium" id="q-diff">متوسط</span>
+        </div>
+        <div class="timer-box">⏱ <span id="timer">02:00</span></div>
+      </div>
+      <div class="arena-body" id="arena-body"></div>
+      <div class="hint-box" id="hint-box"></div>
+      <div class="feedback-bar" id="feedback-bar">
+        <span class="feedback-icon" id="fb-icon"></span>
+        <span id="fb-text"></span>
+        <span class="elo-change" id="fb-elo"></span>
+      </div>
+      <div class="ai-box" id="ai-box">
+        <div class="ai-box-header">
+          <span>🤖</span>
+          <span class="ai-label">مساعد Infinitum الذكي</span>
+          <span class="ai-badge">AI ✨</span>
+        </div>
+        <div class="ai-box-body" id="ai-box-body">
+          <div class="ai-loading" id="ai-loading">
+            <div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+            <span>جارٍ تحليل إجابتك...</span>
+          </div>
+          <div class="ai-content" id="ai-content" style="display:none"></div>
+        </div>
+      </div>
+      <div class="arena-footer">
+        <button class="hint-btn" onclick="showHint()">💡 تلميح (−5 ELO)</button>
+        <div style="display:flex;gap:0.7rem">
+          <button class="submit-btn" id="submit-btn" onclick="submitAnswer()">تحقق ✓</button>
+          <button class="next-btn" id="next-btn" onclick="nextQuestion()">التالي →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: FRIENDS & COMPETITIONS
+══════════════════════════════════ -->
+<div class="page" id="page-friends">
+  <div class="friends-layout">
+    <!-- Left: friends list + search -->
+    <div>
+      <div class="section-label" style="margin-bottom:0.6rem">👥 أصدقاؤك</div>
+      <input class="search-bar" id="friend-search" placeholder="ابحث عن مستخدم..." oninput="searchUsers(this.value)"/>
+      <div id="search-results" style="margin-bottom:1rem"></div>
+      <div style="font-family:'Tajawal',sans-serif;font-weight:700;margin-bottom:0.8rem;color:var(--text2);font-size:0.85rem">القائمة الحالية</div>
+      <div id="friends-list">
+        <div class="empty-state"><div class="empty-icon">👥</div><p>لا أصدقاء بعد — ابحث عن أصدقاء وأضفهم</p></div>
+      </div>
+    </div>
+    <!-- Right: competitions -->
+    <div>
+      <div class="section-label" style="margin-bottom:0.6rem">⚔️ المنافسات</div>
+      <button class="btn-gold btn-sm" onclick="createCompetition()" style="margin-bottom:1rem;width:100%">+ تحدّي جديد</button>
+      <div id="competitions-list">
+        <div class="empty-state"><div class="empty-icon">⚔️</div><p>لا منافسات نشطة</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: LEADERBOARD
+══════════════════════════════════ -->
+<div class="page" id="page-leaderboard">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-label">✦ المتصدرون</div>
+      <h2>لوحة الصدارة</h2>
+      <p>أفضل المتنافسين في Infinitum</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.2rem;justify-content:center">
+      <button class="admin-tab-btn active" onclick="switchLB('global',this)">🌍 العالمي</button>
+      <button class="admin-tab-btn" onclick="switchLB('weekly',this)">📅 هذا الأسبوع</button>
+      <button class="admin-tab-btn" onclick="switchLB('friends',this)">👥 الأصدقاء</button>
+    </div>
+    <div id="leaderboard-list">
+      <div class="empty-state"><div class="empty-icon">🏆</div><p>جارٍ التحميل...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: CHAT
+══════════════════════════════════ -->
+<div class="page chat-page" id="page-chat">
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <div class="chat-sidebar-title">💬 المحادثات</div>
+      <div id="chat-friends-list">
+        <div class="empty-state" style="padding:1.5rem 0"><div class="empty-icon">💬</div><p style="font-size:0.8rem">أضف أصدقاء للمحادثة</p></div>
+      </div>
+    </div>
+    <div class="chat-main" id="chat-main">
+      <div class="chat-empty" id="chat-empty-state">
+        <div class="chat-empty-icon">💬</div>
+        <span style="font-size:0.9rem">اختر محادثة من القائمة</span>
+      </div>
+      <div id="chat-active" style="display:none;flex:1;display:none;flex-direction:column">
+        <div class="chat-topbar">
+          <div class="chat-friend-av" id="chat-topbar-av" style="background:var(--gold)">؟</div>
+          <div>
+            <div id="chat-topbar-name" style="font-weight:700;font-size:0.9rem"></div>
+            <div id="chat-topbar-status" style="font-size:0.72rem;color:var(--green)"></div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-bar">
+          <input class="chat-input" id="chat-input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+          <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     LESSON COMPLETE MODAL
+══════════════════════════════════ -->
+<div class="modal-overlay" id="lesson-modal">
+  <div class="modal">
+    <div style="font-size:3.5rem" id="lesson-modal-emoji">🎉</div>
+    <h3 id="lesson-modal-title">الدرس مكتمل!</h3>
+    <p id="lesson-modal-sub"></p>
+    <div class="big-num" id="lesson-modal-elo"></div>
+    <div class="elo-diff up" id="lesson-modal-diff"></div>
+    <br/>
+    <div style="display:flex;gap:0.7rem;margin-top:1rem">
+      <button class="btn-ghost" onclick="closeLessonModal(true)" style="flex:1">← العودة للوحدات</button>
+      <button class="btn-gold" onclick="closeLessonModal(false)" style="flex:1">الدرس التالي →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     AUTH PAGES
+══════════════════════════════════ -->
+<div class="auth-page" id="login-page">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="auth-logo-text"><span class="auth-logo-sym">∞</span> Infinitum</div></div>
+    <div class="auth-tabs">
+      <button class="auth-tab" onclick="openAuth('signup')">حساب جديد</button>
+      <button class="auth-tab active">تسجيل الدخول</button>
+    </div>
+    <div class="auth-title">مرحباً بعودتك 👋</div>
+    <div class="auth-sub">سجّل دخولك لمتابعة تقدّمك</div>
+    <div class="auth-error" id="login-error"></div>
+    <div class="auth-success" id="login-success"></div>
+    <div class="auth-field">
+      <label>البريد الإلكتروني</label>
+      <input class="auth-input" id="login-email" type="email" placeholder="example@email.com" dir="ltr"/>
+      <div class="field-err" id="login-email-err">أدخل بريداً صحيحاً</div>
+    </div>
+    <div class="auth-field">
+      <label>كلمة المرور</label>
+      <div class="pass-wrap">
+        <input class="auth-input" id="login-pass" type="password" placeholder="••••••••" dir="ltr" style="padding-left:2.2rem"/>
+        <button class="toggle-pass" onclick="togglePass('login-pass',this)">👁</button>
+      </div>
+      <div class="field-err" id="login-pass-err">أدخل كلمة المرور</div>
+    </div>
+    <button class="auth-btn" id="login-btn" onclick="doLogin()">تسجيل الدخول →</button>
+    <div class="auth-footer-text">ليس لديك حساب؟ <span class="auth-link" onclick="openAuth('signup')">إنشاء حساب مجاني</span></div>
+    <div class="auth-footer-text" style="margin-top:0.4rem"><span class="auth-link" onclick="closeAuth()">← العودة للموقع</span></div>
+  </div>
+</div>
+
+<div class="auth-page" id="signup-page">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="auth-logo-text"><span class="auth-logo-sym">∞</span> Infinitum</div></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active">حساب جديد</button>
+      <button class="auth-tab" onclick="openAuth('login')">تسجيل الدخول</button>
+    </div>
+    <div class="auth-title">انضم إلى Infinitum 🚀</div>
+    <div class="auth-sub">ابدأ رحلتك في الرياضيات</div>
+    <div class="auth-error" id="signup-error"></div>
+    <div class="auth-success" id="signup-success"></div>
+    <div class="auth-field">
+      <label>الاسم الكامل</label>
+      <input class="auth-input" id="signup-name" type="text" placeholder="مثال: أحمد بن علي"/>
+      <div class="field-err" id="signup-name-err">أدخل اسمك الكامل</div>
+    </div>
+    <div class="auth-field">
+      <label>البريد الإلكتروني</label>
+      <input class="auth-input" id="signup-email" type="email" placeholder="example@email.com" dir="ltr"/>
+      <div class="field-err" id="signup-email-err">أدخل بريداً صحيحاً</div>
+    </div>
+    <div class="auth-field">
+      <label>كلمة المرور</label>
+      <div class="pass-wrap">
+        <input class="auth-input" id="signup-pass" type="password" placeholder="8 أحرف على الأقل" dir="ltr" oninput="checkStrength(this.value)" style="padding-left:2.2rem"/>
+        <button class="toggle-pass" onclick="togglePass('signup-pass',this)">👁</button>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+      <div class="strength-text" id="strength-text"></div>
+      <div class="field-err" id="signup-pass-err">8 أحرف على الأقل</div>
+    </div>
+    <div class="auth-field">
+      <label>تأكيد كلمة المرور</label>
+      <div class="pass-wrap">
+        <input class="auth-input" id="signup-pass2" type="password" placeholder="أعد كتابة كلمة المرور" dir="ltr" style="padding-left:2.2rem"/>
+        <button class="toggle-pass" onclick="togglePass('signup-pass2',this)">👁</button>
+      </div>
+      <div class="field-err" id="signup-pass2-err">كلمتا المرور غير متطابقتين</div>
+    </div>
+    <button class="auth-btn" id="signup-btn" onclick="doSignup()">إنشاء الحساب ✓</button>
+    <div class="auth-footer-text">لديك حساب؟ <span class="auth-link" onclick="openAuth('login')">سجّل دخولك</span></div>
+    <div class="auth-footer-text" style="margin-top:0.4rem"><span class="auth-link" onclick="closeAuth()">← العودة للموقع</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     ADMIN DASHBOARD (full panel)
+══════════════════════════════════ -->
+<div class="admin-page" id="admin-page">
+  <div class="admin-layout">
+    <!-- sidebar -->
+    <div class="admin-sidebar">
+      <div class="admin-logo">⚙️ لوحة الإدارة</div>
+      <div class="admin-menu-item active" onclick="adminTab('overview',this)">📊 نظرة عامة</div>
+      <div class="admin-menu-item" onclick="adminTab('units',this)">🗂 الوحدات</div>
+      <div class="admin-menu-item" onclick="adminTab('lessons',this)">📝 الدروس</div>
+      <div class="admin-menu-item" onclick="adminTab('questions',this)">❓ التمارين</div>
+      <div class="admin-menu-item" onclick="adminTab('users',this)">👤 المستخدمون</div>
+      <div class="admin-menu-item" onclick="adminTab('competitions',this)">⚔️ المنافسات</div>
+      <div class="divider"></div>
+      <button class="admin-close-btn" style="width:100%" onclick="closeAdmin()">← العودة للموقع</button>
+    </div>
+    <!-- content -->
+    <div class="admin-content" id="admin-content">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     FIREBASE + APP SCRIPTS
+══════════════════════════════════ -->
+<script type="module">
+// ────────────────────────────────────────
+//  FIREBASE CONFIG — replace with yours!
+// ────────────────────────────────────────
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+  collection, addDoc, getDocs, query, where, orderBy, limit,
+  onSnapshot, serverTimestamp, arrayUnion, arrayRemove
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+// ⚠️ Replace these values with your own Firebase project credentials
+const firebaseConfig = {
+  apiKey:            "REPLACE_WITH_YOUR_API_KEY",
+  authDomain:        "REPLACE_WITH_YOUR_AUTH_DOMAIN",
+  projectId:         "REPLACE_WITH_YOUR_PROJECT_ID",
+  storageBucket:     "REPLACE_WITH_YOUR_STORAGE_BUCKET",
+  messagingSenderId: "REPLACE_WITH_YOUR_SENDER_ID",
+  appId:             "REPLACE_WITH_YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const auth = getAuth(app);
+
+// expose to window
+window._db  = db;
+window._auth = auth;
+window._fs  = { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, getDocs,
+                query, where, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove };
+window._authFns = { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut };
+
+// ── AUTH STATE ──
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    try {
+      const snap = await getDoc(doc(db, 'users', user.uid));
+      if (snap.exists()) {
+        const d = snap.data();
+        window._currentUser = { uid: user.uid, ...d };
+        window._isAdmin = d.role === 'admin';
+        elo = d.elo || 1200; solved = d.solved || 0; correctCount = d.correct || 0;
+        streak = d.streak || 0; bestElo = d.bestElo || 1200;
+        dailyXp = d.dailyXp || 0;
+        updateNavUser();
+        updateUI();
+        await loadAllData();
+      }
+    } catch(e) { console.warn('load user:', e); }
+  } else {
+    window._currentUser = null;
+    window._isAdmin = false;
+    updateNavUser();
+    await loadAllData(); // load public data
+  }
+});
+
+// expose data loader globally
+window.loadAllData = async function() {
+  await loadUnits();
+  await loadLeaderboard();
+  if (window._currentUser) {
+    await loadFriends();
+    await loadCompetitions();
+    await loadNotifications();
+    renderChatFriends();
+  }
+};
+
+console.log('Firebase module loaded ✅');
+</script>
+
+<script>
+// ═══════════════════════════════════════
+//  ⚠️ GEMINI API KEY — replace with yours
+//  Get one free at: aistudio.google.com
+// ═══════════════════════════════════════
+const GEMINI_API_KEY = 'REPLACE_WITH_YOUR_GEMINI_KEY';
+
+// ─────────── STATE ───────────
+let elo = 1200, solved = 0, correctCount = 0, streak = 0, bestElo = 1200, dailyXp = 0;
+let units = []; // loaded from Firestore
+let currentLessonQuestions = [];
+let currentQIdx = 0;
+let currentQ = null;
+let answered = false;
+let timerInterval = null;
+let timeLeft = 120;
+let hintUsed = false;
+let lessonCorrect = 0;
+let currentLessonId = null;
+let currentLessonName = '';
+let currentUnitId = null;
+let lives = 5;
+let chatUnsubscribe = null;
+let currentChatFriendId = null;
+let friendsList = [];
+let competitionsList = [];
+let notificationsList = [];
+
+const AVATAR_COLORS = ['#f5c518','#00e676','#4fc3f7','#ce93d8','#ff9800','#ff4444','#26c6da'];
+
+// ─────────── UTILS ───────────
+function getRank(e) {
+  if(e>=1800) return {name:'ماسة',emoji:'💎',id:'diamond',cls:'rank-diamond'};
+  if(e>=1500) return {name:'ذهب',emoji:'🥇',id:'gold',cls:'rank-gold'};
+  if(e>=1200) return {name:'فضة',emoji:'🥈',id:'silver',cls:'rank-silver'};
+  return {name:'برونز',emoji:'🥉',id:'bronze',cls:'rank-bronze'};
+}
+function eloChange(isCorrect, diff, hint) {
+  const base = {easy:8,medium:15,hard:25}[diff]||15;
+  if(!isCorrect) return -(base*0.6|0);
+  return hint ? Math.max(5,base-5) : base;
+}
+function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+function avatarColor(uid){ return AVATAR_COLORS[(uid||'x').charCodeAt(0)%AVATAR_COLORS.length]; }
+function initials(name){ return (name||'U').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+function timeAgo(ts) {
+  if(!ts) return '';
+  const d = ts.seconds ? new Date(ts.seconds*1000) : new Date(ts);
+  const diff = (Date.now()-d)/1000;
+  if(diff<60) return 'الآن';
+  if(diff<3600) return Math.floor(diff/60)+' دق';
+  if(diff<86400) return Math.floor(diff/3600)+' س';
+  return Math.floor(diff/86400)+' يوم';
+}
+
+// ─────────── UI UPDATE ───────────
+function updateUI() {
+  document.getElementById('nav-elo').textContent = elo;
+  document.getElementById('elo-display').textContent = elo;
+  const rank = getRank(elo);
+  const nb = document.getElementById('nav-rank');
+  nb.textContent = rank.name;
+  nb.className = 'rank-badge '+rank.cls;
+  const pct = Math.min(100,(elo/2400)*100);
+  document.getElementById('elo-bar').style.width = pct+'%';
+  ['bronze','silver','gold','diamond'].forEach(r => document.getElementById('rank-'+r).classList.remove('active'));
+  document.getElementById('rank-'+rank.id).classList.add('active');
+  document.getElementById('stat-solved').textContent = solved;
+  document.getElementById('stat-correct').textContent = solved ? Math.round(correctCount/solved*100)+'%' : '0%';
+  document.getElementById('stat-streak').textContent = streak+'🔥';
+  document.getElementById('stat-best').textContent = bestElo;
+  // sidebar
+  document.getElementById('sb-streak').textContent = streak;
+  document.getElementById('sb-rank-emoji').textContent = rank.emoji;
+  document.getElementById('sb-rank-name').textContent = rank.name;
+  document.getElementById('sb-elo').textContent = elo+' ELO';
+  // daily goal (10 xp per day target)
+  const goalPct = Math.min(100,(dailyXp/10)*100);
+  document.getElementById('goal-fill').style.width = goalPct+'%';
+  document.getElementById('goal-done').textContent = dailyXp;
+  // lives
+  renderLives();
+}
+
+function renderLives() {
+  const el = document.getElementById('lives-display');
+  if(!el) return;
+  let html = '';
+  for(let i=0;i<5;i++) html += `<span class="heart${i>=lives?' lost':''}">❤️</span>`;
+  el.innerHTML = html;
+}
+
+// ─────────── PAGE ROUTING ───────────
+window.showPage = function(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const pg = document.getElementById('page-'+name);
+  const tab = document.getElementById('tab-'+name);
+  if(pg) pg.classList.add('active');
+  if(tab) tab.classList.add('active');
+  // page-specific loads
+  if(name==='leaderboard') loadLeaderboard();
+  if(name==='friends') { loadFriends(); loadCompetitions(); }
+  if(name==='chat') renderChatFriends();
+};
+
+// ─────────── UNITS & LESSONS ───────────
+async function loadUnits() {
+  if(!window._db || !window._fs) return;
+  try {
+    const { collection, getDocs, query, orderBy } = window._fs;
+    const snap = await getDocs(query(collection(window._db,'units'), orderBy('order')));
+    units = [];
+    snap.forEach(d => units.push({id:d.id,...d.data()}));
+    renderUnitsPath();
+  } catch(e) { console.warn('load units:', e); }
+}
+
+function renderUnitsPath() {
+  const path = document.getElementById('units-path');
+  if(!units.length) {
+    path.innerHTML = `<div class="empty-state"><div class="empty-icon">📚</div><p>لا توجد وحدات بعد — أضف وحدات من لوحة الإدارة</p></div>`;
+    return;
+  }
+  path.innerHTML = '';
+  const unitColors = ['#f5c518','#4fc3f7','#00e676','#ce93d8','#ff9800','#ff4444'];
+  units.forEach((unit, ui) => {
+    const color = unit.color || unitColors[ui%unitColors.length];
+    const prog = getUserUnitProgress(unit.id);
+    const div = document.createElement('div');
+    div.className = 'unit-block';
+    div.innerHTML = `
+      <div class="unit-header" onclick="toggleUnit('unit-${ui}',this.parentElement)">
+        <div class="unit-color" style="background:${color}20;border:1px solid ${color}40;color:${color}">${unit.icon||'📖'}</div>
+        <div class="unit-info">
+          <div class="unit-title">${unit.name||'وحدة'}</div>
+          <div class="unit-sub">${unit.subtitle||''}</div>
+        </div>
+        <div class="unit-progress">
+          <span class="unit-pct">${prog.pct}%</span>
+          <div class="unit-prog-bar"><div class="unit-prog-fill" style="width:${prog.pct}%;background:${color}"></div></div>
+        </div>
+        <span class="unit-toggle">▼</span>
+      </div>
+      <div class="lessons-path" id="unit-${ui}-lessons"></div>
+    `;
+    path.appendChild(div);
+    renderLessons(unit, ui, color);
+  });
+}
+
+function getUserUnitProgress(unitId) {
+  if(!window._currentUser) return {pct:0,done:0,total:0};
+  const progress = window._currentUser.progress || {};
+  const unitProgress = progress[unitId] || {};
+  const unit = units.find(u=>u.id===unitId);
+  const lessons = unit?.lessons || [];
+  if(!lessons.length) return {pct:0,done:0,total:0};
+  const done = lessons.filter(l => unitProgress[l.id] === 'done').length;
+  return {pct: Math.round(done/lessons.length*100), done, total:lessons.length};
+}
+
+function renderLessons(unit, ui, color) {
+  const container = document.getElementById(`unit-${ui}-lessons`);
+  if(!container) return;
+  const lessons = unit.lessons || [];
+  if(!lessons.length) {
+    container.innerHTML = `<div style="text-align:center;padding:1rem;color:var(--text2);font-size:0.82rem">لا توجد دروس في هذه الوحدة بعد</div>`;
+    return;
+  }
+  const progress = window._currentUser?.progress?.[unit.id] || {};
+  let html = '';
+  lessons.forEach((lesson, li) => {
+    const isDone = progress[lesson.id] === 'done';
+    const prevDone = li === 0 || progress[lessons[li-1].id] === 'done';
+    const isCurrent = !isDone && prevDone;
+    const isLocked = !isDone && !prevDone;
+    const dotCls = isDone?'done':isCurrent?'current':isLocked?'locked':'';
+    const icon = isDone?'✓':isCurrent?'▶':lesson.icon||'📝';
+    html += `
+      <div class="lesson-node ${isLocked?'':'cursor-pointer'}" onclick="${isLocked?'':'startLesson(\''+unit.id+'\',\''+lesson.id+'\',\''+lesson.name+'\')'}">
+        <div class="lesson-dot ${dotCls}" style="${isCurrent?'border-color:'+color+';background:'+color:''}">
+          ${icon}
+        </div>
+        <div class="lesson-info">
+          <div class="lesson-name" style="${isLocked?'color:var(--text2)':''}">${lesson.name}</div>
+          <div class="lesson-meta">${lesson.questions||0} تمارين · ${diffLabel(lesson.diff)}</div>
+        </div>
+        <span class="lesson-xp">${isDone?'✓ مكتمل':isCurrent?'+'+((lesson.questions||5)*5)+' XP':''}</span>
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function diffLabel(d){ return {easy:'سهل',medium:'متوسط',hard:'صعب'}[d]||'متوسط'; }
+
+window.toggleUnit = function(id, block) {
+  block.classList.toggle('expanded');
+  const lessons = document.getElementById(id+'-lessons');
+  if(lessons) lessons.style.display = block.classList.contains('expanded') ? 'flex' : 'none';
+};
+
+// ─────────── START LESSON ───────────
+window.startLesson = async function(unitId, lessonId, lessonName) {
+  if(!window._currentUser) { openAuth('login'); return; }
+  if(!window._db || !window._fs) return;
+  currentUnitId = unitId;
+  currentLessonId = lessonId;
+  currentLessonName = lessonName;
+
+  try {
+    const { collection, getDocs, query, where } = window._fs;
+    const snap = await getDocs(query(collection(window._db,'questions'), where('lessonId','==',lessonId)));
+    currentLessonQuestions = [];
+    snap.forEach(d => currentLessonQuestions.push({id:d.id,...d.data()}));
+
+    if(!currentLessonQuestions.length) {
+      alert('هذا الدرس لا يحتوي على تمارين بعد');
+      return;
+    }
+
+    // shuffle
+    currentLessonQuestions.sort(()=>Math.random()-0.5);
+    currentQIdx = 0; lessonCorrect = 0;
+    document.getElementById('game-lesson-name').textContent = lessonName;
+    updateLessonProgress();
+    showPage('game');
+    loadCurrentQuestion();
+  } catch(e) { console.warn('start lesson:', e); }
+};
+
+window.exitLesson = function() { showPage('learn'); };
+
+function updateLessonProgress() {
+  const total = currentLessonQuestions.length;
+  const pct = total ? (currentQIdx/total)*100 : 0;
+  document.getElementById('lesson-progress-fill').style.width = pct+'%';
+  document.getElementById('game-progress-text').textContent = currentQIdx+' / '+total;
+}
+
+// ─────────── QUESTION LOADING ───────────
+function loadCurrentQuestion() {
+  if(currentQIdx >= currentLessonQuestions.length) {
+    lessonComplete();
+    return;
+  }
+  currentQ = currentLessonQuestions[currentQIdx];
+  answered = false; hintUsed = false;
+  document.getElementById('hint-box').style.display = 'none';
+  document.getElementById('feedback-bar').className = 'feedback-bar';
+  document.getElementById('ai-box').classList.remove('visible');
+  document.getElementById('ai-content').style.display = 'none';
+  document.getElementById('ai-loading').style.display = 'flex';
+  document.getElementById('submit-btn').style.display = '';
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('next-btn').style.display = 'none';
+
+  // chapter tag
+  const unit = units.find(u => u.id === currentUnitId);
+  document.getElementById('q-chapter').textContent = unit?.name || '—';
+  const diffEl = document.getElementById('q-diff');
+  const dm = {easy:{label:'سهل',cls:'diff-easy'},medium:{label:'متوسط',cls:'diff-medium'},hard:{label:'صعب',cls:'diff-hard'}}[currentQ.diff||'medium'];
+  diffEl.textContent = dm.label; diffEl.className = 'diff-tag '+dm.cls;
+
+  renderCurrentQuestion();
+  startTimer();
+  updateLessonProgress();
+}
+
+function renderCurrentQuestion() {
+  const body = document.getElementById('arena-body');
+  const q = currentQ;
+  let html = `<div class="q-number">السؤال ${currentQIdx+1} من ${currentLessonQuestions.length}</div>`;
+  html += `<div class="q-text">${q.text}</div>`;
+  if(q.type==='mcq') {
+    html += '<div class="mcq-grid">';
+    const letters=['أ','ب','ج','د'];
+    (q.opts||[]).forEach((opt,i)=>{
+      html+=`<div class="mcq-opt" id="opt-${i}" onclick="selectMCQ(${i})"><div class="opt-letter">${letters[i]}</div><span>${opt}</span></div>`;
+    });
+    html += '</div>';
+  } else {
+    html += `<input class="num-input" id="num-input" type="text" placeholder="اكتب إجابتك هنا..." onkeydown="if(event.key==='Enter')submitAnswer()"/>`;
+  }
+  body.innerHTML = html;
+  if(window.MathJax) MathJax.typesetPromise([body]).catch(()=>{});
+}
+
+let selectedMCQ = null;
+window.selectMCQ = function(i) {
+  if(answered) return;
+  selectedMCQ = i;
+  document.querySelectorAll('.mcq-opt').forEach((el,j)=>{ el.className='mcq-opt'+(j===i?' selected':''); });
+};
+
+// ─────────── TIMER ───────────
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = {hard:180,easy:90}[currentQ?.diff]||120;
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{ timeLeft--; updateTimerDisplay(); if(timeLeft<=0){ clearInterval(timerInterval); if(!answered){ answered=true; showFeedback(false); } } },1000);
+}
+function updateTimerDisplay() {
+  const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const s=String(timeLeft%60).padStart(2,'0');
+  const el=document.getElementById('timer');
+  el.textContent=m+':'+s;
+  el.style.color=timeLeft<=30?'var(--red)':'var(--gold)';
+}
+
+// ─────────── SUBMIT ───────────
+window.submitAnswer = function() {
+  if(answered) return;
+  const q = currentQ;
+  let isCorrect = false;
+  if(q.type==='mcq') {
+    if(selectedMCQ===null){ shakeArena(); return; }
+    isCorrect = selectedMCQ === q.correct;
+    document.querySelectorAll('.mcq-opt').forEach((el,i)=>{
+      if(i===q.correct) el.className='mcq-opt correct';
+      else if(i===selectedMCQ&&!isCorrect) el.className='mcq-opt wrong';
+    });
+    selectedMCQ = null;
+  } else {
+    const inp = document.getElementById('num-input');
+    const val = inp.value.trim().replace(',','.');
+    isCorrect = val === String(q.answer);
+    inp.className='num-input '+(isCorrect?'correct':'wrong');
+  }
+  answered=true;
+  clearInterval(timerInterval);
+  showFeedback(isCorrect);
+};
+
+function shakeArena(){ const a=document.querySelector('.exercise-arena'); a.classList.add('shake'); setTimeout(()=>a.classList.remove('shake'),400); }
+
+function showFeedback(isCorrect) {
+  const delta = eloChange(isCorrect, currentQ.diff, hintUsed);
+  elo = Math.max(0, elo+delta);
+  bestElo = Math.max(bestElo, elo);
+  solved++; dailyXp++;
+  if(isCorrect){ correctCount++; streak++; lessonCorrect++; }
+  else{ if(lives>0) lives--; }
+  updateUI();
+  saveUserStats();
+
+  const fb = document.getElementById('feedback-bar');
+  const sign = delta>=0?'+':'';
+  document.getElementById('fb-icon').textContent = isCorrect?'✅':'❌';
+  document.getElementById('fb-text').textContent = isCorrect
+    ? (hintUsed?'صحيح! (مع تلميح)':'إجابة صحيحة! 🎉')
+    : ('خطأ — '+(currentQ.explain||''));
+  document.getElementById('fb-elo').textContent = sign+delta+' ELO';
+  fb.className = 'feedback-bar '+(isCorrect?'correct':'wrong');
+  document.getElementById('submit-btn').style.display='none';
+  document.getElementById('next-btn').style.display='';
+  if(window.MathJax) MathJax.typesetPromise([fb]).catch(()=>{});
+  askAI(isCorrect);
+}
+
+window.showHint = function() {
+  if(answered) return;
+  hintUsed=true;
+  const hb=document.getElementById('hint-box');
+  hb.textContent='💡 '+(currentQ.hint||'لا يوجد تلميح');
+  hb.style.display='block';
+};
+
+window.nextQuestion = function() {
+  currentQIdx++;
+  updateLessonProgress();
+  loadCurrentQuestion();
+};
+
+// ─────────── LESSON COMPLETE ───────────
+function lessonComplete() {
+  const total = currentLessonQuestions.length;
+  const pct = total ? Math.round(lessonCorrect/total*100) : 0;
+  document.getElementById('lesson-modal-emoji').textContent = pct>=70?'🎉':'💪';
+  document.getElementById('lesson-modal-title').textContent = pct>=70?'أحسنت!':'واصل التدريب';
+  document.getElementById('lesson-modal-sub').textContent = `${lessonCorrect} من ${total} إجابات صحيحة (${pct}%)`;
+  document.getElementById('lesson-modal-elo').textContent = elo;
+  document.getElementById('lesson-modal-diff').textContent = '+'+lessonCorrect*5+' XP';
+  document.getElementById('lesson-modal').classList.add('open');
+  // save progress to Firestore
+  if(pct>=50) saveProgress();
+}
+
+async function saveProgress() {
+  if(!window._currentUser||!window._db||!window._fs) return;
+  try {
+    const { doc, updateDoc } = window._fs;
+    const progressKey = `progress.${currentUnitId}.${currentLessonId}`;
+    await updateDoc(doc(window._db,'users',window._currentUser.uid), { [progressKey]: 'done' });
+    if(!window._currentUser.progress) window._currentUser.progress={};
+    if(!window._currentUser.progress[currentUnitId]) window._currentUser.progress[currentUnitId]={};
+    window._currentUser.progress[currentUnitId][currentLessonId]='done';
+    renderUnitsPath();
+  } catch(e){ console.warn('save progress:', e); }
+}
+
+window.closeLessonModal = function(goBack) {
+  document.getElementById('lesson-modal').classList.remove('open');
+  if(goBack) showPage('learn');
+  else { currentLessonQuestions.sort(()=>Math.random()-0.5); currentQIdx=0; lessonCorrect=0; loadCurrentQuestion(); }
+};
+
+// ─────────── SAVE STATS ───────────
+async function saveUserStats() {
+  if(!window._currentUser||!window._db||!window._fs) return;
+  try {
+    const { doc, updateDoc } = window._fs;
+    await updateDoc(doc(window._db,'users',window._currentUser.uid), { elo, solved, correct:correctCount, streak, bestElo, dailyXp });
+  } catch(e){ console.warn('save stats:', e); }
+}
+
+// ─────────── AI EXPLANATION ───────────
+async function askAI(isCorrect) {
+  const aiBox=document.getElementById('ai-box');
+  const aiLoading=document.getElementById('ai-loading');
+  const aiContent=document.getElementById('ai-content');
+  aiBox.classList.add('visible');
+  aiLoading.style.display='flex';
+  aiContent.style.display='none';
+
+  const cleanText = currentQ.text.replace(/\\\(.*?\\\)/gs,'[math]').replace(/\\\[.*?\\\]/gs,'[math]');
+  const unit = units.find(u=>u.id===currentUnitId);
+  const prompt = `أنت مساعد رياضيات لطلاب البكالوريا الجزائريين. أجب بالعربية بشكل مختصر وواضح.
+السؤال: ${cleanText}
+الوحدة: ${unit?.name||''}
+الإجابة الصحيحة: ${currentQ.type==='mcq'?currentQ.opts?.[currentQ.correct]:currentQ.answer}
+الطالب أجاب: ${isCorrect?'صحيح ✅':'خطأ ❌'}
+${currentQ.explain?'الشرح: '+currentQ.explain:''}
+${isCorrect
+  ?'اكتب تشجيعاً قصيراً جداً + نصيحة ذهبية واحدة مفيدة.'
+  :'اكتب:\n🔴 الخطأ الشائع: [اشرح]\n📚 المفهوم: [اشرح ببساطة]\n✅ خطوات الحل: [مختصرة]\n💡 نصيحة: [جملة واحدة]'}`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      { method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:400,temperature:0.7}}) }
+    );
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text||'';
+    if(!text) throw new Error('empty');
+    const fmt = text
+      .replace(/🔴 الخطأ الشائع:/g,'<div class="ai-section-title">🔴 الخطأ الشائع</div><div class="ai-section-body">')
+      .replace(/📚 المفهوم:/g,'</div><div class="ai-section-title">📚 المفهوم</div><div class="ai-section-body">')
+      .replace(/✅ خطوات الحل:/g,'</div><div class="ai-section-title">✅ خطوات الحل</div><div class="ai-section-body">')
+      .replace(/💡 نصيحة:/g,'</div><div class="ai-section-title">💡 نصيحة</div><div class="ai-section-body">')+'</div>';
+    aiLoading.style.display='none'; aiContent.style.display='block'; aiContent.innerHTML=fmt;
+    if(window.MathJax) MathJax.typesetPromise([aiContent]).catch(()=>{});
+  } catch(e) {
+    aiLoading.style.display='none'; aiContent.style.display='block';
+    aiContent.innerHTML='<span style="color:var(--red);font-size:0.82rem">⚠️ تعذّر الاتصال بالذكاء الاصطناعي</span>';
+  }
+}
+
+// ─────────── LEADERBOARD ───────────
+let lbMode = 'global';
+window.switchLB = function(mode, btn) {
+  lbMode = mode;
+  document.querySelectorAll('[onclick^="switchLB"]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  loadLeaderboard();
+};
+
+async function loadLeaderboard() {
+  if(!window._db||!window._fs) return;
+  const el = document.getElementById('leaderboard-list');
+  el.innerHTML = '<div class="empty-state"><div class="empty-icon">⏳</div><p>جارٍ التحميل...</p></div>';
+  try {
+    const { collection, getDocs, query, orderBy, limit } = window._fs;
+    const q = query(collection(window._db,'users'), orderBy('elo','desc'), limit(50));
+    const snap = await getDocs(q);
+    let users = [];
+    snap.forEach(d=>users.push({id:d.id,...d.data()}));
+    if(lbMode==='friends' && window._currentUser) {
+      const fids = window._currentUser.friends||[];
+      users = users.filter(u=>u.id===window._currentUser.uid||fids.includes(u.id));
+    }
+    el.innerHTML = '';
+    users.forEach((u,i)=>{
+      const rank = getRank(u.elo||1200);
+      const isMe = window._currentUser && u.id===window._currentUser.uid;
+      const top3 = ['🥇','🥈','🥉'];
+      const div = document.createElement('div');
+      div.className = 'lb-row'+(isMe?' mine':'');
+      div.innerHTML = `
+        <div class="lb-rank${i<3?' top':''}"><span>${i<3?top3[i]:(i+1)}</span></div>
+        <div class="lb-av" style="background:${avatarColor(u.id)}">${initials(u.name)}</div>
+        <div class="lb-name">${u.name||'مجهول'}${isMe?' <span class="badge-gold">أنت</span>':''}</div>
+        <div class="lb-elo">${u.elo||1200} <span class="lb-badge">${rank.emoji}</span></div>`;
+      el.appendChild(div);
+    });
+    if(!users.length) el.innerHTML='<div class="empty-state"><div class="empty-icon">🏆</div><p>لا مستخدمين بعد</p></div>';
+  } catch(e){ console.warn('leaderboard:', e); el.innerHTML='<div class="empty-state"><p>حدث خطأ في التحميل</p></div>'; }
+}
+
+// ─────────── FRIENDS ───────────
+async function loadFriends() {
+  if(!window._currentUser||!window._db||!window._fs) return;
+  const fids = window._currentUser.friends||[];
+  const el = document.getElementById('friends-list');
+  if(!fids.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">👥</div><p>لا أصدقاء بعد</p></div>'; return; }
+  el.innerHTML='<div style="color:var(--text2);font-size:0.82rem;padding:0.5rem 0">جارٍ التحميل...</div>';
+  try {
+    const { doc, getDoc } = window._fs;
+    friendsList = [];
+    for(const fid of fids) {
+      const snap = await getDoc(doc(window._db,'users',fid));
+      if(snap.exists()) friendsList.push({id:fid,...snap.data()});
+    }
+    renderFriendsList();
+    renderChatFriends();
+  } catch(e){ console.warn('friends:', e); }
+}
+
+function renderFriendsList() {
+  const el = document.getElementById('friends-list');
+  if(!friendsList.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">👥</div><p>لا أصدقاء بعد</p></div>'; return; }
+  el.innerHTML='';
+  friendsList.forEach(f=>{
+    const rank = getRank(f.elo||1200);
+    const div=document.createElement('div'); div.className='friend-card';
+    div.innerHTML=`
+      <div class="friend-avatar" style="background:${avatarColor(f.id)}">${initials(f.name)}</div>
+      <div class="friend-info">
+        <div class="friend-name">${f.name||'مجهول'}</div>
+        <div class="friend-elo">${f.elo||1200} ELO ${rank.emoji}</div>
+      </div>
+      <div class="friend-actions">
+        <button class="btn-ghost btn-sm" onclick="openChat('${f.id}','${f.name||''}')">💬</button>
+        <button class="btn-ghost btn-sm" onclick="challengeFriend('${f.id}','${f.name||''}')">⚔️</button>
+        <button class="btn-danger btn-sm" onclick="removeFriend('${f.id}')">✕</button>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+window.searchUsers = async function(q) {
+  const el = document.getElementById('search-results');
+  if(!q.trim()||q.length<2){ el.innerHTML=''; return; }
+  if(!window._db||!window._fs) return;
+  el.innerHTML='<div style="color:var(--text2);font-size:0.82rem;padding:0.5rem 0">جارٍ البحث...</div>';
+  try {
+    const { collection, getDocs, query, where, limit } = window._fs;
+    const snap = await getDocs(query(collection(window._db,'users'), where('nameLower','>=',q.toLowerCase()), where('nameLower','<',q.toLowerCase()+'\uf8ff'), limit(8)));
+    let results=[];
+    snap.forEach(d=>{ if(d.id!==window._currentUser?.uid) results.push({id:d.id,...d.data()}); });
+    el.innerHTML='';
+    if(!results.length){ el.innerHTML='<div style="color:var(--text2);font-size:0.82rem;padding:0.5rem 0">لا نتائج</div>'; return; }
+    results.forEach(u=>{
+      const isFriend=(window._currentUser?.friends||[]).includes(u.id);
+      const div=document.createElement('div'); div.className='friend-card';
+      div.innerHTML=`
+        <div class="friend-avatar" style="background:${avatarColor(u.id)}">${initials(u.name)}</div>
+        <div class="friend-info"><div class="friend-name">${u.name}</div><div class="friend-elo">${u.elo||1200} ELO</div></div>
+        <div class="friend-actions">
+          ${isFriend
+            ? '<span class="badge-green">صديق ✓</span>'
+            : `<button class="btn-gold btn-sm" onclick="addFriend('${u.id}','${u.name}')">+ أضف</button>`}
+        </div>`;
+      el.appendChild(div);
+    });
+  } catch(e){ console.warn('search:', e); }
+};
+
+window.addFriend = async function(uid, name) {
+  if(!window._currentUser||!window._db||!window._fs) { openAuth('login'); return; }
+  try {
+    const { doc, updateDoc, arrayUnion } = window._fs;
+    await updateDoc(doc(window._db,'users',window._currentUser.uid), { friends: arrayUnion(uid) });
+    window._currentUser.friends = [...(window._currentUser.friends||[]), uid];
+    addNotification(uid, {type:'friend_request', from: window._currentUser.name, text:`${window._currentUser.name} أضافك صديقاً`});
+    document.getElementById('friend-search').value='';
+    document.getElementById('search-results').innerHTML='';
+    await loadFriends();
+  } catch(e){ console.warn('add friend:', e); }
+};
+
+window.removeFriend = async function(uid) {
+  if(!window._currentUser||!window._db||!window._fs) return;
+  if(!confirm('هل تريد إزالة هذا الصديق؟')) return;
+  try {
+    const { doc, updateDoc, arrayRemove } = window._fs;
+    await updateDoc(doc(window._db,'users',window._currentUser.uid), { friends: arrayRemove(uid) });
+    window._currentUser.friends = (window._currentUser.friends||[]).filter(f=>f!==uid);
+    await loadFriends();
+  } catch(e){ console.warn('remove friend:', e); }
+};
+
+// ─────────── COMPETITIONS ───────────
+async function loadCompetitions() {
+  if(!window._currentUser||!window._db||!window._fs) return;
+  try {
+    const { collection, getDocs, query, where } = window._fs;
+    const snap = await getDocs(query(collection(window._db,'competitions'), where('participants','array-contains',window._currentUser.uid)));
+    competitionsList=[];
+    snap.forEach(d=>competitionsList.push({id:d.id,...d.data()}));
+    renderCompetitions();
+  } catch(e){ console.warn('competitions:', e); }
+}
+
+function renderCompetitions() {
+  const el = document.getElementById('competitions-list');
+  if(!competitionsList.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">⚔️</div><p>لا منافسات نشطة</p></div>'; return; }
+  el.innerHTML='';
+  competitionsList.forEach(comp=>{
+    const div=document.createElement('div'); div.className='comp-card';
+    const leaderboard = (comp.scores||[]).sort((a,b)=>b.score-a.score);
+    let lbHtml='';
+    leaderboard.slice(0,5).forEach((entry,i)=>{
+      const isMe=entry.uid===window._currentUser?.uid;
+      lbHtml+=`<div class="comp-row ${isMe?'mine':''}">
+        <span class="comp-rank-num">${i+1}</span>
+        <div class="comp-av" style="background:${avatarColor(entry.uid)}">${initials(entry.name)}</div>
+        <span class="comp-name">${entry.name}${isMe?' (أنت)':''}</span>
+        <span class="comp-score">${entry.score} pts</span>
+      </div>`;
+    });
+    div.innerHTML=`
+      <div class="comp-title">⚔️ ${comp.name||'منافسة'}</div>
+      <div class="comp-meta">
+        <span>📅 ينتهي: ${comp.endsAt||'—'}</span>
+        <span>👥 ${(comp.participants||[]).length} مشاركون</span>
+      </div>
+      <div class="comp-leaderboard">${lbHtml||'<div style="color:var(--text2);font-size:0.8rem;text-align:center;padding:0.5rem">لا نتائج بعد</div>'}</div>`;
+    el.appendChild(div);
+  });
+}
+
+window.createCompetition = async function() {
+  if(!window._currentUser) { openAuth('login'); return; }
+  const name = prompt('اسم المنافسة:');
+  if(!name) return;
+  const fids = friendsList.map(f=>f.id);
+  if(!fids.length){ alert('أضف أصدقاء أولاً!'); return; }
+  try {
+    const { collection, addDoc, serverTimestamp } = window._fs;
+    await addDoc(collection(window._db,'competitions'),{
+      name, createdBy: window._currentUser.uid,
+      participants: [window._currentUser.uid, ...fids],
+      scores: [{uid:window._currentUser.uid, name:window._currentUser.name, score:elo}],
+      createdAt: serverTimestamp(),
+      endsAt: new Date(Date.now()+7*86400000).toLocaleDateString('ar-DZ')
+    });
+    // notify friends
+    fids.forEach(fid=>addNotification(fid,{type:'competition',text:`${window._currentUser.name} دعاك لمنافسة: ${name}`}));
+    await loadCompetitions();
+  } catch(e){ console.warn('create comp:', e); }
+};
+
+window.challengeFriend = function(uid, name) {
+  if(!window._currentUser) { openAuth('login'); return; }
+  if(confirm(`تحدّي ${name}؟`)) {
+    window._fs && window._fs.collection && createCompWithFriend(uid, name);
+  }
+};
+
+async function createCompWithFriend(uid, name) {
+  try {
+    const { collection, addDoc, serverTimestamp } = window._fs;
+    await addDoc(collection(window._db,'competitions'),{
+      name: `تحدّي ${window._currentUser.name} vs ${name}`,
+      createdBy: window._currentUser.uid,
+      participants: [window._currentUser.uid, uid],
+      scores: [{uid:window._currentUser.uid,name:window._currentUser.name,score:elo}],
+      createdAt: serverTimestamp(),
+      endsAt: new Date(Date.now()+3*86400000).toLocaleDateString('ar-DZ')
+    });
+    addNotification(uid,{type:'challenge',text:`${window._currentUser.name} تحدّاك في Infinitum!`});
+    await loadCompetitions();
+  } catch(e){ console.warn(e); }
+}
+
+// ─────────── CHAT ───────────
+function renderChatFriends() {
+  const el = document.getElementById('chat-friends-list');
+  if(!friendsList.length){ el.innerHTML='<div class="empty-state" style="padding:1.5rem 0"><div class="empty-icon" style="font-size:2rem">💬</div><p style="font-size:0.8rem">أضف أصدقاء للمحادثة</p></div>'; return; }
+  el.innerHTML='';
+  friendsList.forEach(f=>{
+    const div=document.createElement('div'); div.className='chat-friend-item'+(currentChatFriendId===f.id?' active-chat':'');
+    div.onclick=()=>openChat(f.id,f.name||'صديق');
+    div.innerHTML=`
+      <div class="chat-friend-av" style="background:${avatarColor(f.id)}">${initials(f.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="chat-friend-name">${f.name||'مجهول'}</div>
+        <div class="chat-last-msg">اضغط للمحادثة</div>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+window.openChat = function(uid, name) {
+  if(!window._currentUser) { openAuth('login'); return; }
+  currentChatFriendId = uid;
+  showPage('chat');
+  document.getElementById('chat-empty-state').style.display='none';
+  const active=document.getElementById('chat-active');
+  active.style.display='flex';
+  active.style.flexDirection='column';
+  active.style.flex='1';
+  document.getElementById('chat-topbar-name').textContent=name;
+  document.getElementById('chat-topbar-av').textContent=initials(name);
+  document.getElementById('chat-topbar-av').style.background=avatarColor(uid);
+  document.getElementById('chat-topbar-status').textContent='متصل ✓';
+  renderChatFriends();
+  listenMessages(uid);
+};
+
+function getChatId(a, b) { return [a,b].sort().join('_'); }
+
+function listenMessages(friendId) {
+  if(chatUnsubscribe) chatUnsubscribe();
+  if(!window._db||!window._fs) return;
+  const chatId = getChatId(window._currentUser.uid, friendId);
+  const { collection, query, orderBy, onSnapshot } = window._fs;
+  const q = query(collection(window._db,'chats',chatId,'messages'), orderBy('createdAt'));
+  chatUnsubscribe = onSnapshot(q, snap=>{
+    const el=document.getElementById('chat-messages'); el.innerHTML='';
+    snap.forEach(d=>{
+      const msg={id:d.id,...d.data()};
+      const isMe=msg.from===window._currentUser.uid;
+      const div=document.createElement('div'); div.className='chat-msg'+(isMe?' mine':'');
+      div.innerHTML=`
+        <div class="msg-bubble">${escHtml(msg.text)}</div>
+        <div class="msg-time">${timeAgo(msg.createdAt)}</div>`;
+      el.appendChild(div);
+    });
+    el.scrollTop=el.scrollHeight;
+  }, e=>{ if(e.code==='permission-denied') console.warn('chat permission — set Firestore rules'); });
+}
+
+window.sendMessage = async function() {
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();
+  if(!text||!currentChatFriendId||!window._currentUser) return;
+  inp.value='';
+  const chatId=getChatId(window._currentUser.uid, currentChatFriendId);
+  try {
+    const { collection, addDoc, serverTimestamp, doc, setDoc } = window._fs;
+    await setDoc(doc(window._db,'chats',chatId),{participants:[window._currentUser.uid,currentChatFriendId]},{merge:true});
+    await addDoc(collection(window._db,'chats',chatId,'messages'),{
+      text, from:window._currentUser.uid, createdAt:serverTimestamp()
+    });
+  } catch(e){ console.warn('send msg:', e); }
+};
+
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ─────────── NOTIFICATIONS ───────────
+async function loadNotifications() {
+  if(!window._db||!window._fs||!window._currentUser) return;
+  try {
+    const { collection, getDocs, query, orderBy, limit } = window._fs;
+    const snap = await getDocs(query(collection(window._db,'users',window._currentUser.uid,'notifications'), orderBy('createdAt','desc'), limit(20)));
+    notificationsList=[];
+    snap.forEach(d=>notificationsList.push({id:d.id,...d.data()}));
+    renderNotifications();
+  } catch(e){ console.warn('notifs:', e); }
+}
+
+async function addNotification(uid, data) {
+  if(!window._db||!window._fs) return;
+  try {
+    const { collection, addDoc, serverTimestamp } = window._fs;
+    await addDoc(collection(window._db,'users',uid,'notifications'),{...data, read:false, createdAt:serverTimestamp()});
+  } catch(e){ console.warn('notif:', e); }
+}
+
+function renderNotifications() {
+  const el=document.getElementById('notif-list');
+  const unread=notificationsList.filter(n=>!n.read).length;
+  document.getElementById('notif-dot').className='notif-dot'+(unread>0?' show':'');
+  if(!notificationsList.length){ el.innerHTML='<div class="notif-item"><div class="notif-text" style="color:var(--text2)">لا إشعارات</div></div>'; return; }
+  el.innerHTML='';
+  notificationsList.forEach(n=>{
+    const icons={friend_request:'👋',competition:'⚔️',challenge:'🎯',default:'🔔'};
+    const div=document.createElement('div'); div.className='notif-item'+(n.read?'':' unread');
+    div.innerHTML=`
+      <div class="notif-icon">${icons[n.type]||icons.default}</div>
+      <div><div class="notif-text">${n.text||''}</div><div class="notif-time">${timeAgo(n.createdAt)}</div></div>`;
+    el.appendChild(div);
+  });
+}
+
+window.toggleNotif = function() {
+  document.getElementById('notif-panel').classList.toggle('open');
+};
+document.addEventListener('click', e=>{ if(!e.target.closest('.notif-panel')&&!e.target.closest('#notif-btn')) document.getElementById('notif-panel').classList.remove('open'); });
+
+// ─────────── AUTH ───────────
+window.openAuth = function(type) {
+  document.getElementById('login-page').classList.toggle('open', type==='login');
+  document.getElementById('signup-page').classList.toggle('open', type==='signup');
+  clearAuthForms();
+};
+window.closeAuth = function() { document.getElementById('login-page').classList.remove('open'); document.getElementById('signup-page').classList.remove('open'); };
+function clearAuthForms(){ ['login-email','login-pass','signup-name','signup-email','signup-pass','signup-pass2'].forEach(id=>{ const e=document.getElementById(id); if(e){e.value='';e.className='auth-input';} }); }
+
+window.doLogin = async function() {
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  document.getElementById('login-error').style.display='none';
+  let ok=true;
+  if(!validateEmail(email)){ showFE('login-email-err','بريد غير صحيح'); document.getElementById('login-email').classList.add('err'); ok=false; }
+  else{ hideFE('login-email-err'); document.getElementById('login-email').classList.remove('err'); }
+  if(!pass){ showFE('login-pass-err','أدخل كلمة المرور'); document.getElementById('login-pass').classList.add('err'); ok=false; }
+  else{ hideFE('login-pass-err'); document.getElementById('login-pass').classList.remove('err'); }
+  if(!ok) return;
+  const btn=document.getElementById('login-btn'); btn.textContent='جارٍ...'; btn.disabled=true;
+  try {
+    await window._authFns.signInWithEmailAndPassword(window._auth, email, pass);
+    document.getElementById('login-success').textContent='✅ تم تسجيل الدخول!'; document.getElementById('login-success').style.display='block';
+    setTimeout(closeAuth, 1000);
+  } catch(e) {
+    const msgs={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/too-many-requests':'حاول لاحقاً'};
+    showAE('login-error', msgs[e.code]||'حدث خطأ');
+  } finally { btn.textContent='تسجيل الدخول →'; btn.disabled=false; }
+};
+
+window.doSignup = async function() {
+  const name=document.getElementById('signup-name').value.trim();
+  const email=document.getElementById('signup-email').value.trim();
+  const pass=document.getElementById('signup-pass').value;
+  const pass2=document.getElementById('signup-pass2').value;
+  document.getElementById('signup-error').style.display='none';
+  let ok=true;
+  if(name.length<2){ showFE('signup-name-err','أدخل اسمك'); ok=false; }else hideFE('signup-name-err');
+  if(!validateEmail(email)){ showFE('signup-email-err','بريد غير صحيح'); ok=false; }else hideFE('signup-email-err');
+  if(pass.length<8){ showFE('signup-pass-err','8 أحرف على الأقل'); ok=false; }else hideFE('signup-pass-err');
+  if(pass!==pass2){ showFE('signup-pass2-err','كلمتا المرور غير متطابقتين'); ok=false; }else hideFE('signup-pass2-err');
+  if(!ok) return;
+  const btn=document.getElementById('signup-btn'); btn.textContent='جارٍ...'; btn.disabled=true;
+  try {
+    const cred = await window._authFns.createUserWithEmailAndPassword(window._auth, email, pass);
+    const { doc, setDoc } = window._fs;
+    await setDoc(doc(window._db,'users',cred.user.uid),{
+      name, nameLower:name.toLowerCase(), email, role:'student',
+      elo:1200, solved:0, correct:0, streak:0, bestElo:1200, dailyXp:0,
+      friends:[], progress:{}, createdAt:new Date().toISOString()
+    });
+    document.getElementById('signup-success').textContent='🎉 مرحباً '+name+'!'; document.getElementById('signup-success').style.display='block';
+    setTimeout(closeAuth,1200);
+  } catch(e){
+    const msgs={'auth/email-already-in-use':'البريد مستخدم بالفعل','auth/weak-password':'كلمة مرور ضعيفة'};
+    showAE('signup-error', msgs[e.code]||'حدث خطأ');
+  } finally { btn.textContent='إنشاء الحساب ✓'; btn.disabled=false; }
+};
+
+window.logout = async function() {
+  if(window._authFns) await window._authFns.signOut(window._auth);
+  window._currentUser=null; window._isAdmin=false;
+  elo=1200; solved=0; correctCount=0; streak=0; bestElo=1200; friendsList=[]; competitionsList=[];
+  updateUI(); updateNavUser(); showPage('home');
+};
+
+function showFE(id,msg){ const e=document.getElementById(id); if(e){e.textContent=msg;e.style.display='block';} }
+function hideFE(id){ const e=document.getElementById(id); if(e) e.style.display='none'; }
+function showAE(id,msg){ const e=document.getElementById(id); if(e){e.textContent=msg;e.style.display='block';} }
+
+window.togglePass = function(id,btn){ const i=document.getElementById(id); if(!i)return; const s=i.type==='password'; i.type=s?'text':'password'; btn.textContent=s?'🙈':'👁'; };
+window.checkStrength = function(v){ const fill=document.getElementById('strength-fill'); const text=document.getElementById('strength-text'); if(!fill||!text)return; let s=0; if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/[0-9]/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++; const c=['','var(--red)','#ff9800','var(--gold)','var(--green)']; const l=['','ضعيفة','متوسطة','جيدة','قوية ✓']; fill.style.width=(s*25)+'%'; fill.style.background=c[s]||''; text.textContent=v.length?l[s]||'':''; text.style.color=c[s]||''; };
+
+function updateNavUser() {
+  const user=window._currentUser;
+  if(user){
+    document.getElementById('nav-guest').style.display='none';
+    document.getElementById('nav-user').style.display='flex';
+    document.getElementById('nav-avatar').textContent=initials(user.name);
+    document.getElementById('nav-username').textContent=(user.name||'').split(' ')[0];
+    document.getElementById('admin-btn').style.display=window._isAdmin?'block':'none';
+  } else {
+    document.getElementById('nav-guest').style.display='flex';
+    document.getElementById('nav-user').style.display='none';
+    document.getElementById('admin-btn').style.display='none';
+  }
+}
+
+// ═══════════════════════════════════════════
+//  ADMIN DASHBOARD
+// ═══════════════════════════════════════════
+let adminSection = 'overview';
+let adminSelectedUnit = null;
+let adminSelectedLesson = null;
+let adminCorrectOpt = 0;
+
+window.openAdmin = function() {
+  if(!window._isAdmin) return;
+  document.getElementById('admin-page').classList.add('open');
+  renderAdminSection('overview');
+};
+window.closeAdmin = function() { document.getElementById('admin-page').classList.remove('open'); };
+
+window.adminTab = function(section, el) {
+  adminSection = section;
+  document.querySelectorAll('.admin-menu-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  renderAdminSection(section);
+};
+
+async function renderAdminSection(section) {
+  const content = document.getElementById('admin-content');
+
+  if(section==='overview') {
+    let userCount=0, qCount=0, unitCount=0;
+    try {
+      const { collection, getDocs } = window._fs;
+      const [us,qs,uns] = await Promise.all([
+        getDocs(collection(window._db,'users')),
+        getDocs(collection(window._db,'questions')),
+        getDocs(collection(window._db,'units'))
+      ]);
+      userCount=us.size; qCount=qs.size; unitCount=uns.size;
+    } catch(e){}
+    content.innerHTML = `
+      <div class="admin-topbar"><div class="admin-page-title">📊 نظرة عامة</div></div>
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="admin-stat-val">${userCount}</div><div class="admin-stat-lbl">مستخدمون</div></div>
+        <div class="admin-stat"><div class="admin-stat-val">${unitCount}</div><div class="admin-stat-lbl">وحدات</div></div>
+        <div class="admin-stat"><div class="admin-stat-val">${qCount}</div><div class="admin-stat-lbl">تمارين</div></div>
+      </div>
+      <div class="form-card">
+        <h4>📌 ملاحظات</h4>
+        <p style="color:var(--text2);font-size:0.85rem;line-height:1.8">
+          • استخدم قسم <strong>الوحدات</strong> لإضافة وحدات جديدة مع أيقوناتها وألوانها.<br/>
+          • استخدم قسم <strong>الدروس</strong> لإضافة دروس داخل الوحدات.<br/>
+          • استخدم قسم <strong>التمارين</strong> لإضافة أسئلة وربطها بالدروس.<br/>
+          • استخدم قسم <strong>المستخدمون</strong> لإدارة الحسابات وتعيين الأدمن.
+        </p>
+      </div>`;
+  }
+
+  else if(section==='units') {
+    content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">🗂 الوحدات</div></div>
+      <div class="form-msg" id="unit-msg"></div>
+      <div class="form-card">
+        <h4>➕ إضافة وحدة جديدة</h4>
+        <div class="form-row">
+          <div class="form-field"><label>اسم الوحدة</label><input class="form-input" id="u-name" placeholder="مثال: التحليل الرياضي"/></div>
+          <div class="form-field"><label>الترتيب</label><input class="form-input" id="u-order" type="number" placeholder="1" value="1"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>العنوان الفرعي (الفرنسية)</label><input class="form-input" id="u-sub" placeholder="Analyse mathématique"/></div>
+          <div class="form-field"><label>الأيقونة (رمز تعبيري)</label><input class="form-input" id="u-icon" placeholder="∫" style="font-size:1.2rem"/></div>
+        </div>
+        <div class="form-field"><label>اللون</label><input class="form-input" id="u-color" type="color" value="#f5c518" style="height:42px;cursor:pointer"/></div>
+        <button class="btn-gold" onclick="adminAddUnit()">➕ إضافة الوحدة</button>
+      </div>
+      <div class="form-card">
+        <h4>📋 الوحدات الموجودة</h4>
+        <div id="admin-units-list"></div>
+      </div>`;
+    adminRenderUnitsList();
+  }
+
+  else if(section==='lessons') {
+    const unitOpts = units.map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+    content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">📝 الدروس</div></div>
+      <div class="form-msg" id="lesson-msg"></div>
+      <div class="form-card">
+        <h4>➕ إضافة درس جديد</h4>
+        <div class="form-row">
+          <div class="form-field"><label>الوحدة</label><select class="form-select" id="l-unit">${unitOpts}</select></div>
+          <div class="form-field"><label>اسم الدرس</label><input class="form-input" id="l-name" placeholder="مثال: النهايات الأساسية"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>الصعوبة</label><select class="form-select" id="l-diff"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div>
+          <div class="form-field"><label>الأيقونة</label><input class="form-input" id="l-icon" placeholder="📝"/></div>
+        </div>
+        <div class="form-field"><label>الوصف (اختياري)</label><input class="form-input" id="l-desc" placeholder="وصف قصير للدرس..."/></div>
+        <button class="btn-gold" onclick="adminAddLesson()">➕ إضافة الدرس</button>
+      </div>
+      <div class="form-card">
+        <h4>📋 الدروس الموجودة</h4>
+        <div class="admin-tabs" id="lessons-unit-tabs">${units.map(u=>`<button class="admin-tab-btn" onclick="adminFilterLessons('${u.id}',this)">${u.name}</button>`).join('')}</div>
+        <div id="admin-lessons-list"></div>
+      </div>`;
+    if(units.length) { const first=document.querySelector('.admin-tab-btn'); if(first){first.classList.add('active'); adminFilterLessons(units[0].id, first);} }
+  }
+
+  else if(section==='questions') {
+    const unitOpts = units.map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+    content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">❓ التمارين</div></div>
+      <div class="form-msg" id="q-msg"></div>
+      <div class="form-card">
+        <h4>➕ إضافة تمرين جديد</h4>
+        <div class="form-row">
+          <div class="form-field"><label>الوحدة</label><select class="form-select" id="q-unit" onchange="adminLoadLessonsForQ()">${unitOpts}</select></div>
+          <div class="form-field"><label>الدرس</label><select class="form-select" id="q-lesson"><option>اختر الوحدة أولاً</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>النوع</label><select class="form-select" id="q-type" onchange="adminToggleQType()"><option value="mcq">اختيار متعدد</option><option value="number">إجابة رقمية</option></select></div>
+          <div class="form-field"><label>الصعوبة</label><select class="form-select" id="q-diff2"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div>
+        </div>
+        <div class="form-field"><label>نص السؤال (LaTeX مدعوم)</label><textarea class="form-textarea" id="q-text" placeholder="اكتب السؤال... مثال: احسب \\(\\lim_{x\\to 0}\\frac{\\sin x}{x}\\)"></textarea></div>
+        <div id="q-mcq-sec">
+          <div class="form-field"><label>الخيارات (اضغط "صحيح" على الإجابة الصحيحة)</label>
+            <div class="opts-builder">
+              ${[0,1,2,3].map(i=>`<div class="opt-row"><input class="form-input" id="qopt-${i}" placeholder="الخيار ${['أ','ب','ج','د'][i]}"/><button class="opt-correct-btn${i===0?' selected':''}" id="qcorr-${i}" onclick="adminSetCorrect(${i})">✓ صحيح</button></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div id="q-num-sec" style="display:none">
+          <div class="form-field"><label>الإجابة الصحيحة</label><input class="form-input" id="q-answer" placeholder="مثال: 3 أو 1/2 أو 0.5"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>التلميح</label><input class="form-input" id="q-hint2" placeholder="تلميح للطالب..."/></div>
+          <div class="form-field"><label>الشرح التفصيلي</label><input class="form-input" id="q-explain2" placeholder="الشرح بعد الإجابة..."/></div>
+        </div>
+        <button class="btn-gold" onclick="adminAddQuestion()">➕ إضافة التمرين</button>
+      </div>
+      <div class="form-card">
+        <h4>📋 التمارين الموجودة</h4>
+        <div class="admin-tabs" id="q-unit-tabs">${units.map(u=>`<button class="admin-tab-btn" onclick="adminFilterQ('${u.id}',this)">${u.name}</button>`).join('')}</div>
+        <div id="admin-q-list2"></div>
+      </div>`;
+    adminLoadLessonsForQ();
+    if(units.length){ const first=document.querySelector('#q-unit-tabs .admin-tab-btn'); if(first){first.classList.add('active'); adminFilterQ(units[0].id,first);} }
+  }
+
+  else if(section==='users') {
+    content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">👤 المستخدمون</div></div>
+      <div class="form-msg" id="users-msg"></div>
+      <div id="admin-users-list"><div style="color:var(--text2);font-size:0.85rem">جارٍ التحميل...</div></div>`;
+    adminLoadUsers();
+  }
+
+  else if(section==='competitions') {
+    content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">⚔️ المنافسات</div></div>
+      <div id="admin-comps-list"></div>`;
+    adminLoadComps();
+  }
+}
+
+// ── UNITS ADMIN ──
+async function adminRenderUnitsList() {
+  const el=document.getElementById('admin-units-list'); if(!el) return;
+  if(!units.length){ el.innerHTML='<div class="empty-state"><p>لا وحدات بعد</p></div>'; return; }
+  el.innerHTML='';
+  units.forEach(u=>{
+    const div=document.createElement('div'); div.style.cssText='display:flex;align-items:center;gap:1rem;padding:0.8rem 0;border-bottom:1px solid var(--border2)';
+    div.innerHTML=`
+      <span style="font-size:1.3rem">${u.icon||'📖'}</span>
+      <div style="flex:1"><div style="font-weight:700;font-size:0.9rem">${u.name}</div><div style="font-size:0.74rem;color:var(--text2)">${u.subtitle||''} · ترتيب: ${u.order||0}</div></div>
+      <span style="width:14px;height:14px;border-radius:50%;background:${u.color||'#gold'};display:inline-block;border:1px solid rgba(255,255,255,0.1)"></span>
+      <button class="btn-danger" onclick="adminDeleteUnit('${u.id}')">🗑️ حذف</button>`;
+    el.appendChild(div);
+  });
+}
+
+window.adminAddUnit = async function() {
+  const name=document.getElementById('u-name').value.trim();
+  const sub=document.getElementById('u-sub').value.trim();
+  const icon=document.getElementById('u-icon').value.trim();
+  const order=parseInt(document.getElementById('u-order').value)||1;
+  const color=document.getElementById('u-color').value;
+  if(!name){ showAdminMsg('unit-msg','أدخل اسم الوحدة','error'); return; }
+  try {
+    const { collection, addDoc } = window._fs;
+    await addDoc(collection(window._db,'units'),{name, subtitle:sub, icon, order, color, lessons:[], createdAt:new Date().toISOString()});
+    showAdminMsg('unit-msg','تم إضافة الوحدة ✅','success');
+    document.getElementById('u-name').value=''; document.getElementById('u-sub').value=''; document.getElementById('u-icon').value='';
+    await loadUnits();
+    adminRenderUnitsList();
+  } catch(e){ showAdminMsg('unit-msg','خطأ: '+e.message,'error'); }
+};
+
+window.adminDeleteUnit = async function(id) {
+  if(!confirm('حذف هذه الوحدة نهائياً؟')) return;
+  try { const { doc, deleteDoc } = window._fs; await deleteDoc(doc(window._db,'units',id)); await loadUnits(); adminRenderUnitsList(); showAdminMsg('unit-msg','تم الحذف','success'); } catch(e){ showAdminMsg('unit-msg','خطأ','error'); }
+};
+
+// ── LESSONS ADMIN ──
+window.adminAddLesson = async function() {
+  const unitId=document.getElementById('l-unit').value;
+  const name=document.getElementById('l-name').value.trim();
+  const diff=document.getElementById('l-diff').value;
+  const icon=document.getElementById('l-icon').value.trim()||'📝';
+  const desc=document.getElementById('l-desc').value.trim();
+  if(!unitId||!name){ showAdminMsg('lesson-msg','أدخل اسم الدرس والوحدة','error'); return; }
+  const lessonId='lesson_'+Date.now();
+  try {
+    const { doc, updateDoc, arrayUnion } = window._fs;
+    await updateDoc(doc(window._db,'units',unitId),{ lessons:arrayUnion({id:lessonId,name,diff,icon,desc,questions:0}) });
+    showAdminMsg('lesson-msg','تم إضافة الدرس ✅','success');
+    document.getElementById('l-name').value=''; document.getElementById('l-desc').value='';
+    await loadUnits();
+    const activeTab=document.querySelector('#lessons-unit-tabs .admin-tab-btn.active');
+    if(activeTab) adminFilterLessons(unitId,activeTab);
+  } catch(e){ showAdminMsg('lesson-msg','خطأ: '+e.message,'error'); }
+};
+
+window.adminFilterLessons = function(unitId, btn) {
+  document.querySelectorAll('#lessons-unit-tabs .admin-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const unit=units.find(u=>u.id===unitId);
+  const el=document.getElementById('admin-lessons-list');
+  if(!unit||!unit.lessons?.length){ el.innerHTML='<div class="empty-state"><p>لا دروس في هذه الوحدة</p></div>'; return; }
+  el.innerHTML='<table class="admin-table"><thead><tr><th>الدرس</th><th>الصعوبة</th><th>المعرف</th><th>الإجراءات</th></tr></thead><tbody>'
+    + unit.lessons.map(l=>`<tr><td>${l.icon||'📝'} ${l.name}</td><td><span class="${l.diff==='easy'?'badge-green':l.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(l.diff)}</span></td><td style="font-family:monospace;font-size:0.72rem;color:var(--text2)">${l.id}</td><td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteLesson('${unitId}','${l.id}')">🗑️</button></td></tr>`).join('')
+    + '</tbody></table>';
+};
+
+window.adminDeleteLesson = async function(unitId, lessonId) {
+  if(!confirm('حذف هذا الدرس؟')) return;
+  const unit=units.find(u=>u.id===unitId);
+  const lesson=unit?.lessons?.find(l=>l.id===lessonId);
+  if(!lesson) return;
+  try {
+    const { doc, updateDoc, arrayRemove } = window._fs;
+    await updateDoc(doc(window._db,'units',unitId),{ lessons:arrayRemove(lesson) });
+    await loadUnits();
+    const activeTab=document.querySelector('#lessons-unit-tabs .admin-tab-btn.active');
+    if(activeTab) { const currUnit=units.find(u=>u.id===unitId); adminFilterLessons(unitId,activeTab); }
+  } catch(e){ console.warn(e); }
+};
+
+// ── QUESTIONS ADMIN ──
+window.adminLoadLessonsForQ = function() {
+  const unitId=document.getElementById('q-unit')?.value;
+  const sel=document.getElementById('q-lesson');
+  if(!sel) return;
+  const unit=units.find(u=>u.id===unitId);
+  if(!unit?.lessons?.length){ sel.innerHTML='<option>لا دروس في هذه الوحدة</option>'; return; }
+  sel.innerHTML=unit.lessons.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+};
+
+window.adminToggleQType = function() {
+  const type=document.getElementById('q-type').value;
+  document.getElementById('q-mcq-sec').style.display=type==='mcq'?'block':'none';
+  document.getElementById('q-num-sec').style.display=type==='number'?'block':'none';
+};
+
+window.adminSetCorrect = function(idx) {
+  adminCorrectOpt=idx;
+  for(let i=0;i<4;i++){ const b=document.getElementById('qcorr-'+i); if(b) b.className='opt-correct-btn'+(i===idx?' selected':''); }
+};
+
+window.adminAddQuestion = async function() {
+  const unitId=document.getElementById('q-unit').value;
+  const lessonId=document.getElementById('q-lesson').value;
+  const type=document.getElementById('q-type').value;
+  const diff=document.getElementById('q-diff2').value;
+  const text=document.getElementById('q-text').value.trim();
+  const hint=document.getElementById('q-hint2').value.trim();
+  const explain=document.getElementById('q-explain2').value.trim();
+  if(!text){ showAdminMsg('q-msg','أدخل نص السؤال','error'); return; }
+  if(!lessonId||lessonId.includes('لا ')){ showAdminMsg('q-msg','اختر درساً صحيحاً','error'); return; }
+  let qData={type,unitId,lessonId,diff,text,hint,explain,createdAt:new Date().toISOString()};
+  if(type==='mcq'){
+    const opts=[0,1,2,3].map(i=>document.getElementById('qopt-'+i)?.value.trim()||'');
+    if(opts.some(o=>!o)){ showAdminMsg('q-msg','أكمل جميع الخيارات','error'); return; }
+    qData.opts=opts; qData.correct=adminCorrectOpt;
+  } else {
+    const answer=document.getElementById('q-answer').value.trim();
+    if(!answer){ showAdminMsg('q-msg','أدخل الإجابة','error'); return; }
+    qData.answer=answer;
+  }
+  try {
+    const { collection, addDoc, doc, updateDoc } = window._fs;
+    await addDoc(collection(window._db,'questions'),qData);
+    // update lesson question count
+    const unit=units.find(u=>u.id===unitId);
+    const lesson=unit?.lessons?.find(l=>l.id===lessonId);
+    if(lesson){ const newLessons=unit.lessons.map(l=>l.id===lessonId?{...l,questions:(l.questions||0)+1}:l); await updateDoc(doc(window._db,'units',unitId),{lessons:newLessons}); }
+    showAdminMsg('q-msg','تم إضافة التمرين ✅','success');
+    document.getElementById('q-text').value=''; document.getElementById('q-hint2').value=''; document.getElementById('q-explain2').value='';
+    [0,1,2,3].forEach(i=>{ const e=document.getElementById('qopt-'+i); if(e) e.value=''; });
+    document.getElementById('q-answer') && (document.getElementById('q-answer').value='');
+    await loadUnits();
+    const activeTab=document.querySelector('#q-unit-tabs .admin-tab-btn.active');
+    if(activeTab) adminFilterQ(unitId,activeTab);
+  } catch(e){ showAdminMsg('q-msg','خطأ: '+e.message,'error'); }
+};
+
+window.adminFilterQ = async function(unitId, btn) {
+  document.querySelectorAll('#q-unit-tabs .admin-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const el=document.getElementById('admin-q-list2'); el.innerHTML='<div style="color:var(--text2);font-size:0.82rem">جارٍ التحميل...</div>';
+  try {
+    const { collection, getDocs, query, where } = window._fs;
+    const snap=await getDocs(query(collection(window._db,'questions'),where('unitId','==',unitId)));
+    let qs=[]; snap.forEach(d=>qs.push({id:d.id,...d.data()}));
+    if(!qs.length){ el.innerHTML='<div class="empty-state"><p>لا تمارين لهذه الوحدة</p></div>'; return; }
+    el.innerHTML='<table class="admin-table"><thead><tr><th>السؤال</th><th>النوع</th><th>الصعوبة</th><th>الإجراءات</th></tr></thead><tbody>'
+      + qs.map(q=>`<tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.text.substring(0,70)}...</td><td>${q.type}</td><td><span class="${q.diff==='easy'?'badge-green':q.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(q.diff)}</span></td><td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteQ('${q.id}','${unitId}','${q.lessonId}')">🗑️</button></td></tr>`).join('')
+      +'</tbody></table>';
+  } catch(e){ el.innerHTML='<div class="empty-state"><p>خطأ</p></div>'; }
+};
+
+window.adminDeleteQ = async function(qId, unitId, lessonId) {
+  if(!confirm('حذف هذا التمرين؟')) return;
+  try {
+    const { doc, deleteDoc, updateDoc } = window._fs;
+    await deleteDoc(doc(window._db,'questions',qId));
+    // decrement count
+    const unit=units.find(u=>u.id===unitId);
+    if(unit?.lessons){
+      const newLessons=unit.lessons.map(l=>l.id===lessonId?{...l,questions:Math.max(0,(l.questions||1)-1)}:l);
+      await updateDoc(doc(window._db,'units',unitId),{lessons:newLessons});
+    }
+    await loadUnits();
+    const activeTab=document.querySelector('#q-unit-tabs .admin-tab-btn.active');
+    if(activeTab) adminFilterQ(unitId,activeTab);
+  } catch(e){ console.warn(e); }
+};
+
+// ── USERS ADMIN ──
+async function adminLoadUsers() {
+  const el=document.getElementById('admin-users-list'); if(!el) return;
+  try {
+    const { collection, getDocs, query, orderBy } = window._fs;
+    const snap=await getDocs(query(collection(window._db,'users'),orderBy('elo','desc')));
+    let users=[]; snap.forEach(d=>users.push({id:d.id,...d.data()}));
+    el.innerHTML='<table class="admin-table"><thead><tr><th>الاسم</th><th>البريد</th><th>ELO</th><th>الرتبة</th><th>الدور</th><th>الإجراءات</th></tr></thead><tbody>'
+      + users.map(u=>`<tr>
+        <td><strong>${u.name||'—'}</strong></td>
+        <td style="font-size:0.78rem;color:var(--text2)">${u.email||'—'}</td>
+        <td><span class="badge-gold">${u.elo||1200}</span></td>
+        <td>${getRank(u.elo||1200).emoji}</td>
+        <td>${u.role==='admin'?'<span class="badge-green">أدمن</span>':'<span style="color:var(--text2);font-size:0.78rem">طالب</span>'}</td>
+        <td><button class="btn-ghost btn-sm" onclick="adminToggleRole('${u.id}','${u.role||'student'}')">${u.role==='admin'?'🔽 إزالة الأدمن':'🔼 جعله أدمن'}</button></td>
+      </tr>`).join('')
+      +'</tbody></table>';
+  } catch(e){ el.innerHTML='<div class="empty-state"><p>خطأ في التحميل</p></div>'; }
+}
+
+window.adminToggleRole = async function(uid, currentRole) {
+  if(!confirm('تغيير دور هذا المستخدم؟')) return;
+  const newRole = currentRole==='admin'?'student':'admin';
+  try {
+    const { doc, updateDoc } = window._fs;
+    await updateDoc(doc(window._db,'users',uid),{role:newRole});
+    showAdminMsg('users-msg','تم تغيير الدور ✅','success');
+    adminLoadUsers();
+  } catch(e){ showAdminMsg('users-msg','خطأ','error'); }
+};
+
+// ── COMPETITIONS ADMIN ──
+async function adminLoadComps() {
+  const el=document.getElementById('admin-comps-list'); if(!el) return;
+  try {
+    const { collection, getDocs } = window._fs;
+    const snap=await getDocs(collection(window._db,'competitions'));
+    let comps=[]; snap.forEach(d=>comps.push({id:d.id,...d.data()}));
+    if(!comps.length){ el.innerHTML='<div class="empty-state"><div class="empty-icon">⚔️</div><p>لا منافسات</p></div>'; return; }
+    el.innerHTML='<table class="admin-table"><thead><tr><th>الاسم</th><th>المشاركون</th><th>تنتهي</th><th>الإجراءات</th></tr></thead><tbody>'
+      + comps.map(c=>`<tr><td><strong>${c.name||'—'}</strong></td><td>${(c.participants||[]).length}</td><td style="font-size:0.8rem">${c.endsAt||'—'}</td><td><button class="btn-danger" onclick="adminDeleteComp('${c.id}')">🗑️ حذف</button></td></tr>`).join('')
+      +'</tbody></table>';
+  } catch(e){ el.innerHTML='<div class="empty-state"><p>خطأ</p></div>'; }
+}
+
+window.adminDeleteComp = async function(id) {
+  if(!confirm('حذف هذه المنافسة؟')) return;
+  try { const { doc, deleteDoc } = window._fs; await deleteDoc(doc(window._db,'competitions',id)); adminLoadComps(); } catch(e){}
+};
+
+// ── ADMIN UTILS ──
+function showAdminMsg(id, msg, type) {
+  const el=document.getElementById(id); if(!el) return;
+  el.textContent=msg; el.className='form-msg '+type;
+  setTimeout(()=>{ el.className='form-msg'; },4000);
+}
+
+// ─────────── INIT ───────────
+updateUI();
+updateNavUser();
+
+const obs = new IntersectionObserver(entries => entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('v'); }),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// close notif panel on outside click (already done above)
+</script>
+</body>
+</html>
