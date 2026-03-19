@@ -4,25 +4,6 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Infinitum – تحدّى نفسك في الرياضيات</title>
-
-<!--
-  ╔══════════════════════════════════════════════════════╗
-  ║  INFINITUM – Open Source Math Platform               ║
-  ║  Before deploying, set your own Firebase config:     ║
-  ║                                                      ║
-  ║  const firebaseConfig = {                            ║
-  ║    apiKey: "YOUR_API_KEY",                           ║
-  ║    authDomain: "YOUR_PROJECT.firebaseapp.com",       ║
-  ║    projectId: "YOUR_PROJECT_ID",                     ║
-  ║    storageBucket: "YOUR_PROJECT.appspot.com",        ║
-  ║    messagingSenderId: "YOUR_SENDER_ID",              ║
-  ║    appId: "YOUR_APP_ID"                              ║
-  ║  };                                                  ║
-  ║                                                      ║
-  ║  Also set your Gemini API key in GEMINI_API_KEY.     ║
-  ╚══════════════════════════════════════════════════════╝
--->
-
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Cairo:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <script>
 MathJax = {
@@ -40,6 +21,16 @@ MathJax = {
   --text:#eef2ff;--text2:#8892a4;--text3:#5a6478;
   --border:rgba(245,197,24,0.12);--border2:rgba(255,255,255,0.06);
   --radius:14px;--radius-lg:22px;
+  /* Category colors */
+  --cat-app:#4fc3f7;       /* تطبيقات – أزرق */
+  --cat-app-bg:rgba(79,195,247,0.08);
+  --cat-app-border:rgba(79,195,247,0.25);
+  --cat-ex:#f5c518;        /* تدريبات – ذهبي */
+  --cat-ex-bg:rgba(245,197,24,0.08);
+  --cat-ex-border:rgba(245,197,24,0.25);
+  --cat-comp:#ce93d8;      /* تمارين شاملة – بنفسجي */
+  --cat-comp-bg:rgba(206,147,216,0.08);
+  --cat-comp-border:rgba(206,147,216,0.25);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -48,11 +39,9 @@ body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overf
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:rgba(245,197,24,0.3);border-radius:3px}
 
-/* ── BG EFFECTS ── */
 .bg-noise{position:fixed;inset:0;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
 .bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(245,197,24,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,197,24,0.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
 
-/* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(7,9,15,0.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
 .nav-brand{display:flex;align-items:center;gap:0.5rem;font-family:'Tajawal',sans-serif;font-size:1.35rem;font-weight:900;color:var(--gold);cursor:pointer;text-decoration:none}
 .nav-brand .inf-sym{font-size:1.5rem;animation:spin-slow 10s linear infinite;display:inline-block}
@@ -73,11 +62,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .notif-dot{position:absolute;top:4px;right:4px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg);display:none}
 .notif-dot.show{display:block}
 
-/* ── PAGES ── */
 .page{position:relative;z-index:1;display:none;padding-top:62px;min-height:100vh}
 .page.active{display:block}
 
-/* ── HOME / HERO ── */
 .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 3rem;min-height:calc(100vh - 62px)}
 .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(245,197,24,0.07);border:1px solid rgba(245,197,24,0.2);border-radius:50px;padding:0.35rem 1.1rem;font-size:0.82rem;color:var(--gold);margin-bottom:2rem;animation:fadeIn 0.6s ease both}
 .hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.6rem,6.5vw,5rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem;animation:fadeUp 0.7s ease 0.1s both}
@@ -85,7 +72,44 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .hero p{font-size:clamp(0.93rem,2vw,1.12rem);color:var(--text2);max-width:540px;margin:0 auto 2.5rem;font-weight:300;animation:fadeUp 0.7s ease 0.2s both;line-height:1.9}
 .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.3s both}
 
-/* ── BUTTONS ── */
+/* ── CATEGORY BADGES ── */
+.cat-badge{display:inline-flex;align-items:center;gap:0.3rem;padding:0.22rem 0.75rem;border-radius:6px;font-size:0.76rem;font-weight:700;white-space:nowrap}
+.cat-app{background:var(--cat-app-bg);border:1px solid var(--cat-app-border);color:var(--cat-app)}
+.cat-ex{background:var(--cat-ex-bg);border:1px solid var(--cat-ex-border);color:var(--cat-ex)}
+.cat-comp{background:var(--cat-comp-bg);border:1px solid var(--cat-comp-border);color:var(--cat-comp)}
+
+/* Category selection tabs (for lesson start modal and admin) */
+.cat-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.cat-tab-btn{display:flex;align-items:center;gap:0.4rem;background:var(--bg3);border:1.5px solid var(--border2);color:var(--text2);padding:0.4rem 0.95rem;border-radius:9px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:600;transition:all 0.2s}
+.cat-tab-btn:hover{color:var(--text)}
+.cat-tab-btn.active-app{background:var(--cat-app-bg);border-color:var(--cat-app-border);color:var(--cat-app)}
+.cat-tab-btn.active-ex{background:var(--cat-ex-bg);border-color:var(--cat-ex-border);color:var(--cat-ex)}
+.cat-tab-btn.active-comp{background:var(--cat-comp-bg);border-color:var(--cat-comp-border);color:var(--cat-comp)}
+.cat-tab-btn.active-all{background:rgba(245,197,24,0.08);border-color:rgba(245,197,24,0.3);color:var(--gold)}
+
+/* Category breakdown mini pills on lesson nodes */
+.cat-mini-row{display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.25rem}
+.cat-mini{font-size:0.65rem;padding:0.1rem 0.45rem;border-radius:50px;font-weight:700}
+
+/* Lesson start modal */
+.lesson-start-modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.lesson-start-modal.open{display:flex}
+.lesson-start-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.8rem;max-width:420px;width:90%;animation:popIn 0.3s ease}
+.lesson-start-card h3{font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:0.3rem}
+.lesson-start-card p{color:var(--text2);font-size:0.85rem;margin-bottom:1.2rem;font-weight:300}
+.cat-option{display:flex;align-items:center;gap:1rem;padding:0.85rem 1.1rem;border-radius:12px;border:1.5px solid var(--border2);cursor:pointer;transition:all 0.22s;margin-bottom:0.6rem;position:relative}
+.cat-option:hover{transform:translateX(-3px)}
+.cat-option.cat-option-app:hover,.cat-option.cat-option-app.selected{border-color:var(--cat-app);background:var(--cat-app-bg)}
+.cat-option.cat-option-ex:hover,.cat-option.cat-option-ex.selected{border-color:var(--cat-ex);background:var(--cat-ex-bg)}
+.cat-option.cat-option-comp:hover,.cat-option.cat-option-comp.selected{border-color:var(--cat-comp);background:var(--cat-comp-bg)}
+.cat-option-all:hover,.cat-option-all.selected{border-color:rgba(245,197,24,0.4);background:rgba(245,197,24,0.05)}
+.cat-icon{font-size:1.5rem;flex-shrink:0}
+.cat-info{flex:1}
+.cat-name{font-weight:700;font-size:0.92rem;margin-bottom:0.1rem}
+.cat-desc{font-size:0.75rem;color:var(--text2)}
+.cat-count{font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:50px}
+.cat-elo-bonus{position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);font-size:0.68rem;font-weight:700;opacity:0.8}
+
 .btn-gold{background:var(--gold);color:#000;padding:0.8rem 1.8rem;border-radius:10px;font-size:0.95rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;box-shadow:0 0 28px rgba(245,197,24,0.2)}
 .btn-gold:hover{background:var(--gold2);box-shadow:0 0 45px rgba(245,197,24,0.4);transform:translateY(-2px)}
 .btn-ghost{background:transparent;color:var(--text);padding:0.8rem 1.8rem;border-radius:10px;font-size:0.95rem;font-weight:600;text-decoration:none;border:1px solid var(--border2);cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
@@ -96,12 +120,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .btn-green{background:var(--green);color:#000;padding:0.6rem 1.5rem;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;border:none;font-family:'Cairo',sans-serif;transition:all 0.2s}
 .btn-green:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
-/* ── RANKS STRIP ── */
 .ranks-strip{display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;padding:1.5rem 1.5rem;animation:fadeUp 0.7s ease 0.5s both}
 .rank-pill{display:flex;align-items:center;gap:0.45rem;background:var(--bg2);border:1px solid var(--border2);border-radius:50px;padding:0.38rem 0.95rem;font-size:0.78rem;font-weight:600;transition:all 0.2s}
 .rank-pill:hover{border-color:rgba(245,197,24,0.3);transform:translateY(-2px)}
 
-/* ── ELO CARD ── */
 .elo-section{padding:2rem 1.5rem;max-width:860px;margin:0 auto}
 .elo-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center}
 .elo-number{font-family:'JetBrains Mono',monospace;font-size:3.8rem;font-weight:700;color:var(--gold);text-shadow:0 0 40px rgba(245,197,24,0.25);line-height:1;margin-bottom:1.2rem}
@@ -115,29 +137,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .rank-item .rn{font-size:0.68rem;color:var(--text2)}
 .rank-item .re{font-size:0.62rem;font-family:'JetBrains Mono',monospace;color:var(--gold);margin-top:0.1rem}
 
-/* ── STATS PANEL ── */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:0.9rem}
 .stat-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.3rem;text-align:center;transition:all 0.3s}
 .stat-card:hover{border-color:rgba(245,197,24,0.2);transform:translateY(-3px)}
 .stat-val{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:700;color:var(--gold);margin-bottom:0.25rem}
 .stat-lbl{color:var(--text2);font-size:0.8rem}
 
-/* ── SECTION WRAPPER ── */
 .section-wrap{padding:2rem 1.5rem;max-width:900px;margin:0 auto}
 .section-head{text-align:center;margin-bottom:2rem}
 .section-label{display:inline-block;background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);color:var(--gold);font-size:0.76rem;font-weight:700;padding:0.28rem 0.9rem;border-radius:50px;margin-bottom:0.7rem;letter-spacing:1px}
 .section-head h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:0.4rem}
 .section-head p{color:var(--text2);font-size:0.9rem;font-weight:300}
-/* ── EXERCISES SPLIT ── */
-.exercises-section{max-width:970px;margin:2.5rem auto 3rem;padding:0 1.5rem;display:flex;flex-direction:column;gap:1.5rem}
-.exercises-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
-.exercise-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;gap:0.8rem;box-shadow:0 12px 30px rgba(0,0,0,0.25)}
-.exercise-card h3{font-size:1.3rem;font-weight:700;margin:0;color:var(--text)}
-.exercise-card p{color:var(--text2);font-size:0.9rem;line-height:1.7;margin:0}
-.exercise-card ul{list-style:disc;list-style-position:inside;color:var(--text2);margin:0;padding-left:0.8rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.85rem}
-.exercise-card li{margin:0}
 
-/* ── DUOLINGO-STYLE PATH ── */
 .learn-page{padding:62px 0 3rem}
 .learn-layout{display:grid;grid-template-columns:1fr 280px;gap:1.5rem;max-width:980px;margin:0 auto;padding:2rem 1.5rem}
 @media(max-width:768px){.learn-layout{grid-template-columns:1fr}.learn-sidebar{display:none}}
@@ -171,7 +182,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .lesson-meta{font-size:0.74rem;color:var(--text2);font-family:'JetBrains Mono',monospace}
 .lesson-xp{font-size:0.72rem;color:var(--gold);font-weight:700;font-family:'JetBrains Mono',monospace}
 
-/* ── SIDEBAR (learn page) ── */
 .learn-sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:78px;align-self:start}
 .sidebar-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.2rem}
 .sidebar-title{font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.88rem;color:var(--text2);margin-bottom:0.9rem;display:flex;align-items:center;gap:0.4rem}
@@ -186,10 +196,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .heart{font-size:1.4rem;transition:all 0.3s}
 .heart.lost{filter:grayscale(1);opacity:0.3}
 
-/* ── GAME ARENA ── */
+/* Sidebar category stats */
+.cat-stats-row{display:flex;flex-direction:column;gap:0.45rem;margin-top:0.3rem}
+.cat-stat-item{display:flex;align-items:center;justify-content:space-between;padding:0.38rem 0.65rem;border-radius:8px;font-size:0.78rem}
+.cat-stat-item.app-item{background:var(--cat-app-bg);border:1px solid var(--cat-app-border)}
+.cat-stat-item.ex-item{background:var(--cat-ex-bg);border:1px solid var(--cat-ex-border)}
+.cat-stat-item.comp-item{background:var(--cat-comp-bg);border:1px solid var(--cat-comp-border)}
+.cat-stat-label{font-weight:600}
+.cat-stat-val{font-family:'JetBrains Mono',monospace;font-weight:700}
+
 .exercise-arena{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
 .arena-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border2);background:var(--bg3)}
-.arena-meta{display:flex;align-items:center;gap:0.8rem}
+.arena-meta{display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap}
 .chapter-tag{background:rgba(79,195,247,0.1);border:1px solid rgba(79,195,247,0.2);color:var(--blue);padding:0.22rem 0.7rem;border-radius:6px;font-size:0.76rem;font-weight:600}
 .diff-tag{padding:0.22rem 0.7rem;border-radius:6px;font-size:0.76rem;font-weight:700}
 .diff-easy{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);color:var(--green)}
@@ -201,7 +219,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .q-number{font-size:0.76rem;color:var(--text2);margin-bottom:0.7rem;font-family:'JetBrains Mono',monospace}
 .q-text{font-size:1.1rem;font-weight:600;line-height:1.9;margin-bottom:1.8rem;color:var(--text)}
 
-/* Progress bar for lesson */
 .lesson-progress-bar{height:8px;background:var(--bg3);position:relative}
 .lesson-progress-fill{height:100%;background:var(--green);transition:width 0.4s ease}
 
@@ -233,7 +250,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .feedback-bar.wrong{background:rgba(255,68,68,0.08);border-top:1px solid rgba(255,68,68,0.15);color:var(--red);display:flex}
 .elo-change{font-family:'JetBrains Mono',monospace;font-size:0.82rem;margin-right:auto;opacity:0.8}
 
-/* ── AI BOX ── */
 .ai-box{margin:0 1.5rem 0.9rem;border-radius:var(--radius);overflow:hidden;display:none}
 .ai-box.visible{display:block}
 .ai-box-header{display:flex;align-items:center;gap:0.5rem;padding:0.7rem 1.1rem;background:linear-gradient(135deg,rgba(206,147,216,0.12),rgba(79,195,247,0.08));border:1px solid rgba(206,147,216,0.2);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
@@ -250,10 +266,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .ai-section-title{font-weight:700;color:var(--purple);font-size:0.8rem;margin-bottom:0.25rem;margin-top:0.7rem}
 .ai-section-body{color:var(--text2);font-size:0.85rem}
 
-/* ── FRIENDS PAGE ── */
 .friends-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;max-width:980px;margin:0 auto;padding:2rem 1.5rem}
 @media(max-width:720px){.friends-layout{grid-template-columns:1fr}}
-
 .friends-list{display:flex;flex-direction:column;gap:0.7rem}
 .friend-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:all 0.2s}
 .friend-card:hover{border-color:rgba(245,197,24,0.2)}
@@ -278,7 +292,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .comp-name{flex:1;font-weight:600}
 .comp-score{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--gold)}
 
-/* ── CHAT ── */
 .chat-page{padding:62px 0 0;height:100vh;display:none;flex-direction:column}
 .chat-page.active{display:flex}
 .chat-layout{display:grid;grid-template-columns:280px 1fr;flex:1;overflow:hidden}
@@ -308,7 +321,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .chat-empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.8rem;color:var(--text2)}
 .chat-empty-icon{font-size:3rem;opacity:0.3}
 
-/* ── LEADERBOARD ── */
 .lb-row{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:0.9rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:all 0.2s;margin-bottom:0.6rem}
 .lb-row:hover{border-color:rgba(245,197,24,0.15)}
 .lb-row.mine{border-color:rgba(245,197,24,0.3);background:rgba(245,197,24,0.04)}
@@ -319,7 +331,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .lb-elo{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold)}
 .lb-badge{font-size:0.72rem;margin-left:0.3rem}
 
-/* ── ADMIN DASHBOARD ── */
 .admin-page{position:fixed;inset:0;z-index:900;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
 .admin-page.open{display:flex}
 .admin-layout{display:grid;grid-template-columns:240px 1fr;flex:1;overflow:hidden}
@@ -333,14 +344,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .admin-page-title{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;color:var(--text)}
 .admin-close-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:0.4rem 1rem;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;transition:all 0.2s}
 .admin-close-btn:hover{border-color:var(--red);color:var(--red)}
-
-/* admin stats */
 .admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.8rem;margin-bottom:1.5rem}
 .admin-stat{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem;text-align:center}
 .admin-stat-val{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--purple)}
 .admin-stat-lbl{font-size:0.75rem;color:var(--text2);margin-top:0.2rem}
-
-/* forms */
 .form-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.2rem}
 .form-card h4{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--text);display:flex;align-items:center;gap:0.5rem}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -353,27 +360,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .form-msg{padding:0.6rem 0.9rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.9rem;display:none}
 .form-msg.success{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);color:var(--green);display:block}
 .form-msg.error{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.2);color:var(--red);display:block}
-
-/* admin tables */
 .admin-table{width:100%;border-collapse:collapse}
 .admin-table th{text-align:right;padding:0.6rem 0.8rem;font-size:0.75rem;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border2)}
 .admin-table td{padding:0.7rem 0.8rem;font-size:0.83rem;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:middle}
 .admin-table tr:hover td{background:rgba(255,255,255,0.02)}
-
-/* admin ch tabs */
 .admin-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .admin-tab-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:0.4rem 0.9rem;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.82rem;font-weight:600;transition:all 0.2s}
 .admin-tab-btn:hover{color:var(--text)}
 .admin-tab-btn.active{background:rgba(206,147,216,0.1);border-color:rgba(206,147,216,0.35);color:var(--purple)}
-
-/* opts */
 .opts-builder{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.9rem}
 .opt-row{display:flex;gap:0.5rem;align-items:center}
 .opt-row input{flex:1}
 .opt-correct-btn{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.25);color:var(--green);padding:0.38rem 0.8rem;border-radius:8px;cursor:pointer;font-size:0.76rem;font-family:'Cairo',sans-serif;white-space:nowrap;transition:all 0.2s}
 .opt-correct-btn.selected{background:rgba(0,230,118,0.22);font-weight:700}
 
-/* notifications dropdown */
+/* Category select in admin — visual radio cards */
+.cat-select-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem;margin-bottom:0.9rem}
+@media(max-width:600px){.cat-select-grid{grid-template-columns:repeat(2,1fr)}}
+.cat-select-card{border:1.5px solid var(--border2);border-radius:10px;padding:0.7rem 0.5rem;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg3)}
+.cat-select-card:hover{transform:translateY(-2px)}
+.cat-select-card .csc-icon{font-size:1.3rem;margin-bottom:0.25rem}
+.cat-select-card .csc-name{font-size:0.76rem;font-weight:700}
+.cat-select-card .csc-mult{font-size:0.65rem;font-family:'JetBrains Mono',monospace;margin-top:0.15rem;opacity:0.7}
+.cat-select-card.sel-app{border-color:var(--cat-app);background:var(--cat-app-bg);color:var(--cat-app)}
+.cat-select-card.sel-ex{border-color:var(--cat-ex);background:var(--cat-ex-bg);color:var(--cat-ex)}
+.cat-select-card.sel-comp{border-color:var(--cat-comp);background:var(--cat-comp-bg);color:var(--cat-comp)}
+.cat-select-card.sel-none{border-color:rgba(255,255,255,0.2);color:var(--text2)}
+
 .notif-panel{position:fixed;top:68px;left:1rem;width:320px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);z-index:300;display:none;max-height:400px;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
 .notif-panel.open{display:block}
 .notif-header{padding:0.9rem 1.1rem;border-bottom:1px solid var(--border2);font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:700}
@@ -384,7 +397,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .notif-text{font-size:0.82rem;line-height:1.5;color:var(--text)}
 .notif-time{font-size:0.68rem;color:var(--text2);margin-top:0.2rem}
 
-/* ── AUTH ── */
 .auth-page{position:fixed;inset:0;z-index:1000;background:var(--bg);display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
 .auth-page.open{display:flex}
 .auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:28px;padding:2.2rem 1.8rem;width:100%;max-width:400px;animation:popIn 0.35s ease}
@@ -417,7 +429,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .strength-fill{height:100%;border-radius:50px;transition:all 0.3s;width:0}
 .strength-text{font-size:0.7rem;color:var(--text2);margin-top:0.2rem}
 
-/* ── NAV USER ── */
 .nav-auth-btns,.nav-user{display:flex;align-items:center;gap:0.6rem}
 .nav-user{display:none}
 .nav-login-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:0.32rem 0.9rem;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s}
@@ -431,7 +442,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .admin-btn{background:rgba(206,147,216,0.1);border:1px solid rgba(206,147,216,0.3);color:var(--purple);padding:0.32rem 0.9rem;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;transition:all 0.2s;display:none}
 .admin-btn:hover{background:rgba(206,147,216,0.2)}
 
-/* ── MODAL ── */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
 .modal-overlay.open{display:flex}
 .modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.2rem;max-width:380px;width:90%;text-align:center;animation:popIn 0.3s ease}
@@ -442,10 +452,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .elo-diff.up{color:var(--green)}
 .elo-diff.down{color:var(--red)}
 
-/* ── PILL TAGS ── */
 .tag-pill{display:inline-flex;align-items:center;gap:0.3rem;padding:0.2rem 0.6rem;border-radius:50px;font-size:0.7rem;font-weight:700}
-
-/* ── MISC ── */
 .empty-state{text-align:center;padding:3rem 1rem;color:var(--text2)}
 .empty-state .empty-icon{font-size:3rem;margin-bottom:1rem;opacity:0.3}
 .empty-state p{font-size:0.9rem}
@@ -485,7 +492,6 @@ footer p{color:var(--text2);font-size:0.78rem}
 <div class="bg-noise"></div>
 <div class="bg-grid"></div>
 
-<!-- ─── NAV ─── -->
 <nav>
   <a class="nav-brand" onclick="showPage('home')"><span class="inf-sym">∞</span> Infinitum</a>
   <div class="nav-center">
@@ -512,15 +518,12 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </nav>
 
-<!-- ─── NOTIFICATIONS ─── -->
 <div class="notif-panel" id="notif-panel">
   <div class="notif-header">🔔 الإشعارات</div>
   <div id="notif-list"></div>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: HOME
-══════════════════════════════════ -->
+<!-- HOME PAGE -->
 <div class="page active" id="page-home">
   <section class="hero">
     <div class="hero-tag">🇩🇿 منصة البكالوريا الجزائرية</div>
@@ -531,6 +534,13 @@ footer p{color:var(--text2);font-size:0.78rem}
       <button class="btn-ghost" onclick="showPage('leaderboard')">🏆 المتصدرون</button>
     </div>
   </section>
+
+  <!-- Category strip -->
+  <div style="display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;padding:0 1.5rem 1.5rem;animation:fadeUp 0.7s ease 0.4s both">
+    <div style="display:flex;align-items:center;gap:0.5rem;background:var(--cat-app-bg);border:1px solid var(--cat-app-border);border-radius:50px;padding:0.38rem 1rem;font-size:0.8rem;color:var(--cat-app);font-weight:700">🔵 تطبيقات · ×1 ELO</div>
+    <div style="display:flex;align-items:center;gap:0.5rem;background:var(--cat-ex-bg);border:1px solid var(--cat-ex-border);border-radius:50px;padding:0.38rem 1rem;font-size:0.8rem;color:var(--cat-ex);font-weight:700">🟡 تدريبات · ×1.5 ELO</div>
+    <div style="display:flex;align-items:center;gap:0.5rem;background:var(--cat-comp-bg);border:1px solid var(--cat-comp-border);border-radius:50px;padding:0.38rem 1rem;font-size:0.8rem;color:var(--cat-comp);font-weight:700">🔮 شاملة · ×2 ELO</div>
+  </div>
 
   <div class="ranks-strip reveal">
     <div class="rank-pill">🥉 برونز · 0–1199</div>
@@ -561,42 +571,19 @@ footer p{color:var(--text2);font-size:0.78rem}
       <div class="stat-card"><div class="stat-val" id="stat-streak">0🔥</div><div class="stat-lbl">سلسلة الانتصارات</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-best">1200</div><div class="stat-lbl">أعلى تقييم</div></div>
     </div>
-  </div>
-  <div class="section-wrap reveal">
-    <div class="exercises-section">
-      <div class="section-head">
-        <div class="section-label">✦ قسم التمارين</div>
-        <h2>اختر النمط الذي يناسب طريقك</h2>
-        <p>نرتب التمارين في ثلاث مجموعات واضحة حتى تعرف نوع التحدي قبل أن تبدأ.</p>
+    <!-- Per-category stats -->
+    <div class="stats-grid" style="margin-top:0.9rem">
+      <div class="stat-card" style="border-color:var(--cat-app-border);background:var(--cat-app-bg)">
+        <div class="stat-val" style="color:var(--cat-app)" id="stat-app">0</div>
+        <div class="stat-lbl">🔵 تطبيقات محلولة</div>
       </div>
-      <div class="exercises-grid">
-        <article class="exercise-card">
-          <h3>التطبيقات</h3>
-          <p>تمارين سريعة تربط المفاهيم بسياق مهني أو يومي لتشعر بأثر ما تتعلم فوراً.</p>
-          <ul>
-            <li>صمم سيناريو تطبيقي يوضّح كيف تستعمل قاعدة رياضية لحل مشكلة.</li>
-            <li>حل مسألة قصيرة بناءً على بيانات واقعية أو تجربة مماثلة.</li>
-            <li>اقترح خطوات لتحسين حل سابق بناء على ملاحظات نقدية.</li>
-          </ul>
-        </article>
-        <article class="exercise-card">
-          <h3>التدريبات</h3>
-          <p>سلسلة مركّزة تُعيد بناء المهارة من خلال أسئلة مدروسة تغطي جزئية واحدة في كل مرة.</p>
-          <ul>
-            <li>سؤال بعد آخر مع توضيح الفرق بين الأخطاء الشائعة.</li>
-            <li>تدريبات متدرجة تُرفع فيها درجة التعقيد خطوة بخطوة.</li>
-            <li>كتابة أو برمجة لحل مسألة مع التركيز على الدقة والصياغة.</li>
-          </ul>
-        </article>
-        <article class="exercise-card">
-          <h3>التمارين الشاملة</h3>
-          <p>أنشطة متكاملة تجمع تطبيقات وتدريبات داخل سيناريو واحد، وتطلب تخطيطاً وتحليلاً أعمق.</p>
-          <ul>
-            <li>مشروع مصغّر يجمع بين تحليل بيانات وعرض نتائج مبسّط.</li>
-            <li>دراسة حالة تبدأ بتحديد المشكلة وتنتهي بحلّ مستدام مدعوم بالحسابات.</li>
-            <li>إنتاج دليل أو مادة تعليمية تساعد زميلك على فهم مفهوم صعب.</li>
-          </ul>
-        </article>
+      <div class="stat-card" style="border-color:var(--cat-ex-border);background:var(--cat-ex-bg)">
+        <div class="stat-val" style="color:var(--cat-ex)" id="stat-ex">0</div>
+        <div class="stat-lbl">🟡 تدريبات محلولة</div>
+      </div>
+      <div class="stat-card" style="border-color:var(--cat-comp-border);background:var(--cat-comp-bg)">
+        <div class="stat-val" style="color:var(--cat-comp)" id="stat-comp">0</div>
+        <div class="stat-lbl">🔮 شاملة محلولة</div>
       </div>
     </div>
   </div>
@@ -606,12 +593,9 @@ footer p{color:var(--text2);font-size:0.78rem}
   </footer>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: LEARN
-══════════════════════════════════ -->
+<!-- LEARN PAGE -->
 <div class="page learn-page" id="page-learn">
   <div class="learn-layout">
-    <!-- Main path -->
     <div>
       <div style="margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between">
         <div>
@@ -624,7 +608,6 @@ footer p{color:var(--text2);font-size:0.78rem}
         <div class="empty-state"><div class="empty-icon">📚</div><p>جارٍ تحميل الوحدات...</p></div>
       </div>
     </div>
-    <!-- Sidebar -->
     <div class="learn-sidebar">
       <div class="sidebar-card">
         <div class="sidebar-title">🔥 سلسلة الانتصارات</div>
@@ -648,14 +631,29 @@ footer p{color:var(--text2);font-size:0.78rem}
           <div style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--gold)" id="sb-elo">1200 ELO</div>
         </div>
       </div>
+      <!-- Category stats sidebar -->
+      <div class="sidebar-card">
+        <div class="sidebar-title">📊 إحصائيات الفئات</div>
+        <div class="cat-stats-row">
+          <div class="cat-stat-item app-item">
+            <span class="cat-stat-label" style="color:var(--cat-app)">🔵 تطبيقات</span>
+            <span class="cat-stat-val" style="color:var(--cat-app)" id="sb-cat-app">0</span>
+          </div>
+          <div class="cat-stat-item ex-item">
+            <span class="cat-stat-label" style="color:var(--cat-ex)">🟡 تدريبات</span>
+            <span class="cat-stat-val" style="color:var(--cat-ex)" id="sb-cat-ex">0</span>
+          </div>
+          <div class="cat-stat-item comp-item">
+            <span class="cat-stat-label" style="color:var(--cat-comp)">🔮 شاملة</span>
+            <span class="cat-stat-val" style="color:var(--cat-comp)" id="sb-cat-comp">0</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: GAME (exercise arena)
-     Hidden page — triggered from lesson
-══════════════════════════════════ -->
+<!-- GAME PAGE -->
 <div class="page" id="page-game">
   <div class="section-wrap">
     <div style="margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between">
@@ -665,7 +663,6 @@ footer p{color:var(--text2);font-size:0.78rem}
       </div>
       <div style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--text2)" id="game-progress-text">0 / 0</div>
     </div>
-    <!-- progress bar -->
     <div class="lesson-progress-bar" style="border-radius:50px;margin-bottom:1rem;overflow:hidden">
       <div class="lesson-progress-fill" id="lesson-progress-fill" style="width:0%"></div>
     </div>
@@ -674,6 +671,8 @@ footer p{color:var(--text2);font-size:0.78rem}
         <div class="arena-meta">
           <span class="chapter-tag" id="q-chapter">—</span>
           <span class="diff-tag diff-medium" id="q-diff">متوسط</span>
+          <!-- Category badge shown here dynamically -->
+          <span id="q-cat-badge"></span>
         </div>
         <div class="timer-box">⏱ <span id="timer">02:00</span></div>
       </div>
@@ -709,12 +708,9 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: FRIENDS & COMPETITIONS
-══════════════════════════════════ -->
+<!-- FRIENDS PAGE -->
 <div class="page" id="page-friends">
   <div class="friends-layout">
-    <!-- Left: friends list + search -->
     <div>
       <div class="section-label" style="margin-bottom:0.6rem">👥 أصدقاؤك</div>
       <input class="search-bar" id="friend-search" placeholder="ابحث عن مستخدم..." oninput="searchUsers(this.value)"/>
@@ -724,7 +720,6 @@ footer p{color:var(--text2);font-size:0.78rem}
         <div class="empty-state"><div class="empty-icon">👥</div><p>لا أصدقاء بعد — ابحث عن أصدقاء وأضفهم</p></div>
       </div>
     </div>
-    <!-- Right: competitions -->
     <div>
       <div class="section-label" style="margin-bottom:0.6rem">⚔️ المنافسات</div>
       <button class="btn-gold btn-sm" onclick="createCompetition()" style="margin-bottom:1rem;width:100%">+ تحدّي جديد</button>
@@ -735,9 +730,7 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: LEADERBOARD
-══════════════════════════════════ -->
+<!-- LEADERBOARD PAGE -->
 <div class="page" id="page-leaderboard">
   <div class="section-wrap">
     <div class="section-head">
@@ -756,9 +749,7 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     PAGE: CHAT
-══════════════════════════════════ -->
+<!-- CHAT PAGE -->
 <div class="page chat-page" id="page-chat">
   <div class="chat-layout">
     <div class="chat-sidebar">
@@ -790,9 +781,20 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     LESSON COMPLETE MODAL
-══════════════════════════════════ -->
+<!-- LESSON START MODAL (category selection) -->
+<div class="lesson-start-modal" id="lesson-start-modal">
+  <div class="lesson-start-card">
+    <h3 id="lsm-lesson-name">اسم الدرس</h3>
+    <p id="lsm-subtitle">اختر نوع التمارين التي تريد حلّها</p>
+    <div id="lsm-options"></div>
+    <div style="display:flex;gap:0.7rem;margin-top:0.5rem">
+      <button class="btn-ghost" onclick="closeLessonStartModal()" style="flex:1">إلغاء</button>
+      <button class="btn-gold" onclick="confirmLessonStart()" style="flex:1" id="lsm-start-btn">ابدأ ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON COMPLETE MODAL -->
 <div class="modal-overlay" id="lesson-modal">
   <div class="modal">
     <div style="font-size:3.5rem" id="lesson-modal-emoji">🎉</div>
@@ -808,9 +810,7 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     AUTH PAGES
-══════════════════════════════════ -->
+<!-- AUTH PAGES -->
 <div class="auth-page" id="login-page">
   <div class="auth-card">
     <div class="auth-logo"><div class="auth-logo-text"><span class="auth-logo-sym">∞</span> Infinitum</div></div>
@@ -886,12 +886,9 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     ADMIN DASHBOARD (full panel)
-══════════════════════════════════ -->
+<!-- ADMIN DASHBOARD -->
 <div class="admin-page" id="admin-page">
   <div class="admin-layout">
-    <!-- sidebar -->
     <div class="admin-sidebar">
       <div class="admin-logo">⚙️ لوحة الإدارة</div>
       <div class="admin-menu-item active" onclick="adminTab('overview',this)">📊 نظرة عامة</div>
@@ -903,20 +900,12 @@ footer p{color:var(--text2);font-size:0.78rem}
       <div class="divider"></div>
       <button class="admin-close-btn" style="width:100%" onclick="closeAdmin()">← العودة للموقع</button>
     </div>
-    <!-- content -->
-    <div class="admin-content" id="admin-content">
-      <!-- filled by JS -->
-    </div>
+    <div class="admin-content" id="admin-content"></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     FIREBASE + APP SCRIPTS
-══════════════════════════════════ -->
+<!-- FIREBASE + APP SCRIPTS -->
 <script type="module">
-// ────────────────────────────────────────
-//  FIREBASE CONFIG — replace with yours!
-// ────────────────────────────────────────
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
@@ -928,7 +917,6 @@ import {
   signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// ⚠️ Replace these values with your own Firebase project credentials
 const firebaseConfig = {
   apiKey:            "AIzaSyB-uNWAbACmzVszJc-BSjeI9EpMhi-QVK0",
   authDomain:        "infinitum-0.firebaseapp.com",
@@ -939,18 +927,16 @@ const firebaseConfig = {
   measurementId:     "G-LF6L351G26"
 };
 
-const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
 const auth = getAuth(app);
 
-// expose to window
 window._db  = db;
 window._auth = auth;
 window._fs  = { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, getDocs,
                 query, where, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion, arrayRemove };
 window._authFns = { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut };
 
-// ── AUTH STATE ──
 onAuthStateChanged(auth, async user => {
   if (user) {
     try {
@@ -962,6 +948,9 @@ onAuthStateChanged(auth, async user => {
         elo = d.elo || 1200; solved = d.solved || 0; correctCount = d.correct || 0;
         streak = d.streak || 0; bestElo = d.bestElo || 1200;
         dailyXp = d.dailyXp || 0;
+        catSolved.application = d.catSolved?.application || 0;
+        catSolved.exercise    = d.catSolved?.exercise    || 0;
+        catSolved.comprehensive = d.catSolved?.comprehensive || 0;
         updateNavUser();
         updateUI();
         await loadAllData();
@@ -971,11 +960,10 @@ onAuthStateChanged(auth, async user => {
     window._currentUser = null;
     window._isAdmin = false;
     updateNavUser();
-    await loadAllData(); // load public data
+    await loadAllData();
   }
 });
 
-// expose data loader globally
 window.loadAllData = async function() {
   await loadUnits();
   await loadLeaderboard();
@@ -991,15 +979,22 @@ console.log('Firebase module loaded ✅');
 </script>
 
 <script>
-// ═══════════════════════════════════════
-//  ⚠️ GEMINI API KEY — replace with yours
-//  Get one free at: aistudio.google.com
-// ═══════════════════════════════════════
+// ══════════════════════════════════════════
+//  GEMINI API KEY
+// ══════════════════════════════════════════
 const GEMINI_API_KEY = 'REPLACE_WITH_YOUR_GEMINI_KEY';
 
-// ─────────── STATE ───────────
+// ─── CATEGORY CONFIG ───
+const CATEGORIES = {
+  application:   { label:'تطبيقات',       icon:'🔵', cls:'cat-app',  eloMult:1.0,  desc:'تطبيق مباشر للمفهوم' },
+  exercise:      { label:'تدريبات',       icon:'🟡', cls:'cat-ex',   eloMult:1.5,  desc:'تمارين تدريبية متنوعة' },
+  comprehensive: { label:'تمارين شاملة', icon:'🔮', cls:'cat-comp', eloMult:2.0,  desc:'مسائل شاملة ومتكاملة' },
+};
+
+// ─── STATE ───
 let elo = 1200, solved = 0, correctCount = 0, streak = 0, bestElo = 1200, dailyXp = 0;
-let units = []; // loaded from Firestore
+let catSolved = { application: 0, exercise: 0, comprehensive: 0 };
+let units = [];
 let currentLessonQuestions = [];
 let currentQIdx = 0;
 let currentQ = null;
@@ -1017,21 +1012,36 @@ let currentChatFriendId = null;
 let friendsList = [];
 let competitionsList = [];
 let notificationsList = [];
+// Lesson start modal state
+let pendingLessonUnit = null;
+let pendingLessonId = null;
+let pendingLessonName = null;
+let pendingCategory = 'all'; // 'all' | 'application' | 'exercise' | 'comprehensive'
 
 const AVATAR_COLORS = ['#f5c518','#00e676','#4fc3f7','#ce93d8','#ff9800','#ff4444','#26c6da'];
 
-// ─────────── UTILS ───────────
+// ─── UTILS ───
 function getRank(e) {
   if(e>=1800) return {name:'ماسة',emoji:'💎',id:'diamond',cls:'rank-diamond'};
   if(e>=1500) return {name:'ذهب',emoji:'🥇',id:'gold',cls:'rank-gold'};
   if(e>=1200) return {name:'فضة',emoji:'🥈',id:'silver',cls:'rank-silver'};
   return {name:'برونز',emoji:'🥉',id:'bronze',cls:'rank-bronze'};
 }
-function eloChange(isCorrect, diff, hint) {
+
+function eloChange(isCorrect, diff, hint, category) {
   const base = {easy:8,medium:15,hard:25}[diff]||15;
-  if(!isCorrect) return -(base*0.6|0);
-  return hint ? Math.max(5,base-5) : base;
+  const mult = CATEGORIES[category]?.eloMult || 1.0;
+  if(!isCorrect) return -Math.round(base * 0.6);
+  const pts = hint ? Math.max(5, base-5) : base;
+  return Math.round(pts * mult);
 }
+
+function catBadgeHtml(cat) {
+  const c = CATEGORIES[cat];
+  if(!c) return '';
+  return `<span class="cat-badge ${c.cls}">${c.icon} ${c.label}</span>`;
+}
+
 function validateEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 function avatarColor(uid){ return AVATAR_COLORS[(uid||'x').charCodeAt(0)%AVATAR_COLORS.length]; }
 function initials(name){ return (name||'U').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
@@ -1045,7 +1055,7 @@ function timeAgo(ts) {
   return Math.floor(diff/86400)+' يوم';
 }
 
-// ─────────── UI UPDATE ───────────
+// ─── UI UPDATE ───
 function updateUI() {
   document.getElementById('nav-elo').textContent = elo;
   document.getElementById('elo-display').textContent = elo;
@@ -1061,16 +1071,21 @@ function updateUI() {
   document.getElementById('stat-correct').textContent = solved ? Math.round(correctCount/solved*100)+'%' : '0%';
   document.getElementById('stat-streak').textContent = streak+'🔥';
   document.getElementById('stat-best').textContent = bestElo;
+  // category stats
+  document.getElementById('stat-app').textContent  = catSolved.application;
+  document.getElementById('stat-ex').textContent   = catSolved.exercise;
+  document.getElementById('stat-comp').textContent = catSolved.comprehensive;
+  document.getElementById('sb-cat-app').textContent  = catSolved.application;
+  document.getElementById('sb-cat-ex').textContent   = catSolved.exercise;
+  document.getElementById('sb-cat-comp').textContent = catSolved.comprehensive;
   // sidebar
   document.getElementById('sb-streak').textContent = streak;
   document.getElementById('sb-rank-emoji').textContent = rank.emoji;
   document.getElementById('sb-rank-name').textContent = rank.name;
   document.getElementById('sb-elo').textContent = elo+' ELO';
-  // daily goal (10 xp per day target)
   const goalPct = Math.min(100,(dailyXp/10)*100);
   document.getElementById('goal-fill').style.width = goalPct+'%';
   document.getElementById('goal-done').textContent = dailyXp;
-  // lives
   renderLives();
 }
 
@@ -1082,7 +1097,7 @@ function renderLives() {
   el.innerHTML = html;
 }
 
-// ─────────── PAGE ROUTING ───────────
+// ─── PAGE ROUTING ───
 window.showPage = function(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1090,13 +1105,12 @@ window.showPage = function(name) {
   const tab = document.getElementById('tab-'+name);
   if(pg) pg.classList.add('active');
   if(tab) tab.classList.add('active');
-  // page-specific loads
   if(name==='leaderboard') loadLeaderboard();
   if(name==='friends') { loadFriends(); loadCompetitions(); }
   if(name==='chat') renderChatFriends();
 };
 
-// ─────────── UNITS & LESSONS ───────────
+// ─── UNITS & LESSONS ───
 async function loadUnits() {
   if(!window._db || !window._fs) return;
   try {
@@ -1152,6 +1166,18 @@ function getUserUnitProgress(unitId) {
   return {pct: Math.round(done/lessons.length*100), done, total:lessons.length};
 }
 
+// count questions per category for a lesson (requires all questions loaded — we use lesson.catCounts if stored)
+function getCatCountsHtml(lesson) {
+  const cc = lesson.catCounts || {};
+  if(!cc.application && !cc.exercise && !cc.comprehensive) return '';
+  let html = '<div class="cat-mini-row">';
+  if(cc.application)   html += `<span class="cat-mini" style="background:var(--cat-app-bg);color:var(--cat-app);border:1px solid var(--cat-app-border)">🔵 ${cc.application}</span>`;
+  if(cc.exercise)      html += `<span class="cat-mini" style="background:var(--cat-ex-bg);color:var(--cat-ex);border:1px solid var(--cat-ex-border)">🟡 ${cc.exercise}</span>`;
+  if(cc.comprehensive) html += `<span class="cat-mini" style="background:var(--cat-comp-bg);color:var(--cat-comp);border:1px solid var(--cat-comp-border)">🔮 ${cc.comprehensive}</span>`;
+  html += '</div>';
+  return html;
+}
+
 function renderLessons(unit, ui, color) {
   const container = document.getElementById(`unit-${ui}-lessons`);
   if(!container) return;
@@ -1170,13 +1196,14 @@ function renderLessons(unit, ui, color) {
     const dotCls = isDone?'done':isCurrent?'current':isLocked?'locked':'';
     const icon = isDone?'✓':isCurrent?'▶':lesson.icon||'📝';
     html += `
-      <div class="lesson-node ${isLocked?'':'cursor-pointer'}" onclick="${isLocked?'':'startLesson(\''+unit.id+'\',\''+lesson.id+'\',\''+lesson.name+'\')'}">
+      <div class="lesson-node ${isLocked?'':'cursor-pointer'}" onclick="${isLocked?'':'openLessonStartModal(\''+unit.id+'\',\''+lesson.id+'\',\''+escAttr(lesson.name)+'\')'}">
         <div class="lesson-dot ${dotCls}" style="${isCurrent?'border-color:'+color+';background:'+color:''}">
           ${icon}
         </div>
         <div class="lesson-info">
           <div class="lesson-name" style="${isLocked?'color:var(--text2)':''}">${lesson.name}</div>
           <div class="lesson-meta">${lesson.questions||0} تمارين · ${diffLabel(lesson.diff)}</div>
+          ${getCatCountsHtml(lesson)}
         </div>
         <span class="lesson-xp">${isDone?'✓ مكتمل':isCurrent?'+'+((lesson.questions||5)*5)+' XP':''}</span>
       </div>`;
@@ -1184,6 +1211,7 @@ function renderLessons(unit, ui, color) {
   container.innerHTML = html;
 }
 
+function escAttr(s){ return (s||'').replace(/'/g,"\\'"); }
 function diffLabel(d){ return {easy:'سهل',medium:'متوسط',hard:'صعب'}[d]||'متوسط'; }
 
 window.toggleUnit = function(id, block) {
@@ -1192,9 +1220,93 @@ window.toggleUnit = function(id, block) {
   if(lessons) lessons.style.display = block.classList.contains('expanded') ? 'flex' : 'none';
 };
 
-// ─────────── START LESSON ───────────
-window.startLesson = async function(unitId, lessonId, lessonName) {
+// ─── LESSON START MODAL ───
+window.openLessonStartModal = async function(unitId, lessonId, lessonName) {
   if(!window._currentUser) { openAuth('login'); return; }
+  pendingLessonUnit = unitId;
+  pendingLessonId   = lessonId;
+  pendingLessonName = lessonName;
+  pendingCategory   = 'all';
+
+  document.getElementById('lsm-lesson-name').textContent = lessonName;
+
+  // Count questions per category
+  let counts = { all: 0, application: 0, exercise: 0, comprehensive: 0 };
+  if(window._db && window._fs) {
+    try {
+      const { collection, getDocs, query, where } = window._fs;
+      const snap = await getDocs(query(collection(window._db,'questions'), where('lessonId','==',lessonId)));
+      snap.forEach(d => {
+        const cat = d.data().category || 'application';
+        counts[cat] = (counts[cat]||0) + 1;
+        counts.all++;
+      });
+    } catch(e){}
+  }
+
+  document.getElementById('lsm-subtitle').textContent =
+    counts.all ? `${counts.all} تمرين متاح — اختر نوع الجلسة` : 'لا توجد تمارين في هذا الدرس بعد';
+
+  const opts = document.getElementById('lsm-options');
+  opts.innerHTML = '';
+
+  // "All" option
+  const allDiv = document.createElement('div');
+  allDiv.className = 'cat-option cat-option-all selected';
+  allDiv.id = 'lsm-opt-all';
+  allDiv.onclick = () => selectLSMCat('all');
+  allDiv.innerHTML = `
+    <div class="cat-icon">📚</div>
+    <div class="cat-info"><div class="cat-name">الكل</div><div class="cat-desc">جميع أنواع التمارين</div></div>
+    <span class="cat-count" style="background:rgba(255,255,255,0.06);color:var(--text2)">${counts.all}</span>`;
+  opts.appendChild(allDiv);
+
+  // Category options
+  [['application','cat-option-app'],['exercise','cat-option-ex'],['comprehensive','cat-option-comp']].forEach(([cat, cls]) => {
+    const c = CATEGORIES[cat];
+    const cnt = counts[cat] || 0;
+    const div = document.createElement('div');
+    div.className = `cat-option ${cls}`;
+    div.id = `lsm-opt-${cat}`;
+    div.onclick = () => selectLSMCat(cat);
+    div.style.opacity = cnt === 0 ? '0.4' : '1';
+    div.style.cursor = cnt === 0 ? 'not-allowed' : 'pointer';
+    div.innerHTML = `
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-info">
+        <div class="cat-name" style="color:var(--${cat==='application'?'cat-app':cat==='exercise'?'cat-ex':'cat-comp'})">${c.label}</div>
+        <div class="cat-desc">${c.desc}</div>
+      </div>
+      <span class="cat-count" style="background:var(--${cat==='application'?'cat-app-bg':cat==='exercise'?'cat-ex-bg':'cat-comp-bg'});color:var(--${cat==='application'?'cat-app':cat==='exercise'?'cat-ex':'cat-comp'});border:1px solid var(--${cat==='application'?'cat-app-border':cat==='exercise'?'cat-ex-border':'cat-comp-border'})">${cnt}</span>
+      <span class="cat-elo-bonus" style="color:var(--${cat==='application'?'cat-app':cat==='exercise'?'cat-ex':'cat-comp'})">×${c.eloMult} ELO</span>`;
+    opts.appendChild(div);
+  });
+
+  document.getElementById('lsm-start-btn').disabled = counts.all === 0;
+  document.getElementById('lesson-start-modal').classList.add('open');
+};
+
+function selectLSMCat(cat) {
+  pendingCategory = cat;
+  ['all','application','exercise','comprehensive'].forEach(c => {
+    const el = document.getElementById('lsm-opt-'+c);
+    if(el) el.classList.remove('selected');
+  });
+  const sel = document.getElementById('lsm-opt-'+cat);
+  if(sel) sel.classList.add('selected');
+}
+
+window.closeLessonStartModal = function() {
+  document.getElementById('lesson-start-modal').classList.remove('open');
+};
+
+window.confirmLessonStart = async function() {
+  document.getElementById('lesson-start-modal').classList.remove('open');
+  await startLesson(pendingLessonUnit, pendingLessonId, pendingLessonName, pendingCategory);
+};
+
+// ─── START LESSON ───
+async function startLesson(unitId, lessonId, lessonName, category) {
   if(!window._db || !window._fs) return;
   currentUnitId = unitId;
   currentLessonId = lessonId;
@@ -1202,16 +1314,23 @@ window.startLesson = async function(unitId, lessonId, lessonName) {
 
   try {
     const { collection, getDocs, query, where } = window._fs;
-    const snap = await getDocs(query(collection(window._db,'questions'), where('lessonId','==',lessonId)));
+    let q;
+    if(category && category !== 'all') {
+      q = query(collection(window._db,'questions'),
+                where('lessonId','==',lessonId),
+                where('category','==',category));
+    } else {
+      q = query(collection(window._db,'questions'), where('lessonId','==',lessonId));
+    }
+    const snap = await getDocs(q);
     currentLessonQuestions = [];
     snap.forEach(d => currentLessonQuestions.push({id:d.id,...d.data()}));
 
     if(!currentLessonQuestions.length) {
-      alert('هذا الدرس لا يحتوي على تمارين بعد');
+      alert('لا توجد تمارين في هذه الفئة بعد');
       return;
     }
 
-    // shuffle
     currentLessonQuestions.sort(()=>Math.random()-0.5);
     currentQIdx = 0; lessonCorrect = 0;
     document.getElementById('game-lesson-name').textContent = lessonName;
@@ -1219,7 +1338,7 @@ window.startLesson = async function(unitId, lessonId, lessonName) {
     showPage('game');
     loadCurrentQuestion();
   } catch(e) { console.warn('start lesson:', e); }
-};
+}
 
 window.exitLesson = function() { showPage('learn'); };
 
@@ -1230,7 +1349,7 @@ function updateLessonProgress() {
   document.getElementById('game-progress-text').textContent = currentQIdx+' / '+total;
 }
 
-// ─────────── QUESTION LOADING ───────────
+// ─── QUESTION LOADING ───
 function loadCurrentQuestion() {
   if(currentQIdx >= currentLessonQuestions.length) {
     lessonComplete();
@@ -1247,12 +1366,15 @@ function loadCurrentQuestion() {
   document.getElementById('submit-btn').disabled = false;
   document.getElementById('next-btn').style.display = 'none';
 
-  // chapter tag
   const unit = units.find(u => u.id === currentUnitId);
   document.getElementById('q-chapter').textContent = unit?.name || '—';
   const diffEl = document.getElementById('q-diff');
   const dm = {easy:{label:'سهل',cls:'diff-easy'},medium:{label:'متوسط',cls:'diff-medium'},hard:{label:'صعب',cls:'diff-hard'}}[currentQ.diff||'medium'];
   diffEl.textContent = dm.label; diffEl.className = 'diff-tag '+dm.cls;
+
+  // Show category badge
+  const catBadgeEl = document.getElementById('q-cat-badge');
+  if(catBadgeEl) catBadgeEl.outerHTML = `<span id="q-cat-badge">${catBadgeHtml(currentQ.category||'application')}</span>`;
 
   renderCurrentQuestion();
   startTimer();
@@ -1285,7 +1407,7 @@ window.selectMCQ = function(i) {
   document.querySelectorAll('.mcq-opt').forEach((el,j)=>{ el.className='mcq-opt'+(j===i?' selected':''); });
 };
 
-// ─────────── TIMER ───────────
+// ─── TIMER ───
 function startTimer() {
   clearInterval(timerInterval);
   timeLeft = {hard:180,easy:90}[currentQ?.diff]||120;
@@ -1300,7 +1422,7 @@ function updateTimerDisplay() {
   el.style.color=timeLeft<=30?'var(--red)':'var(--gold)';
 }
 
-// ─────────── SUBMIT ───────────
+// ─── SUBMIT ───
 window.submitAnswer = function() {
   if(answered) return;
   const q = currentQ;
@@ -1327,22 +1449,30 @@ window.submitAnswer = function() {
 function shakeArena(){ const a=document.querySelector('.exercise-arena'); a.classList.add('shake'); setTimeout(()=>a.classList.remove('shake'),400); }
 
 function showFeedback(isCorrect) {
-  const delta = eloChange(isCorrect, currentQ.diff, hintUsed);
+  const cat = currentQ.category || 'application';
+  const delta = eloChange(isCorrect, currentQ.diff, hintUsed, cat);
   elo = Math.max(0, elo+delta);
   bestElo = Math.max(bestElo, elo);
   solved++; dailyXp++;
-  if(isCorrect){ correctCount++; streak++; lessonCorrect++; }
-  else{ if(lives>0) lives--; }
+  if(isCorrect){
+    correctCount++; streak++; lessonCorrect++;
+    catSolved[cat] = (catSolved[cat]||0) + 1;
+  } else {
+    if(lives>0) lives--;
+  }
   updateUI();
   saveUserStats();
 
+  const catConf = CATEGORIES[cat] || CATEGORIES.application;
   const fb = document.getElementById('feedback-bar');
   const sign = delta>=0?'+':'';
   document.getElementById('fb-icon').textContent = isCorrect?'✅':'❌';
   document.getElementById('fb-text').textContent = isCorrect
     ? (hintUsed?'صحيح! (مع تلميح)':'إجابة صحيحة! 🎉')
     : ('خطأ — '+(currentQ.explain||''));
-  document.getElementById('fb-elo').textContent = sign+delta+' ELO';
+  // Show ELO change with multiplier info
+  const multInfo = catConf.eloMult !== 1 ? ` (×${catConf.eloMult})` : '';
+  document.getElementById('fb-elo').textContent = sign+delta+' ELO'+multInfo;
   fb.className = 'feedback-bar '+(isCorrect?'correct':'wrong');
   document.getElementById('submit-btn').style.display='none';
   document.getElementById('next-btn').style.display='';
@@ -1364,7 +1494,7 @@ window.nextQuestion = function() {
   loadCurrentQuestion();
 };
 
-// ─────────── LESSON COMPLETE ───────────
+// ─── LESSON COMPLETE ───
 function lessonComplete() {
   const total = currentLessonQuestions.length;
   const pct = total ? Math.round(lessonCorrect/total*100) : 0;
@@ -1374,7 +1504,6 @@ function lessonComplete() {
   document.getElementById('lesson-modal-elo').textContent = elo;
   document.getElementById('lesson-modal-diff').textContent = '+'+lessonCorrect*5+' XP';
   document.getElementById('lesson-modal').classList.add('open');
-  // save progress to Firestore
   if(pct>=50) saveProgress();
 }
 
@@ -1397,16 +1526,21 @@ window.closeLessonModal = function(goBack) {
   else { currentLessonQuestions.sort(()=>Math.random()-0.5); currentQIdx=0; lessonCorrect=0; loadCurrentQuestion(); }
 };
 
-// ─────────── SAVE STATS ───────────
+// ─── SAVE STATS ───
 async function saveUserStats() {
   if(!window._currentUser||!window._db||!window._fs) return;
   try {
     const { doc, updateDoc } = window._fs;
-    await updateDoc(doc(window._db,'users',window._currentUser.uid), { elo, solved, correct:correctCount, streak, bestElo, dailyXp });
+    await updateDoc(doc(window._db,'users',window._currentUser.uid), {
+      elo, solved, correct:correctCount, streak, bestElo, dailyXp,
+      'catSolved.application':   catSolved.application,
+      'catSolved.exercise':      catSolved.exercise,
+      'catSolved.comprehensive': catSolved.comprehensive
+    });
   } catch(e){ console.warn('save stats:', e); }
 }
 
-// ─────────── AI EXPLANATION ───────────
+// ─── AI EXPLANATION ───
 async function askAI(isCorrect) {
   const aiBox=document.getElementById('ai-box');
   const aiLoading=document.getElementById('ai-loading');
@@ -1415,11 +1549,13 @@ async function askAI(isCorrect) {
   aiLoading.style.display='flex';
   aiContent.style.display='none';
 
+  const cat = currentQ.category || 'application';
+  const catLabel = CATEGORIES[cat]?.label || '';
   const cleanText = currentQ.text.replace(/\\\(.*?\\\)/gs,'[math]').replace(/\\\[.*?\\\]/gs,'[math]');
   const unit = units.find(u=>u.id===currentUnitId);
   const prompt = `أنت مساعد رياضيات لطلاب البكالوريا الجزائريين. أجب بالعربية بشكل مختصر وواضح.
 السؤال: ${cleanText}
-الوحدة: ${unit?.name||''}
+الوحدة: ${unit?.name||''} | الفئة: ${catLabel}
 الإجابة الصحيحة: ${currentQ.type==='mcq'?currentQ.opts?.[currentQ.correct]:currentQ.answer}
 الطالب أجاب: ${isCorrect?'صحيح ✅':'خطأ ❌'}
 ${currentQ.explain?'الشرح: '+currentQ.explain:''}
@@ -1449,7 +1585,7 @@ ${isCorrect
   }
 }
 
-// ─────────── LEADERBOARD ───────────
+// ─── LEADERBOARD ───
 let lbMode = 'global';
 window.switchLB = function(mode, btn) {
   lbMode = mode;
@@ -1490,7 +1626,7 @@ async function loadLeaderboard() {
   } catch(e){ console.warn('leaderboard:', e); el.innerHTML='<div class="empty-state"><p>حدث خطأ في التحميل</p></div>'; }
 }
 
-// ─────────── FRIENDS ───────────
+// ─── FRIENDS ───
 async function loadFriends() {
   if(!window._currentUser||!window._db||!window._fs) return;
   const fids = window._currentUser.friends||[];
@@ -1537,8 +1673,8 @@ window.searchUsers = async function(q) {
   if(!window._db||!window._fs) return;
   el.innerHTML='<div style="color:var(--text2);font-size:0.82rem;padding:0.5rem 0">جارٍ البحث...</div>';
   try {
-    const { collection, getDocs, query, where, limit } = window._fs;
-    const snap = await getDocs(query(collection(window._db,'users'), where('nameLower','>=',q.toLowerCase()), where('nameLower','<',q.toLowerCase()+'\uf8ff'), limit(8)));
+    const { collection, getDocs, query:fsQuery, where, limit } = window._fs;
+    const snap = await getDocs(fsQuery(collection(window._db,'users'), where('nameLower','>=',q.toLowerCase()), where('nameLower','<',q.toLowerCase()+'\uf8ff'), limit(8)));
     let results=[];
     snap.forEach(d=>{ if(d.id!==window._currentUser?.uid) results.push({id:d.id,...d.data()}); });
     el.innerHTML='';
@@ -1583,7 +1719,7 @@ window.removeFriend = async function(uid) {
   } catch(e){ console.warn('remove friend:', e); }
 };
 
-// ─────────── COMPETITIONS ───────────
+// ─── COMPETITIONS ───
 async function loadCompetitions() {
   if(!window._currentUser||!window._db||!window._fs) return;
   try {
@@ -1638,7 +1774,6 @@ window.createCompetition = async function() {
       createdAt: serverTimestamp(),
       endsAt: new Date(Date.now()+7*86400000).toLocaleDateString('ar-DZ')
     });
-    // notify friends
     fids.forEach(fid=>addNotification(fid,{type:'competition',text:`${window._currentUser.name} دعاك لمنافسة: ${name}`}));
     await loadCompetitions();
   } catch(e){ console.warn('create comp:', e); }
@@ -1646,9 +1781,7 @@ window.createCompetition = async function() {
 
 window.challengeFriend = function(uid, name) {
   if(!window._currentUser) { openAuth('login'); return; }
-  if(confirm(`تحدّي ${name}؟`)) {
-    window._fs && window._fs.collection && createCompWithFriend(uid, name);
-  }
+  if(confirm(`تحدّي ${name}؟`)) createCompWithFriend(uid, name);
 };
 
 async function createCompWithFriend(uid, name) {
@@ -1667,7 +1800,7 @@ async function createCompWithFriend(uid, name) {
   } catch(e){ console.warn(e); }
 }
 
-// ─────────── CHAT ───────────
+// ─── CHAT ───
 function renderChatFriends() {
   const el = document.getElementById('chat-friends-list');
   if(!friendsList.length){ el.innerHTML='<div class="empty-state" style="padding:1.5rem 0"><div class="empty-icon" style="font-size:2rem">💬</div><p style="font-size:0.8rem">أضف أصدقاء للمحادثة</p></div>'; return; }
@@ -1691,9 +1824,7 @@ window.openChat = function(uid, name) {
   showPage('chat');
   document.getElementById('chat-empty-state').style.display='none';
   const active=document.getElementById('chat-active');
-  active.style.display='flex';
-  active.style.flexDirection='column';
-  active.style.flex='1';
+  active.style.display='flex'; active.style.flexDirection='column'; active.style.flex='1';
   document.getElementById('chat-topbar-name').textContent=name;
   document.getElementById('chat-topbar-av').textContent=initials(name);
   document.getElementById('chat-topbar-av').style.background=avatarColor(uid);
@@ -1722,7 +1853,7 @@ function listenMessages(friendId) {
       el.appendChild(div);
     });
     el.scrollTop=el.scrollHeight;
-  }, e=>{ if(e.code==='permission-denied') console.warn('chat permission — set Firestore rules'); });
+  }, e=>{ if(e.code==='permission-denied') console.warn('chat permission'); });
 }
 
 window.sendMessage = async function() {
@@ -1742,7 +1873,7 @@ window.sendMessage = async function() {
 
 function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-// ─────────── NOTIFICATIONS ───────────
+// ─── NOTIFICATIONS ───
 async function loadNotifications() {
   if(!window._db||!window._fs||!window._currentUser) return;
   try {
@@ -1778,12 +1909,10 @@ function renderNotifications() {
   });
 }
 
-window.toggleNotif = function() {
-  document.getElementById('notif-panel').classList.toggle('open');
-};
+window.toggleNotif = function() { document.getElementById('notif-panel').classList.toggle('open'); };
 document.addEventListener('click', e=>{ if(!e.target.closest('.notif-panel')&&!e.target.closest('#notif-btn')) document.getElementById('notif-panel').classList.remove('open'); });
 
-// ─────────── AUTH ───────────
+// ─── AUTH ───
 window.openAuth = function(type) {
   document.getElementById('login-page').classList.toggle('open', type==='login');
   document.getElementById('signup-page').classList.toggle('open', type==='signup');
@@ -1832,6 +1961,7 @@ window.doSignup = async function() {
     await setDoc(doc(window._db,'users',cred.user.uid),{
       name, nameLower:name.toLowerCase(), email, role:'student',
       elo:1200, solved:0, correct:0, streak:0, bestElo:1200, dailyXp:0,
+      catSolved:{ application:0, exercise:0, comprehensive:0 },
       friends:[], progress:{}, createdAt:new Date().toISOString()
     });
     document.getElementById('signup-success').textContent='🎉 مرحباً '+name+'!'; document.getElementById('signup-success').style.display='block';
@@ -1845,14 +1975,15 @@ window.doSignup = async function() {
 window.logout = async function() {
   if(window._authFns) await window._authFns.signOut(window._auth);
   window._currentUser=null; window._isAdmin=false;
-  elo=1200; solved=0; correctCount=0; streak=0; bestElo=1200; friendsList=[]; competitionsList=[];
+  elo=1200; solved=0; correctCount=0; streak=0; bestElo=1200;
+  catSolved={application:0,exercise:0,comprehensive:0};
+  friendsList=[]; competitionsList=[];
   updateUI(); updateNavUser(); showPage('home');
 };
 
 function showFE(id,msg){ const e=document.getElementById(id); if(e){e.textContent=msg;e.style.display='block';} }
 function hideFE(id){ const e=document.getElementById(id); if(e) e.style.display='none'; }
 function showAE(id,msg){ const e=document.getElementById(id); if(e){e.textContent=msg;e.style.display='block';} }
-
 window.togglePass = function(id,btn){ const i=document.getElementById(id); if(!i)return; const s=i.type==='password'; i.type=s?'text':'password'; btn.textContent=s?'🙈':'👁'; };
 window.checkStrength = function(v){ const fill=document.getElementById('strength-fill'); const text=document.getElementById('strength-text'); if(!fill||!text)return; let s=0; if(v.length>=8)s++; if(/[A-Z]/.test(v))s++; if(/[0-9]/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++; const c=['','var(--red)','#ff9800','var(--gold)','var(--green)']; const l=['','ضعيفة','متوسطة','جيدة','قوية ✓']; fill.style.width=(s*25)+'%'; fill.style.background=c[s]||''; text.textContent=v.length?l[s]||'':''; text.style.color=c[s]||''; };
 
@@ -1871,13 +2002,12 @@ function updateNavUser() {
   }
 }
 
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 //  ADMIN DASHBOARD
-// ═══════════════════════════════════════════
+// ═══════════════════════════════════
 let adminSection = 'overview';
-let adminSelectedUnit = null;
-let adminSelectedLesson = null;
 let adminCorrectOpt = 0;
+let adminSelectedCategory = 'application'; // default category for new questions
 
 window.openAdmin = function() {
   if(!window._isAdmin) return;
@@ -1897,7 +2027,7 @@ async function renderAdminSection(section) {
   const content = document.getElementById('admin-content');
 
   if(section==='overview') {
-    let userCount=0, qCount=0, unitCount=0;
+    let userCount=0, qCount=0, unitCount=0, catCounts={application:0,exercise:0,comprehensive:0};
     try {
       const { collection, getDocs } = window._fs;
       const [us,qs,uns] = await Promise.all([
@@ -1906,22 +2036,48 @@ async function renderAdminSection(section) {
         getDocs(collection(window._db,'units'))
       ]);
       userCount=us.size; qCount=qs.size; unitCount=uns.size;
+      qs.forEach(d=>{ const cat=d.data().category||'application'; catCounts[cat]=(catCounts[cat]||0)+1; });
     } catch(e){}
     content.innerHTML = `
       <div class="admin-topbar"><div class="admin-page-title">📊 نظرة عامة</div></div>
       <div class="admin-stats">
         <div class="admin-stat"><div class="admin-stat-val">${userCount}</div><div class="admin-stat-lbl">مستخدمون</div></div>
         <div class="admin-stat"><div class="admin-stat-val">${unitCount}</div><div class="admin-stat-lbl">وحدات</div></div>
-        <div class="admin-stat"><div class="admin-stat-val">${qCount}</div><div class="admin-stat-lbl">تمارين</div></div>
+        <div class="admin-stat"><div class="admin-stat-val">${qCount}</div><div class="admin-stat-lbl">إجمالي التمارين</div></div>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat" style="border-color:var(--cat-app-border);background:var(--cat-app-bg)">
+          <div class="admin-stat-val" style="color:var(--cat-app)">${catCounts.application}</div>
+          <div class="admin-stat-lbl" style="color:var(--cat-app)">🔵 تطبيقات</div>
+        </div>
+        <div class="admin-stat" style="border-color:var(--cat-ex-border);background:var(--cat-ex-bg)">
+          <div class="admin-stat-val" style="color:var(--cat-ex)">${catCounts.exercise}</div>
+          <div class="admin-stat-lbl" style="color:var(--cat-ex)">🟡 تدريبات</div>
+        </div>
+        <div class="admin-stat" style="border-color:var(--cat-comp-border);background:var(--cat-comp-bg)">
+          <div class="admin-stat-val" style="color:var(--cat-comp)">${catCounts.comprehensive}</div>
+          <div class="admin-stat-lbl" style="color:var(--cat-comp)">🔮 شاملة</div>
+        </div>
       </div>
       <div class="form-card">
-        <h4>📌 ملاحظات</h4>
-        <p style="color:var(--text2);font-size:0.85rem;line-height:1.8">
-          • استخدم قسم <strong>الوحدات</strong> لإضافة وحدات جديدة مع أيقوناتها وألوانها.<br/>
-          • استخدم قسم <strong>الدروس</strong> لإضافة دروس داخل الوحدات.<br/>
-          • استخدم قسم <strong>التمارين</strong> لإضافة أسئلة وربطها بالدروس.<br/>
-          • استخدم قسم <strong>المستخدمون</strong> لإدارة الحسابات وتعيين الأدمن.
-        </p>
+        <h4>📌 تصنيف التمارين</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-top:0.5rem">
+          <div style="background:var(--cat-app-bg);border:1px solid var(--cat-app-border);border-radius:10px;padding:0.9rem;text-align:center">
+            <div style="font-size:1.5rem">🔵</div>
+            <div style="color:var(--cat-app);font-weight:700;font-size:0.9rem">تطبيقات</div>
+            <div style="color:var(--text2);font-size:0.75rem;margin-top:0.3rem">تطبيق مباشر للمفهوم · ×1 ELO</div>
+          </div>
+          <div style="background:var(--cat-ex-bg);border:1px solid var(--cat-ex-border);border-radius:10px;padding:0.9rem;text-align:center">
+            <div style="font-size:1.5rem">🟡</div>
+            <div style="color:var(--cat-ex);font-weight:700;font-size:0.9rem">تدريبات</div>
+            <div style="color:var(--text2);font-size:0.75rem;margin-top:0.3rem">تمارين تدريبية متنوعة · ×1.5 ELO</div>
+          </div>
+          <div style="background:var(--cat-comp-bg);border:1px solid var(--cat-comp-border);border-radius:10px;padding:0.9rem;text-align:center">
+            <div style="font-size:1.5rem">🔮</div>
+            <div style="color:var(--cat-comp);font-weight:700;font-size:0.9rem">شاملة</div>
+            <div style="color:var(--text2);font-size:0.75rem;margin-top:0.3rem">مسائل شاملة ومتكاملة · ×2 ELO</div>
+          </div>
+        </div>
       </div>`;
   }
 
@@ -1983,6 +2139,29 @@ async function renderAdminSection(section) {
           <div class="form-field"><label>الوحدة</label><select class="form-select" id="q-unit" onchange="adminLoadLessonsForQ()">${unitOpts}</select></div>
           <div class="form-field"><label>الدرس</label><select class="form-select" id="q-lesson"><option>اختر الوحدة أولاً</option></select></div>
         </div>
+
+        <!-- CATEGORY SELECTOR -->
+        <div class="form-field">
+          <label>فئة التمرين</label>
+          <div class="cat-select-grid" id="cat-select-grid">
+            <div class="cat-select-card sel-app" id="csc-application" onclick="adminSelectCategory('application')">
+              <div class="csc-icon">🔵</div>
+              <div class="csc-name">تطبيقات</div>
+              <div class="csc-mult">×1 ELO</div>
+            </div>
+            <div class="cat-select-card" id="csc-exercise" onclick="adminSelectCategory('exercise')">
+              <div class="csc-icon">🟡</div>
+              <div class="csc-name">تدريبات</div>
+              <div class="csc-mult">×1.5 ELO</div>
+            </div>
+            <div class="cat-select-card" id="csc-comprehensive" onclick="adminSelectCategory('comprehensive')">
+              <div class="csc-icon">🔮</div>
+              <div class="csc-name">شاملة</div>
+              <div class="csc-mult">×2 ELO</div>
+            </div>
+          </div>
+        </div>
+
         <div class="form-row">
           <div class="form-field"><label>النوع</label><select class="form-select" id="q-type" onchange="adminToggleQType()"><option value="mcq">اختيار متعدد</option><option value="number">إجابة رقمية</option></select></div>
           <div class="form-field"><label>الصعوبة</label><select class="form-select" id="q-diff2"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div>
@@ -2006,10 +2185,18 @@ async function renderAdminSection(section) {
       </div>
       <div class="form-card">
         <h4>📋 التمارين الموجودة</h4>
+        <!-- Filter by category -->
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+          <button class="admin-tab-btn active" id="qf-all" onclick="adminSetQFilter('all',this)">الكل</button>
+          <button class="admin-tab-btn" id="qf-application" onclick="adminSetQFilter('application',this)" style="color:var(--cat-app)">🔵 تطبيقات</button>
+          <button class="admin-tab-btn" id="qf-exercise" onclick="adminSetQFilter('exercise',this)" style="color:var(--cat-ex)">🟡 تدريبات</button>
+          <button class="admin-tab-btn" id="qf-comprehensive" onclick="adminSetQFilter('comprehensive',this)" style="color:var(--cat-comp)">🔮 شاملة</button>
+        </div>
         <div class="admin-tabs" id="q-unit-tabs">${units.map(u=>`<button class="admin-tab-btn" onclick="adminFilterQ('${u.id}',this)">${u.name}</button>`).join('')}</div>
         <div id="admin-q-list2"></div>
       </div>`;
     adminLoadLessonsForQ();
+    adminSelectedCategory = 'application';
     if(units.length){ const first=document.querySelector('#q-unit-tabs .admin-tab-btn'); if(first){first.classList.add('active'); adminFilterQ(units[0].id,first);} }
   }
 
@@ -2026,6 +2213,29 @@ async function renderAdminSection(section) {
     adminLoadComps();
   }
 }
+
+// Category selector in admin
+window.adminSelectCategory = function(cat) {
+  adminSelectedCategory = cat;
+  const selMap = { application:'sel-app', exercise:'sel-ex', comprehensive:'sel-comp' };
+  ['application','exercise','comprehensive'].forEach(c => {
+    const el = document.getElementById('csc-'+c);
+    if(!el) return;
+    el.className = 'cat-select-card' + (c === cat ? ' '+selMap[c] : '');
+  });
+};
+
+let currentQFilter = 'all';
+window.adminSetQFilter = function(filter, btn) {
+  currentQFilter = filter;
+  document.querySelectorAll('[id^="qf-"]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const activeUnitTab = document.querySelector('#q-unit-tabs .admin-tab-btn.active');
+  if(activeUnitTab) {
+    const unitId = units[Array.from(document.querySelectorAll('#q-unit-tabs .admin-tab-btn')).indexOf(activeUnitTab)]?.id;
+    if(unitId) adminFilterQ(unitId, activeUnitTab);
+  }
+};
 
 // ── UNITS ADMIN ──
 async function adminRenderUnitsList() {
@@ -2076,7 +2286,7 @@ window.adminAddLesson = async function() {
   const lessonId='lesson_'+Date.now();
   try {
     const { doc, updateDoc, arrayUnion } = window._fs;
-    await updateDoc(doc(window._db,'units',unitId),{ lessons:arrayUnion({id:lessonId,name,diff,icon,desc,questions:0}) });
+    await updateDoc(doc(window._db,'units',unitId),{ lessons:arrayUnion({id:lessonId,name,diff,icon,desc,questions:0,catCounts:{application:0,exercise:0,comprehensive:0}}) });
     showAdminMsg('lesson-msg','تم إضافة الدرس ✅','success');
     document.getElementById('l-name').value=''; document.getElementById('l-desc').value='';
     await loadUnits();
@@ -2091,8 +2301,22 @@ window.adminFilterLessons = function(unitId, btn) {
   const unit=units.find(u=>u.id===unitId);
   const el=document.getElementById('admin-lessons-list');
   if(!unit||!unit.lessons?.length){ el.innerHTML='<div class="empty-state"><p>لا دروس في هذه الوحدة</p></div>'; return; }
-  el.innerHTML='<table class="admin-table"><thead><tr><th>الدرس</th><th>الصعوبة</th><th>المعرف</th><th>الإجراءات</th></tr></thead><tbody>'
-    + unit.lessons.map(l=>`<tr><td>${l.icon||'📝'} ${l.name}</td><td><span class="${l.diff==='easy'?'badge-green':l.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(l.diff)}</span></td><td style="font-family:monospace;font-size:0.72rem;color:var(--text2)">${l.id}</td><td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteLesson('${unitId}','${l.id}')">🗑️</button></td></tr>`).join('')
+  const catBadge = c => {
+    const cc = CATEGORIES[c]; if(!cc) return '';
+    return `<span class="cat-badge ${cc.cls}" style="font-size:0.65rem">${cc.icon} ${c==='application'?'تط':c==='exercise'?'تد':'شا'}</span>`;
+  };
+  el.innerHTML='<table class="admin-table"><thead><tr><th>الدرس</th><th>الصعوبة</th><th>التمارين</th><th>المعرف</th><th>الإجراءات</th></tr></thead><tbody>'
+    + unit.lessons.map(l=>{
+        const cc=l.catCounts||{};
+        const catInfo = [cc.application&&`🔵${cc.application}`,cc.exercise&&`🟡${cc.exercise}`,cc.comprehensive&&`🔮${cc.comprehensive}`].filter(Boolean).join(' ');
+        return `<tr>
+          <td>${l.icon||'📝'} ${l.name}</td>
+          <td><span class="${l.diff==='easy'?'badge-green':l.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(l.diff)}</span></td>
+          <td><span style="font-family:monospace;font-size:0.78rem;color:var(--text2)">${catInfo||l.questions||0}</span></td>
+          <td style="font-family:monospace;font-size:0.72rem;color:var(--text2)">${l.id}</td>
+          <td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteLesson('${unitId}','${l.id}')">🗑️</button></td>
+        </tr>`;
+      }).join('')
     + '</tbody></table>';
 };
 
@@ -2106,7 +2330,7 @@ window.adminDeleteLesson = async function(unitId, lessonId) {
     await updateDoc(doc(window._db,'units',unitId),{ lessons:arrayRemove(lesson) });
     await loadUnits();
     const activeTab=document.querySelector('#lessons-unit-tabs .admin-tab-btn.active');
-    if(activeTab) { const currUnit=units.find(u=>u.id===unitId); adminFilterLessons(unitId,activeTab); }
+    if(activeTab) adminFilterLessons(unitId,activeTab);
   } catch(e){ console.warn(e); }
 };
 
@@ -2139,9 +2363,12 @@ window.adminAddQuestion = async function() {
   const text=document.getElementById('q-text').value.trim();
   const hint=document.getElementById('q-hint2').value.trim();
   const explain=document.getElementById('q-explain2').value.trim();
+  const category=adminSelectedCategory||'application';
+
   if(!text){ showAdminMsg('q-msg','أدخل نص السؤال','error'); return; }
   if(!lessonId||lessonId.includes('لا ')){ showAdminMsg('q-msg','اختر درساً صحيحاً','error'); return; }
-  let qData={type,unitId,lessonId,diff,text,hint,explain,createdAt:new Date().toISOString()};
+
+  let qData={type,unitId,lessonId,diff,text,hint,explain,category,createdAt:new Date().toISOString()};
   if(type==='mcq'){
     const opts=[0,1,2,3].map(i=>document.getElementById('qopt-'+i)?.value.trim()||'');
     if(opts.some(o=>!o)){ showAdminMsg('q-msg','أكمل جميع الخيارات','error'); return; }
@@ -2151,17 +2378,28 @@ window.adminAddQuestion = async function() {
     if(!answer){ showAdminMsg('q-msg','أدخل الإجابة','error'); return; }
     qData.answer=answer;
   }
+
   try {
     const { collection, addDoc, doc, updateDoc } = window._fs;
     await addDoc(collection(window._db,'questions'),qData);
-    // update lesson question count
+
+    // Update lesson catCounts + total questions count
     const unit=units.find(u=>u.id===unitId);
     const lesson=unit?.lessons?.find(l=>l.id===lessonId);
-    if(lesson){ const newLessons=unit.lessons.map(l=>l.id===lessonId?{...l,questions:(l.questions||0)+1}:l); await updateDoc(doc(window._db,'units',unitId),{lessons:newLessons}); }
+    if(lesson){
+      const newLessons=unit.lessons.map(l=>{
+        if(l.id!==lessonId) return l;
+        const cc = l.catCounts || {application:0,exercise:0,comprehensive:0};
+        cc[category] = (cc[category]||0)+1;
+        return {...l, questions:(l.questions||0)+1, catCounts:cc};
+      });
+      await updateDoc(doc(window._db,'units',unitId),{lessons:newLessons});
+    }
+
     showAdminMsg('q-msg','تم إضافة التمرين ✅','success');
     document.getElementById('q-text').value=''; document.getElementById('q-hint2').value=''; document.getElementById('q-explain2').value='';
     [0,1,2,3].forEach(i=>{ const e=document.getElementById('qopt-'+i); if(e) e.value=''; });
-    document.getElementById('q-answer') && (document.getElementById('q-answer').value='');
+    if(document.getElementById('q-answer')) document.getElementById('q-answer').value='';
     await loadUnits();
     const activeTab=document.querySelector('#q-unit-tabs .admin-tab-btn.active');
     if(activeTab) adminFilterQ(unitId,activeTab);
@@ -2174,24 +2412,43 @@ window.adminFilterQ = async function(unitId, btn) {
   const el=document.getElementById('admin-q-list2'); el.innerHTML='<div style="color:var(--text2);font-size:0.82rem">جارٍ التحميل...</div>';
   try {
     const { collection, getDocs, query, where } = window._fs;
-    const snap=await getDocs(query(collection(window._db,'questions'),where('unitId','==',unitId)));
+    let q;
+    if(currentQFilter && currentQFilter !== 'all') {
+      q = query(collection(window._db,'questions'), where('unitId','==',unitId), where('category','==',currentQFilter));
+    } else {
+      q = query(collection(window._db,'questions'), where('unitId','==',unitId));
+    }
+    const snap=await getDocs(q);
     let qs=[]; snap.forEach(d=>qs.push({id:d.id,...d.data()}));
-    if(!qs.length){ el.innerHTML='<div class="empty-state"><p>لا تمارين لهذه الوحدة</p></div>'; return; }
-    el.innerHTML='<table class="admin-table"><thead><tr><th>السؤال</th><th>النوع</th><th>الصعوبة</th><th>الإجراءات</th></tr></thead><tbody>'
-      + qs.map(q=>`<tr><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.text.substring(0,70)}...</td><td>${q.type}</td><td><span class="${q.diff==='easy'?'badge-green':q.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(q.diff)}</span></td><td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteQ('${q.id}','${unitId}','${q.lessonId}')">🗑️</button></td></tr>`).join('')
+    if(!qs.length){ el.innerHTML='<div class="empty-state"><p>لا تمارين لهذا الفلتر</p></div>'; return; }
+    el.innerHTML='<table class="admin-table"><thead><tr><th>السؤال</th><th>الفئة</th><th>النوع</th><th>الصعوبة</th><th>الإجراءات</th></tr></thead><tbody>'
+      + qs.map(q=>{
+          const cat=q.category||'application'; const c=CATEGORIES[cat]||CATEGORIES.application;
+          return `<tr>
+            <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.text.substring(0,60)}...</td>
+            <td><span class="cat-badge ${c.cls}" style="font-size:0.72rem">${c.icon} ${c.label}</span></td>
+            <td style="font-size:0.8rem;color:var(--text2)">${q.type}</td>
+            <td><span class="${q.diff==='easy'?'badge-green':q.diff==='hard'?'badge-red':'badge-gold'}">${diffLabel(q.diff)}</span></td>
+            <td><button class="btn-danger" style="font-size:0.75rem" onclick="adminDeleteQ('${q.id}','${unitId}','${q.lessonId}','${cat}')">🗑️</button></td>
+          </tr>`;
+        }).join('')
       +'</tbody></table>';
   } catch(e){ el.innerHTML='<div class="empty-state"><p>خطأ</p></div>'; }
 };
 
-window.adminDeleteQ = async function(qId, unitId, lessonId) {
+window.adminDeleteQ = async function(qId, unitId, lessonId, category) {
   if(!confirm('حذف هذا التمرين؟')) return;
   try {
     const { doc, deleteDoc, updateDoc } = window._fs;
     await deleteDoc(doc(window._db,'questions',qId));
-    // decrement count
     const unit=units.find(u=>u.id===unitId);
     if(unit?.lessons){
-      const newLessons=unit.lessons.map(l=>l.id===lessonId?{...l,questions:Math.max(0,(l.questions||1)-1)}:l);
+      const newLessons=unit.lessons.map(l=>{
+        if(l.id!==lessonId) return l;
+        const cc={...l.catCounts||{application:0,exercise:0,comprehensive:0}};
+        if(category && cc[category]) cc[category]=Math.max(0,cc[category]-1);
+        return {...l, questions:Math.max(0,(l.questions||1)-1), catCounts:cc};
+      });
       await updateDoc(doc(window._db,'units',unitId),{lessons:newLessons});
     }
     await loadUnits();
@@ -2250,21 +2507,17 @@ window.adminDeleteComp = async function(id) {
   try { const { doc, deleteDoc } = window._fs; await deleteDoc(doc(window._db,'competitions',id)); adminLoadComps(); } catch(e){}
 };
 
-// ── ADMIN UTILS ──
 function showAdminMsg(id, msg, type) {
   const el=document.getElementById(id); if(!el) return;
   el.textContent=msg; el.className='form-msg '+type;
   setTimeout(()=>{ el.className='form-msg'; },4000);
 }
 
-// ─────────── INIT ───────────
+// ─── INIT ───
 updateUI();
 updateNavUser();
-
 const obs = new IntersectionObserver(entries => entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('v'); }),{threshold:0.08});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-// close notif panel on outside click (already done above)
 </script>
 </body>
 </html>
