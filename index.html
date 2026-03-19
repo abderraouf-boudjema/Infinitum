@@ -128,6 +128,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;ali
 .section-label{display:inline-block;background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);color:var(--gold);font-size:0.76rem;font-weight:700;padding:0.28rem 0.9rem;border-radius:50px;margin-bottom:0.7rem;letter-spacing:1px}
 .section-head h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:0.4rem}
 .section-head p{color:var(--text2);font-size:0.9rem;font-weight:300}
+/* ── EXERCISES SPLIT ── */
+.exercises-section{max-width:970px;margin:2.5rem auto 3rem;padding:0 1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.exercises-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.exercise-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;gap:0.8rem;box-shadow:0 12px 30px rgba(0,0,0,0.25)}
+.exercise-card h3{font-size:1.3rem;font-weight:700;margin:0;color:var(--text)}
+.exercise-card p{color:var(--text2);font-size:0.9rem;line-height:1.7;margin:0}
+.exercise-card ul{list-style:disc;list-style-position:inside;color:var(--text2);margin:0;padding-left:0.8rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.85rem}
+.exercise-card li{margin:0}
 
 /* ── DUOLINGO-STYLE PATH ── */
 .learn-page{padding:62px 0 3rem}
@@ -552,6 +560,44 @@ footer p{color:var(--text2);font-size:0.78rem}
       <div class="stat-card"><div class="stat-val" id="stat-correct">0%</div><div class="stat-lbl">نسبة الصحة</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-streak">0🔥</div><div class="stat-lbl">سلسلة الانتصارات</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-best">1200</div><div class="stat-lbl">أعلى تقييم</div></div>
+    </div>
+  </div>
+  <div class="section-wrap reveal">
+    <div class="exercises-section">
+      <div class="section-head">
+        <div class="section-label">✦ قسم التمارين</div>
+        <h2>اختر النمط الذي يناسب طريقك</h2>
+        <p>نرتب التمارين في ثلاث مجموعات واضحة حتى تعرف نوع التحدي قبل أن تبدأ.</p>
+      </div>
+      <div class="exercises-grid">
+        <article class="exercise-card">
+          <h3>التطبيقات</h3>
+          <p>تمارين سريعة تربط المفاهيم بسياق مهني أو يومي لتشعر بأثر ما تتعلم فوراً.</p>
+          <ul>
+            <li>صمم سيناريو تطبيقي يوضّح كيف تستعمل قاعدة رياضية لحل مشكلة.</li>
+            <li>حل مسألة قصيرة بناءً على بيانات واقعية أو تجربة مماثلة.</li>
+            <li>اقترح خطوات لتحسين حل سابق بناء على ملاحظات نقدية.</li>
+          </ul>
+        </article>
+        <article class="exercise-card">
+          <h3>التدريبات</h3>
+          <p>سلسلة مركّزة تُعيد بناء المهارة من خلال أسئلة مدروسة تغطي جزئية واحدة في كل مرة.</p>
+          <ul>
+            <li>سؤال بعد آخر مع توضيح الفرق بين الأخطاء الشائعة.</li>
+            <li>تدريبات متدرجة تُرفع فيها درجة التعقيد خطوة بخطوة.</li>
+            <li>كتابة أو برمجة لحل مسألة مع التركيز على الدقة والصياغة.</li>
+          </ul>
+        </article>
+        <article class="exercise-card">
+          <h3>التمارين الشاملة</h3>
+          <p>أنشطة متكاملة تجمع تطبيقات وتدريبات داخل سيناريو واحد، وتطلب تخطيطاً وتحليلاً أعمق.</p>
+          <ul>
+            <li>مشروع مصغّر يجمع بين تحليل بيانات وعرض نتائج مبسّط.</li>
+            <li>دراسة حالة تبدأ بتحديد المشكلة وتنتهي بحلّ مستدام مدعوم بالحسابات.</li>
+            <li>إنتاج دليل أو مادة تعليمية تساعد زميلك على فهم مفهوم صعب.</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </div>
   <footer>
