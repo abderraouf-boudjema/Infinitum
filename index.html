@@ -264,21 +264,61 @@ nav::after{content:'';position:absolute;bottom:0;left:5%;right:5%;height:1px;bac
 .feedback-bar.wrong{background:rgba(255,68,68,0.08);border-top:1px solid rgba(255,68,68,0.15);color:var(--red);display:flex}
 .elo-change{font-family:'JetBrains Mono',monospace;font-size:0.82rem;margin-right:auto;opacity:0.8}
 
-.ai-box{margin:0 1.5rem 0.9rem;border-radius:var(--radius);overflow:hidden;display:none}
+.ai-box{margin:0 1.5rem 0.9rem;border-radius:var(--radius);overflow:hidden;display:none;animation:fadeUp 0.4s ease}
 .ai-box.visible{display:block}
-.ai-box-header{display:flex;align-items:center;gap:0.5rem;padding:0.7rem 1.1rem;background:linear-gradient(135deg,rgba(206,147,216,0.12),rgba(79,195,247,0.08));border:1px solid rgba(206,147,216,0.2);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
-.ai-box-header .ai-label{font-size:0.78rem;font-weight:700;color:var(--purple);letter-spacing:0.4px}
-.ai-badge{margin-right:auto;background:rgba(206,147,216,0.15);border:1px solid rgba(206,147,216,0.3);color:var(--purple);font-size:0.65rem;font-weight:700;padding:0.12rem 0.55rem;border-radius:50px}
-.ai-box-body{background:rgba(206,147,216,0.04);border:1px solid rgba(206,147,216,0.15);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1rem 1.1rem}
-.ai-loading{display:flex;align-items:center;gap:0.7rem;color:var(--text2);font-size:0.85rem}
+
+/* ── Per-question AI panel ── */
+.ai-panel{border:1px solid rgba(167,139,250,0.18);border-radius:var(--radius);overflow:hidden;background:rgba(167,139,250,0.03)}
+.ai-panel-header{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.1rem;background:linear-gradient(135deg,rgba(167,139,250,0.1),rgba(56,189,248,0.06));border-bottom:1px solid rgba(167,139,250,0.1)}
+.ai-panel-title{font-size:0.77rem;font-weight:700;color:var(--purple);letter-spacing:0.5px}
+.ai-badge{margin-right:auto;background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.28);color:var(--purple);font-size:0.62rem;font-weight:700;padding:0.12rem 0.55rem;border-radius:50px;font-family:'JetBrains Mono',monospace;letter-spacing:0.3px}
+
+/* Pulse mini bar (concept health) */
+.concept-health-bar{display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.015)}
+.chb-label{font-size:0.7rem;color:var(--text2);flex-shrink:0;width:68px}
+.chb-track{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:50px;overflow:hidden}
+.chb-fill{height:100%;border-radius:50px;transition:width 0.8s cubic-bezier(0.34,1.56,0.64,1)}
+.chb-pct{font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;flex-shrink:0;width:30px;text-align:left}
+.chb-state{font-size:0.68rem;flex-shrink:0;padding:0.1rem 0.45rem;border-radius:50px;font-weight:700}
+
+/* Pulse history dots */
+.pulse-dots{display:flex;align-items:center;gap:3px;padding:0.5rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:all 0.3s}
+.pulse-dot.p-correct{background:var(--green);box-shadow:0 0 5px rgba(5,216,144,0.5)}
+.pulse-dot.p-wrong{background:var(--red);box-shadow:0 0 5px rgba(240,69,74,0.4)}
+.pulse-dot.p-empty{background:rgba(255,255,255,0.08)}
+.pulse-label{font-size:0.67rem;color:var(--text3);margin-right:auto;font-family:'JetBrains Mono',monospace}
+
+/* BAC readiness live update */
+.bac-live{display:flex;align-items:center;gap:0.8rem;padding:0.6rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01)}
+.bac-live-label{font-size:0.7rem;color:var(--text2);flex-shrink:0}
+.bac-live-val{font-family:'JetBrains Mono',monospace;font-size:0.9rem;font-weight:700;flex-shrink:0;transition:color 0.4s}
+.bac-live-track{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:50px;overflow:hidden}
+.bac-live-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));background-size:300% 100%;transition:background-position 0.8s ease,width 0.8s ease}
+.bac-live-delta{font-size:0.68rem;font-family:'JetBrains Mono',monospace;flex-shrink:0;font-weight:700;min-width:32px;text-align:left}
+
+/* AI text body */
+.ai-box-body{padding:0.85rem 1.1rem}
+.ai-loading{display:flex;align-items:center;gap:0.7rem;color:var(--text2);font-size:0.83rem}
 .ai-dots{display:flex;gap:4px}
 .ai-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:ai-bounce 1.2s infinite}
 .ai-dot:nth-child(2){animation-delay:0.2s}
 .ai-dot:nth-child(3){animation-delay:0.4s}
 @keyframes ai-bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}
-.ai-content{font-size:0.87rem;line-height:1.9;color:var(--text)}
-.ai-section-title{font-weight:700;color:var(--purple);font-size:0.8rem;margin-bottom:0.25rem;margin-top:0.7rem}
-.ai-section-body{color:var(--text2);font-size:0.85rem}
+.ai-content{font-size:0.85rem;line-height:1.85;color:var(--text)}
+.ai-section-title{font-weight:700;color:var(--purple);font-size:0.78rem;margin-bottom:0.2rem;margin-top:0.65rem;display:flex;align-items:center;gap:0.3rem}
+.ai-section-body{color:var(--text2);font-size:0.83rem;margin-bottom:0.4rem}
+
+/* Weakness tag chips that appear in the AI box */
+.ai-tag-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.6rem}
+.ai-tag{font-size:0.68rem;padding:0.18rem 0.55rem;border-radius:50px;font-weight:700;border:1px solid}
+.ai-tag-weak{background:rgba(240,69,74,0.08);border-color:rgba(240,69,74,0.2);color:var(--red)}
+.ai-tag-ok{background:rgba(5,216,144,0.07);border-color:rgba(5,216,144,0.18);color:var(--green)}
+.ai-tag-tip{background:rgba(240,180,41,0.07);border-color:rgba(240,180,41,0.18);color:var(--gold)}
+
+/* ai-box-header legacy alias */
+.ai-box-header{display:flex;align-items:center;gap:0.5rem;padding:0.7rem 1.1rem;background:linear-gradient(135deg,rgba(167,139,250,0.1),rgba(56,189,248,0.06));border:1px solid rgba(167,139,250,0.18);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
+.ai-box-header .ai-label{font-size:0.77rem;font-weight:700;color:var(--purple)}
 
 .friends-layout{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;max-width:980px;margin:0 auto;padding:2rem 1.5rem}
 @media(max-width:720px){.friends-layout{grid-template-columns:1fr}}
@@ -500,6 +540,131 @@ footer p{color:var(--text2);font-size:0.78rem}
   .admin-layout{grid-template-columns:1fr}
   .admin-sidebar{border-left:none;border-bottom:1px solid var(--border2)}
 }
+
+/* ══════════════════════════════════════
+   CONCEPT MAP PAGE
+══════════════════════════════════════ */
+.map-page-layout{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+.map-grid{display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start}
+@media(max-width:820px){.map-grid{grid-template-columns:1fr}}
+
+/* Concept network canvas area */
+.concept-network{background:rgba(255,255,255,0.018);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:1.5rem;min-height:460px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.concept-network svg{width:100%;height:100%;position:absolute;inset:0}
+.concept-node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;transition:all 0.3s;z-index:2}
+.cn-circle{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:2.5px solid;transition:all 0.3s;position:relative}
+.cn-circle::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid;opacity:0;transition:all 0.3s}
+.concept-node:hover .cn-circle::after{opacity:0.4;inset:-9px}
+.concept-node:hover .cn-circle{transform:scale(1.12)}
+.cn-label{text-align:center;font-size:0.65rem;font-weight:700;margin-top:0.35rem;max-width:70px;line-height:1.3;color:var(--text2)}
+.cn-score{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;font-size:0.58rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;z-index:3}
+
+/* Node states */
+.cn-mastered .cn-circle{background:rgba(5,216,144,0.12);border-color:var(--green);color:var(--green);box-shadow:0 0 18px rgba(5,216,144,0.2)}
+.cn-mastered .cn-circle::after{border-color:var(--green)}
+.cn-mastered .cn-score{background:var(--green);color:#000}
+.cn-learning .cn-circle{background:rgba(240,180,41,0.1);border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px rgba(240,180,41,0.18)}
+.cn-learning .cn-circle::after{border-color:var(--gold)}
+.cn-learning .cn-score{background:var(--gold);color:#000}
+.cn-weak .cn-circle{background:rgba(240,69,74,0.1);border-color:var(--red);color:var(--red);animation:weakPulse 2.5s infinite;box-shadow:0 0 18px rgba(240,69,74,0.15)}
+.cn-weak .cn-circle::after{border-color:var(--red)}
+.cn-weak .cn-score{background:var(--red);color:#fff}
+.cn-locked .cn-circle{background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.1);color:var(--text3);opacity:0.5}
+.cn-locked .cn-score{display:none}
+@keyframes weakPulse{0%,100%{box-shadow:0 0 18px rgba(240,69,74,0.15)}50%{box-shadow:0 0 28px rgba(240,69,74,0.35)}}
+
+/* Concept detail panel */
+.concept-panel{background:rgba(255,255,255,0.022);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:1.4rem;backdrop-filter:blur(8px);position:sticky;top:80px}
+.cp-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.cp-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.cp-title{font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem}
+.cp-subtitle{font-size:0.75rem;color:var(--text2);margin-top:0.1rem}
+.mastery-ring-wrap{text-align:center;margin:1rem 0}
+.mastery-ring{position:relative;width:110px;height:110px;margin:0 auto}
+.mastery-ring svg{transform:rotate(-90deg)}
+.mastery-ring-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mastery-pct{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700}
+.mastery-lbl{font-size:0.62rem;color:var(--text2);margin-top:-2px}
+.cp-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1rem}
+.cp-stat{background:rgba(255,255,255,0.03);border-radius:9px;padding:0.55rem 0.7rem;text-align:center}
+.cp-stat-val{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--gold)}
+.cp-stat-lbl{font-size:0.67rem;color:var(--text2);margin-top:0.1rem}
+.cp-action-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;border-radius:10px;padding:0.65rem;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;transition:all 0.22s;margin-top:0.3rem}
+.cp-action-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.cp-action-btn.weak-btn{background:linear-gradient(135deg,var(--red),#ff6b6b);color:#fff}
+.cp-action-btn.locked-btn{background:rgba(255,255,255,0.05);color:var(--text3);cursor:not-allowed}
+
+/* ══════════════════════════════════════
+   AI ANALYSIS REPORT
+══════════════════════════════════════ */
+.ai-report-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:700;display:none;align-items:center;justify-content:center;backdrop-filter:blur(16px);padding:1rem}
+.ai-report-overlay.open{display:flex}
+.ai-report-card{background:rgba(10,13,25,0.97);border:1px solid rgba(167,139,250,0.2);border-radius:var(--radius-lg);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;animation:popIn 0.35s ease;box-shadow:0 40px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(167,139,250,0.08)}
+.ai-report-header{padding:1.4rem 1.6rem 1rem;border-bottom:1px solid rgba(167,139,250,0.12);position:sticky;top:0;background:rgba(10,13,25,0.97);z-index:1;backdrop-filter:blur(8px)}
+.ai-report-title{font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:0.6rem}
+.ai-report-badge{background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25);color:var(--purple);font-size:0.65rem;font-weight:700;padding:0.18rem 0.6rem;border-radius:50px;letter-spacing:0.5px;font-family:'JetBrains Mono',monospace}
+.ai-report-body{padding:1.4rem 1.6rem}
+
+/* Weakness cards */
+.weakness-list{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.3rem}
+.weakness-item{background:rgba(240,69,74,0.06);border:1px solid rgba(240,69,74,0.15);border-radius:12px;padding:0.9rem 1.1rem;display:flex;gap:0.9rem;align-items:flex-start}
+.wi-icon{font-size:1.3rem;flex-shrink:0;margin-top:0.1rem}
+.wi-body{flex:1}
+.wi-title{font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;color:var(--red)}
+.wi-detail{font-size:0.8rem;color:var(--text2);line-height:1.65}
+.wi-rate{font-family:'JetBrains Mono',monospace;font-size:0.72rem;margin-top:0.3rem;color:var(--text3)}
+
+/* Strength cards */
+.strength-list{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.3rem}
+.strength-item{background:rgba(5,216,144,0.05);border:1px solid rgba(5,216,144,0.12);border-radius:12px;padding:0.75rem 1.1rem;display:flex;align-items:center;gap:0.8rem}
+.si-icon{font-size:1.1rem;flex-shrink:0}
+.si-body{flex:1;font-size:0.85rem;font-weight:600;color:var(--green)}
+.si-rate{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text2)}
+
+/* Study plan */
+.study-plan{background:rgba(240,180,41,0.05);border:1px solid rgba(240,180,41,0.14);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:1.3rem}
+.sp-title{font-weight:700;font-size:0.88rem;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.4rem}
+.sp-day{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:0.6rem;font-size:0.83rem}
+.sp-day-num{width:24px;height:24px;border-radius:50%;background:rgba(240,180,41,0.12);border:1px solid rgba(240,180,41,0.25);color:var(--gold);font-weight:700;font-size:0.7rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.sp-day-content{flex:1;color:var(--text2);line-height:1.6}
+
+/* Bac readiness */
+.bac-readiness{background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.15);border-radius:12px;padding:1.1rem 1.3rem;text-align:center;margin-bottom:1.3rem}
+.bac-score-big{font-family:'JetBrains Mono',monospace;font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--purple),#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0.3rem 0;line-height:1}
+.bac-label{font-size:0.78rem;color:var(--text2);margin-bottom:0.6rem}
+.bac-bar-wrap{background:rgba(255,255,255,0.05);border-radius:50px;height:8px;overflow:hidden;margin:0.5rem auto;max-width:300px}
+.bac-bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));transition:width 1.5s cubic-bezier(0.34,1.56,0.64,1)}
+.bac-days{font-size:0.82rem;color:var(--text2);margin-top:0.4rem}
+.bac-days strong{color:var(--purple);font-family:'JetBrains Mono',monospace}
+
+/* AI streaming text */
+.ai-stream-wrap{background:rgba(167,139,250,0.04);border:1px solid rgba(167,139,250,0.12);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.ai-stream-label{font-size:0.72rem;font-weight:700;color:var(--purple);letter-spacing:0.8px;margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace}
+.ai-stream-text{font-size:0.87rem;line-height:1.9;color:var(--text2);min-height:60px}
+.ai-cursor{display:inline-block;width:2px;height:1em;background:var(--purple);margin-right:2px;animation:blink 1s infinite;vertical-align:text-bottom}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* Home page weakness widget */
+.weakness-widget{background:rgba(240,69,74,0.06);border:1px solid rgba(240,69,74,0.15);border-radius:var(--radius);padding:1.1rem 1.3rem;margin-bottom:0.9rem}
+.ww-header{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem}
+.ww-title{font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.95rem;color:var(--red)}
+.ww-badge{background:rgba(240,69,74,0.12);border:1px solid rgba(240,69,74,0.25);color:var(--red);font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:50px;margin-right:auto;font-family:'JetBrains Mono',monospace}
+.ww-item{display:flex;align-items:center;gap:0.7rem;padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.ww-item:last-child{border-bottom:none}
+.ww-bar-wrap{flex:1;background:rgba(255,255,255,0.05);border-radius:50px;height:5px;overflow:hidden}
+.ww-bar{height:100%;border-radius:50px;background:var(--red);transition:width 1s ease}
+.ww-pct{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);font-weight:700;width:28px;text-align:left}
+
+/* Nav tab for concept map */
+.nav-tab-map{color:var(--purple)!important}
+.nav-tab-map.active{color:var(--purple)!important;background:rgba(167,139,250,0.08)!important}
+
+/* Quick analysis widget post-lesson */
+.lesson-analysis-section{border-top:1px solid rgba(167,139,250,0.12);padding:0.9rem 1.4rem;background:rgba(167,139,250,0.03)}
+.las-title{font-size:0.78rem;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:0.4rem;margin-bottom:0.6rem}
+.las-content{font-size:0.83rem;color:var(--text2);line-height:1.7}
+.las-loading{display:flex;align-items:center;gap:0.6rem;color:var(--text2);font-size:0.82rem}
+
 </style>
 </head>
 <body>
@@ -551,6 +716,7 @@ footer p{color:var(--text2);font-size:0.78rem}
     <button class="nav-tab" onclick="showPage('friends')" id="tab-friends">👥 الأصدقاء</button>
     <button class="nav-tab" onclick="showPage('leaderboard')" id="tab-leaderboard">🏆 المتصدرون</button>
     <button class="nav-tab" onclick="showPage('chat')" id="tab-chat">💬 المحادثات</button>
+    <button class="nav-tab nav-tab-map" onclick="showPage('map')" id="tab-map">🗺️ خريطتي</button>
   </div>
   <div class="nav-right">
     <div class="elo-badge"><span class="dot"></span><span id="nav-elo">1200</span> ELO</div>
@@ -639,6 +805,27 @@ footer p{color:var(--text2);font-size:0.78rem}
       </div>
     </div>
   </div>
+  <!-- Weakness Widget -->
+  <div class="section-wrap reveal" id="home-weakness-section" style="display:none">
+    <div class="weakness-widget">
+      <div class="ww-header">
+        <span style="font-size:1.2rem">🎯</span>
+        <span class="ww-title">أكثر المفاهيم تحتاج تركيزاً</span>
+        <span class="ww-badge">نقاط ضعف</span>
+      </div>
+      <div id="home-weakness-list"></div>
+      <button class="cp-action-btn weak-btn" style="margin-top:0.8rem;font-size:0.82rem" onclick="showPage('map')">عرض خريطة التقدم الكاملة ←</button>
+    </div>
+    <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.14);border-radius:var(--radius);padding:1rem 1.2rem;margin-top:0.9rem;display:flex;align-items:center;gap:1rem">
+      <div style="font-size:2rem">🤖</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--purple);margin-bottom:0.2rem">تحليل ذكي لأدائك</div>
+        <div style="font-size:0.78rem;color:var(--text2)" id="home-ai-snippet">حلّ دروساً أكثر لتفعيل التحليل الذكي</div>
+      </div>
+      <button class="cp-action-btn" style="width:auto;padding:0.5rem 1rem;font-size:0.8rem" onclick="openAIReport()">تقرير كامل</button>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-brand" style="display:flex;align-items:center;justify-content:center;gap:0.5rem">
       <svg width="22" height="22" viewBox="0 0 36 36" fill="none"><path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" stroke="#f0b429" stroke-width="0.8" fill="none" opacity="0.5"/><path d="M11 18C11 15.8 12.6 14 14.5 14C16.4 14 17.5 15.5 18 18C18.5 20.5 19.6 22 21.5 22C23.4 22 25 20.2 25 18C25 15.8 23.4 14 21.5 14C19.6 14 18.5 15.5 18 18C17.5 20.5 16.4 22 14.5 22C12.6 22 11 20.2 11 18Z" stroke="#f0b429" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
@@ -739,17 +926,39 @@ footer p{color:var(--text2);font-size:0.78rem}
         <span class="elo-change" id="fb-elo"></span>
       </div>
       <div class="ai-box" id="ai-box">
-        <div class="ai-box-header">
-          <span>🤖</span>
-          <span class="ai-label">مساعد Infinitum الذكي</span>
-          <span class="ai-badge">AI ✨</span>
-        </div>
-        <div class="ai-box-body" id="ai-box-body">
-          <div class="ai-loading" id="ai-loading">
-            <div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
-            <span>جارٍ تحليل إجابتك...</span>
+        <div class="ai-panel">
+          <!-- Header -->
+          <div class="ai-panel-header">
+            <span style="font-size:1rem">🧠</span>
+            <span class="ai-panel-title">تحليل الأداء الذكي</span>
+            <span class="ai-badge">LIVE · AI</span>
           </div>
-          <div class="ai-content" id="ai-content" style="display:none"></div>
+          <!-- Concept health bar -->
+          <div class="concept-health-bar">
+            <span class="chb-label">إتقان المفهوم</span>
+            <div class="chb-track"><div class="chb-fill" id="chb-fill" style="width:0%;background:var(--gold)"></div></div>
+            <span class="chb-pct" id="chb-pct">—</span>
+            <span class="chb-state" id="chb-state" style="background:rgba(240,180,41,0.1);color:var(--gold)">—</span>
+          </div>
+          <!-- Pulse history -->
+          <div class="pulse-dots" id="pulse-dots">
+            <span class="pulse-label">آخر 10</span>
+          </div>
+          <!-- BAC live readiness -->
+          <div class="bac-live">
+            <span class="bac-live-label">جاهزية البكالوريا</span>
+            <div class="bac-live-track"><div class="bac-live-fill" id="bac-live-fill" style="width:0%;background-position:100% 0"></div></div>
+            <span class="bac-live-val" id="bac-live-val" style="color:var(--text2)">—</span>
+            <span class="bac-live-delta" id="bac-live-delta"></span>
+          </div>
+          <!-- AI text -->
+          <div class="ai-box-body">
+            <div class="ai-loading" id="ai-loading">
+              <div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+              <span style="font-size:0.82rem">جارٍ التحليل...</span>
+            </div>
+            <div class="ai-content" id="ai-content" style="display:none"></div>
+          </div>
         </div>
       </div>
       <div class="arena-footer">
@@ -858,6 +1067,13 @@ footer p{color:var(--text2);font-size:0.78rem}
     <div class="big-num" id="lesson-modal-elo"></div>
     <div class="elo-diff up" id="lesson-modal-diff"></div>
     <br/>
+    <div class="lesson-analysis-section" id="lesson-analysis-section" style="margin:0.8rem -2.2rem -2.2rem;border-radius:0 0 var(--radius-lg) var(--radius-lg)">
+      <div class="las-title">🤖 <span>تحليل فوري</span></div>
+      <div id="lesson-analysis-content" class="las-loading">
+        <div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+        <span>جارٍ تحليل أدائك...</span>
+      </div>
+    </div>
     <div style="display:flex;gap:0.7rem;margin-top:1rem">
       <button class="btn-ghost" onclick="closeLessonModal(true)" style="flex:1">← العودة للوحدات</button>
       <button class="btn-gold" onclick="closeLessonModal(false)" style="flex:1">الدرس التالي →</button>
@@ -959,6 +1175,85 @@ footer p{color:var(--text2);font-size:0.78rem}
   </div>
 </div>
 
+<!-- CONCEPT MAP PAGE -->
+<div class="page" id="page-map">
+  <div class="map-page-layout">
+    <div style="margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem">
+      <div>
+        <div class="section-label">🗺️ خريطة التقدم</div>
+        <h2 style="font-family:'Tajawal',sans-serif;font-size:1.6rem;font-weight:900;margin-top:0.3rem;letter-spacing:-0.02em">شبكة المفاهيم الخاصة بك</h2>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:1rem;font-size:0.75rem;color:var(--text2)">
+          <span style="display:flex;align-items:center;gap:0.35rem"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block"></span>متقن</span>
+          <span style="display:flex;align-items:center;gap:0.35rem"><span style="width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block"></span>جارٍ</span>
+          <span style="display:flex;align-items:center;gap:0.35rem"><span style="width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block"></span>ضعيف</span>
+        </div>
+        <button class="cp-action-btn" style="width:auto;padding:0.5rem 1.1rem;font-size:0.82rem" onclick="openAIReport()">🤖 تحليل ذكي كامل</button>
+      </div>
+    </div>
+    <div class="map-grid">
+      <!-- Concept network -->
+      <div>
+        <div class="concept-network" id="concept-network" style="min-height:500px">
+          <svg id="cn-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></svg>
+          <div id="cn-nodes" style="position:relative;width:100%;height:500px"></div>
+        </div>
+        <!-- Legend / overall stats bar -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem;margin-top:0.8rem">
+          <div style="background:rgba(5,216,144,0.06);border:1px solid rgba(5,216,144,0.14);border-radius:10px;padding:0.7rem;text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--green)" id="map-stat-mastered">0</div>
+            <div style="font-size:0.68rem;color:var(--text2);margin-top:0.1rem">متقن</div>
+          </div>
+          <div style="background:rgba(240,180,41,0.06);border:1px solid rgba(240,180,41,0.14);border-radius:10px;padding:0.7rem;text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--gold)" id="map-stat-learning">0</div>
+            <div style="font-size:0.68rem;color:var(--text2);margin-top:0.1rem">جارٍ التعلم</div>
+          </div>
+          <div style="background:rgba(240,69,74,0.06);border:1px solid rgba(240,69,74,0.14);border-radius:10px;padding:0.7rem;text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--red)" id="map-stat-weak">0</div>
+            <div style="font-size:0.68rem;color:var(--text2);margin-top:0.1rem">يحتاج تركيزاً</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:0.7rem;text-align:center">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--text2)" id="map-stat-locked">0</div>
+            <div style="font-size:0.68rem;color:var(--text2);margin-top:0.1rem">لم يُفتح بعد</div>
+          </div>
+        </div>
+      </div>
+      <!-- Side panel -->
+      <div class="concept-panel" id="concept-panel">
+        <div style="text-align:center;padding:2rem 1rem;color:var(--text2)">
+          <div style="font-size:2.5rem;margin-bottom:0.8rem">🗺️</div>
+          <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.3rem">اختر مفهوماً</div>
+          <div style="font-size:0.78rem">اضغط على أي عقدة في الشبكة لعرض تفاصيلها وبدء التدريب</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI ANALYSIS REPORT MODAL -->
+<div class="ai-report-overlay" id="ai-report-overlay">
+  <div class="ai-report-card">
+    <div class="ai-report-header">
+      <div class="ai-report-title">
+        <span>🤖</span>
+        <span>تقرير الأداء الذكي</span>
+        <span class="ai-report-badge">GEMINI AI</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-top:0.5rem">
+        <div style="font-size:0.75rem;color:var(--text2)" id="report-date"></div>
+        <button onclick="closeAIReport()" style="margin-right:auto;background:none;border:none;color:var(--text2);cursor:pointer;font-size:1.1rem;line-height:1;padding:0.2rem">✕</button>
+      </div>
+    </div>
+    <div class="ai-report-body" id="ai-report-body">
+      <div style="text-align:center;padding:3rem 1rem;color:var(--text2)">
+        <div class="ai-dots" style="justify-content:center;margin-bottom:1rem"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+        <div style="font-size:0.9rem">جارٍ تحليل بياناتك بالذكاء الاصطناعي...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- FIREBASE + APP SCRIPTS -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -1006,6 +1301,7 @@ onAuthStateChanged(auth, async user => {
         catSolved.application = d.catSolved?.application || 0;
         catSolved.exercise    = d.catSolved?.exercise    || 0;
         catSolved.comprehensive = d.catSolved?.comprehensive || 0;
+        conceptMastery = d.conceptMastery || {};
         updateNavUser();
         updateUI();
         await loadAllData();
@@ -1027,6 +1323,8 @@ window.loadAllData = async function() {
     await loadCompetitions();
     await loadNotifications();
     renderChatFriends();
+    await loadConceptMastery();
+    renderHomeWeakness();
   }
 };
 
@@ -1388,6 +1686,7 @@ async function startLesson(unitId, lessonId, lessonName, category) {
 
     currentLessonQuestions.sort(()=>Math.random()-0.5);
     currentQIdx = 0; lessonCorrect = 0;
+    lessonQuestionLog = []; // reset per-lesson log
     document.getElementById('game-lesson-name').textContent = lessonName;
     updateLessonProgress();
     showPage('game');
@@ -1417,6 +1716,11 @@ function loadCurrentQuestion() {
   document.getElementById('ai-box').classList.remove('visible');
   document.getElementById('ai-content').style.display = 'none';
   document.getElementById('ai-loading').style.display = 'flex';
+  // Reset live panel
+  var chbFill = document.getElementById('chb-fill');
+  if (chbFill) { chbFill.style.width='0%'; chbFill.style.background='var(--gold)'; }
+  var chbPct = document.getElementById('chb-pct'); if (chbPct) chbPct.textContent='—';
+  var chbState = document.getElementById('chb-state'); if (chbState) chbState.textContent='—';
   document.getElementById('submit-btn').style.display = '';
   document.getElementById('submit-btn').disabled = false;
   document.getElementById('next-btn').style.display = 'none';
@@ -1515,6 +1819,8 @@ function showFeedback(isCorrect) {
   } else {
     if(lives>0) lives--;
   }
+  // Track concept mastery
+  updateConceptMastery(isCorrect);
   updateUI();
   saveUserStats();
 
@@ -1560,6 +1866,9 @@ function lessonComplete() {
   document.getElementById('lesson-modal-diff').textContent = '+'+lessonCorrect*5+' XP';
   document.getElementById('lesson-modal').classList.add('open');
   if(pct>=50) saveProgress();
+  // ── Adaptive learning hooks ──
+  saveConceptMastery();
+  setTimeout(() => analyzeLessonPerformance(), 300);
 }
 
 async function saveProgress() {
@@ -1597,49 +1906,150 @@ async function saveUserStats() {
 
 // ─── AI EXPLANATION ───
 async function askAI(isCorrect) {
-  const aiBox=document.getElementById('ai-box');
-  const aiLoading=document.getElementById('ai-loading');
-  const aiContent=document.getElementById('ai-content');
+  const aiBox = document.getElementById('ai-box');
+  const aiLoading = document.getElementById('ai-loading');
+  const aiContent = document.getElementById('ai-content');
   aiBox.classList.add('visible');
-  aiLoading.style.display='flex';
-  aiContent.style.display='none';
+  aiLoading.style.display = 'flex';
+  aiContent.style.display = 'none';
 
-  const cat = currentQ.category || 'application';
-  const catLabel = CATEGORIES[cat]?.label || '';
-  const cleanText = currentQ.text.replace(/\\\(.*?\\\)/gs,'[math]').replace(/\\\[.*?\\\]/gs,'[math]');
-  const unit = units.find(u=>u.id===currentUnitId);
-  const prompt = `أنت مساعد رياضيات لطلاب البكالوريا الجزائريين. أجب بالعربية بشكل مختصر وواضح.
-السؤال: ${cleanText}
-الوحدة: ${unit?.name||''} | الفئة: ${catLabel}
-الإجابة الصحيحة: ${currentQ.type==='mcq'?currentQ.opts?.[currentQ.correct]:currentQ.answer}
-الطالب أجاب: ${isCorrect?'صحيح ✅':'خطأ ❌'}
-${currentQ.explain?'الشرح: '+currentQ.explain:''}
-${isCorrect
-  ?'اكتب تشجيعاً قصيراً جداً + نصيحة ذهبية واحدة مفيدة.'
-  :'اكتب:\n🔴 الخطأ الشائع: [اشرح]\n📚 المفهوم: [اشرح ببساطة]\n✅ خطوات الحل: [مختصرة]\n💡 نصيحة: [جملة واحدة]'}`;
+  // 1. Update concept health bar immediately
+  const key = currentUnitId + '::' + currentLessonId;
+  const mastery = conceptMastery[key] || { correct:0, total:0 };
+  const mastPct = mastery.total ? Math.round(mastery.correct / mastery.total * 100) : 0;
+  updateConceptHealthUI(mastPct, mastery.total);
+  updatePulseDots(conceptMastery[key] ? conceptMastery[key].history || [] : []);
+  updateBACLive();
+
+  // 2. Call Gemini
+  const cat = currentQ ? (currentQ.category || 'application') : 'application';
+  const catLabel = CATEGORIES[cat] ? CATEGORIES[cat].label : '';
+  const cleanText = currentQ ? currentQ.text.replace(/\\\(/g,'').replace(/\\\)/g,'').replace(/\\\[/g,'').replace(/\\\]/g,'') : '';
+  const unit = units.find(function(u){ return u.id === currentUnitId; });
+  const correctAns = currentQ ? (currentQ.type==='mcq' ? (currentQ.opts ? currentQ.opts[currentQ.correct] : '') : currentQ.answer) : '';
+  const mastContext = mastery.total > 0
+    ? '\nسجل الطالب: ' + mastPct + '% صحيح (' + mastery.correct + '/' + mastery.total + ' محاولة)'
+    : '\nأول محاولة في هذا المفهوم.';
+
+  const prompt = isCorrect
+    ? 'أنت مساعد رياضيات لطالب بكالوريا جزائري. أجب بالعربية بجملتين أو ثلاث فقط.\nالسؤال: ' + cleanText + '\nالوحدة: ' + (unit ? unit.name : '') + ' | الفئة: ' + catLabel + mastContext + '\nالطالب أجاب صحيحاً ✅\nاكتب تشجيعاً مخصصاً لمستواه + نصيحة ذهبية واحدة لتعميق الفهم.'
+    : 'أنت مساعد رياضيات لطالب بكالوريا جزائري. أجب بالعربية بشكل مختصر وعملي جداً.\nالسؤال: ' + cleanText + '\nالوحدة: ' + (unit ? unit.name : '') + ' | الفئة: ' + catLabel + mastContext + '\nالإجابة الصحيحة: ' + correctAns + '\n' + (currentQ && currentQ.explain ? 'الشرح: ' + currentQ.explain : '') + '\nالطالب أجاب خطأً ❌\nاكتب بالتنسيق:\n🔴 الخطأ الشائع: [جملة تشخّص الخطأ]\n📚 المفهوم: [شرح بسيط في جملتين]\n✅ الحل الصحيح: [خطوات مختصرة]\n💡 نصيحة: [جملة مخصصة لمستوى الطالب]';
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GEMINI_API_KEY,
       { method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:400,temperature:0.7}}) }
+        body: JSON.stringify({ contents:[{parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:350,temperature:0.75} }) }
     );
     const data = await res.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text||'';
-    if(!text) throw new Error('empty');
-    const fmt = text
-      .replace(/🔴 الخطأ الشائع:/g,'<div class="ai-section-title">🔴 الخطأ الشائع</div><div class="ai-section-body">')
-      .replace(/📚 المفهوم:/g,'</div><div class="ai-section-title">📚 المفهوم</div><div class="ai-section-body">')
-      .replace(/✅ خطوات الحل:/g,'</div><div class="ai-section-title">✅ خطوات الحل</div><div class="ai-section-body">')
-      .replace(/💡 نصيحة:/g,'</div><div class="ai-section-title">💡 نصيحة</div><div class="ai-section-body">')+'</div>';
-    aiLoading.style.display='none'; aiContent.style.display='block'; aiContent.innerHTML=fmt;
-    if(window.MathJax) MathJax.typesetPromise([aiContent]).catch(()=>{});
+    const text = data.candidates && data.candidates[0] ? data.candidates[0].content.parts[0].text : '';
+    if (!text) throw new Error('empty');
+    aiLoading.style.display = 'none';
+    aiContent.style.display = 'block';
+    var fmt = text
+      .replace(/🔴 الخطأ الشائع:/g, '<div class="ai-section-title">🔴 الخطأ الشائع</div><div class="ai-section-body">')
+      .replace(/📚 المفهوم:/g, '</div><div class="ai-section-title">📚 المفهوم</div><div class="ai-section-body">')
+      .replace(/✅ الحل الصحيح:/g, '</div><div class="ai-section-title">✅ الحل الصحيح</div><div class="ai-section-body">')
+      .replace(/✅ خطوات الحل:/g, '</div><div class="ai-section-title">✅ خطوات الحل</div><div class="ai-section-body">')
+      .replace(/💡 نصيحة:/g, '</div><div class="ai-section-title">💡 نصيحة</div><div class="ai-section-body">') + '</div>';
+    aiContent.innerHTML = fmt + buildAITags(isCorrect, mastPct, mastery.total);
+    if (window.MathJax) MathJax.typesetPromise([aiContent]).catch(function(){});
   } catch(e) {
-    aiLoading.style.display='none'; aiContent.style.display='block';
-    aiContent.innerHTML='<span style="color:var(--red);font-size:0.82rem">⚠️ تعذّر الاتصال بالذكاء الاصطناعي</span>';
+    aiLoading.style.display = 'none';
+    aiContent.style.display = 'block';
+    aiContent.innerHTML = buildLocalFallback(isCorrect, mastPct, mastery.total);
   }
 }
 
+function updateConceptHealthUI(mastPct, total) {
+  var fill = document.getElementById('chb-fill');
+  var pctEl = document.getElementById('chb-pct');
+  var stateEl = document.getElementById('chb-state');
+  if (!fill || !pctEl || !stateEl) return;
+  if (total === 0) {
+    fill.style.width = '0%'; pctEl.textContent = '—'; stateEl.textContent = 'جديد';
+    stateEl.style.cssText = 'background:rgba(255,255,255,0.05);color:var(--text3);font-size:0.68rem;padding:0.1rem 0.45rem;border-radius:50px;font-weight:700';
+    return;
+  }
+  var color = mastPct >= 80 ? 'var(--green)' : mastPct >= 50 ? 'var(--gold)' : 'var(--red)';
+  var label = mastPct >= 80 ? 'متقن ✓' : mastPct >= 50 ? 'جارٍ' : 'ضعيف';
+  var bg = mastPct >= 80 ? 'rgba(5,216,144,0.1)' : mastPct >= 50 ? 'rgba(240,180,41,0.1)' : 'rgba(240,69,74,0.1)';
+  fill.style.width = mastPct + '%';
+  fill.style.background = color;
+  pctEl.textContent = mastPct + '%';
+  pctEl.style.color = color;
+  stateEl.textContent = label;
+  stateEl.style.cssText = 'background:' + bg + ';color:' + color + ';font-size:0.68rem;padding:0.1rem 0.45rem;border-radius:50px;font-weight:700';
+}
+
+function updatePulseDots(history) {
+  var container = document.getElementById('pulse-dots');
+  if (!container) return;
+  var last10 = history.slice(-10);
+  var padded = [];
+  for (var i = 0; i < Math.max(0, 10-last10.length); i++) padded.push(null);
+  padded = padded.concat(last10);
+  container.innerHTML = '<span class="pulse-label">آخر 10</span>';
+  padded.forEach(function(v) {
+    var dot = document.createElement('span');
+    dot.className = 'pulse-dot ' + (v === null ? 'p-empty' : v === 1 ? 'p-correct' : 'p-wrong');
+    container.appendChild(dot);
+  });
+}
+
+function updateBACLive() {
+  var concepts = buildConceptMap();
+  if (!concepts.length) return;
+  var attempted = concepts.filter(function(c){ return c.total > 0; });
+  if (!attempted.length) return;
+  var newReadiness = Math.round(
+    concepts.reduce(function(s,c){
+      var score = c.state==='mastered' ? 100 : c.state==='learning' ? 62 : c.state==='weak' ? 22 : 0;
+      return s + score;
+    }, 0) / Math.max(1, concepts.length)
+  );
+  var fill = document.getElementById('bac-live-fill');
+  var valEl = document.getElementById('bac-live-val');
+  var deltaEl = document.getElementById('bac-live-delta');
+  if (!fill || !valEl) return;
+  var prev = parseInt(valEl.textContent) || 0;
+  var diff = newReadiness - prev;
+  var color = newReadiness >= 75 ? 'var(--green)' : newReadiness >= 50 ? 'var(--gold)' : 'var(--red)';
+  fill.style.width = newReadiness + '%';
+  fill.style.backgroundPosition = newReadiness >= 75 ? '0% 0' : newReadiness >= 50 ? '50% 0' : '100% 0';
+  valEl.textContent = newReadiness + '%';
+  valEl.style.color = color;
+  if (deltaEl && prev > 0 && diff !== 0) {
+    deltaEl.textContent = (diff > 0 ? '+' : '') + diff + '%';
+    deltaEl.style.color = diff > 0 ? 'var(--green)' : 'var(--red)';
+    setTimeout(function(){ deltaEl.textContent = ''; }, 3000);
+  }
+}
+
+function buildAITags(isCorrect, mastPct, total) {
+  if (total < 2) return '';
+  var tags = [];
+  if (!isCorrect && mastPct < 40) tags.push('<span class="ai-tag ai-tag-weak">⚠️ يحتاج مراجعة مكثفة</span>');
+  if (isCorrect && mastPct >= 80) tags.push('<span class="ai-tag ai-tag-ok">✅ مفهوم متقن</span>');
+  if (isCorrect && mastPct >= 60 && mastPct < 80) tags.push('<span class="ai-tag ai-tag-tip">📈 تقدم جيد</span>');
+  if (!isCorrect && currentQ) {
+    var catConf = CATEGORIES[currentQ.category || 'application'];
+    if (catConf) tags.push('<span class="ai-tag ai-tag-weak">' + catConf.icon + ' ' + catConf.label + '</span>');
+  }
+  return tags.length ? '<div class="ai-tag-row">' + tags.join('') + '</div>' : '';
+}
+
+function buildLocalFallback(isCorrect, mastPct, total) {
+  var correctAns = currentQ ? (currentQ.type==='mcq' ? (currentQ.opts ? currentQ.opts[currentQ.correct] : '') : currentQ.answer) : '';
+  if (isCorrect) {
+    var msg = mastPct >= 80 ? 'ممتاز! أنت تتقن هذا المفهوم (' + mastPct + '%). حاول التمارين الشاملة.' : 'إجابة صحيحة 🎉 — معدل إتقانك ' + mastPct + '%. واصل للوصول لـ 80%.';
+    return '<div class="ai-section-body">' + msg + '</div>' + buildAITags(true, mastPct, total);
+  }
+  return '<div class="ai-section-title">✅ الإجابة الصحيحة</div><div class="ai-section-body">' + (correctAns||'—') + '</div>'
+    + (currentQ && currentQ.explain ? '<div class="ai-section-title">📚 الشرح</div><div class="ai-section-body">' + currentQ.explain + '</div>' : '')
+    + '<div class="ai-section-body" style="margin-top:0.4rem;opacity:0.7;font-size:0.78rem">معدل إتقانك: ' + mastPct + '% — ' + (mastPct < 40 ? 'راجع المفهوم من البداية' : 'واصل التدريب') + '</div>'
+    + buildAITags(false, mastPct, total);
+}
 // ─── LEADERBOARD ───
 let lbMode = 'global';
 window.switchLB = function(mode, btn) {
@@ -2017,6 +2427,7 @@ window.doSignup = async function() {
       name, nameLower:name.toLowerCase(), email, role:'student',
       elo:1200, solved:0, correct:0, streak:0, bestElo:1200, dailyXp:0,
       catSolved:{ application:0, exercise:0, comprehensive:0 },
+      conceptMastery:{},
       friends:[], progress:{}, createdAt:new Date().toISOString()
     });
     document.getElementById('signup-success').textContent='🎉 مرحباً '+name+'!'; document.getElementById('signup-success').style.display='block';
@@ -2573,6 +2984,534 @@ function showAdminMsg(id, msg, type) {
   el.textContent=msg; el.className='form-msg '+type;
   setTimeout(()=>{ el.className='form-msg'; },4000);
 }
+
+
+// ═══════════════════════════════════════════════════
+//  ADAPTIVE LEARNING & AI ANALYSIS SYSTEM
+// ═══════════════════════════════════════════════════
+
+// ─── CONCEPT TRACKING STATE ───
+// conceptMastery: { [conceptKey]: { correct, total, lastSeen, trend } }
+let conceptMastery = {};
+let lessonQuestionLog = []; // log of {question, correct, category, timeSpent} for current lesson
+
+// ─── CONCEPT DEFINITIONS (derived from units/lessons) ───
+// These are auto-generated from the units structure
+function buildConceptMap() {
+  const concepts = [];
+  units.forEach((unit, ui) => {
+    const lessons = unit.lessons || [];
+    lessons.forEach((lesson, li) => {
+      const key = `${unit.id}::${lesson.id}`;
+      const mastery = conceptMastery[key] || { correct:0, total:0 };
+      const mastPct = mastery.total ? Math.round(mastery.correct / mastery.total * 100) : null;
+      let state = 'locked';
+      const progress = window._currentUser?.progress?.[unit.id] || {};
+      if (progress[lesson.id] === 'done') {
+        state = mastPct >= 80 ? 'mastered' : mastPct >= 50 ? 'learning' : 'weak';
+      } else if (li === 0 || progress[lessons[li-1]?.id] === 'done') {
+        state = mastery.total > 0 ? (mastPct >= 50 ? 'learning' : 'weak') : 'locked';
+        if (li === 0 && mastery.total === 0) state = 'locked'; // first lesson always accessible but show as locked til attempted
+        if (li === 0) state = mastery.total > 0 ? (mastPct >= 50 ? 'learning' : 'weak') : 'learning';
+      }
+      concepts.push({
+        key, unitId: unit.id, lessonId: lesson.id,
+        name: lesson.name, unitName: unit.name,
+        icon: lesson.icon || '📐', unitColor: unit.color || '#f0b429',
+        state, mastPct: mastPct ?? 0, correct: mastery.correct, total: mastery.total,
+        diff: lesson.diff || 'medium', ui, li,
+        catCounts: lesson.catCounts || {}
+      });
+    });
+  });
+  return concepts;
+}
+
+// ─── LOAD / SAVE CONCEPT MASTERY ───
+async function loadConceptMastery() {
+  if (!window._currentUser || !window._db || !window._fs) return;
+  try {
+    const { doc, getDoc } = window._fs;
+    const snap = await getDoc(doc(window._db, 'users', window._currentUser.uid));
+    if (snap.exists()) {
+      conceptMastery = snap.data().conceptMastery || {};
+    }
+  } catch(e) { console.warn('load mastery:', e); }
+}
+
+async function saveConceptMastery() {
+  if (!window._currentUser || !window._db || !window._fs) return;
+  try {
+    const { doc, updateDoc } = window._fs;
+    await updateDoc(doc(window._db, 'users', window._currentUser.uid), { conceptMastery });
+  } catch(e) { console.warn('save mastery:', e); }
+}
+
+// Called after each answer to update concept mastery
+function updateConceptMastery(isCorrect) {
+  const key = `${currentUnitId}::${currentLessonId}`;
+  if (!conceptMastery[key]) conceptMastery[key] = { correct: 0, total: 0, history: [] };
+  conceptMastery[key].total++;
+  if (isCorrect) conceptMastery[key].correct++;
+  conceptMastery[key].lastSeen = Date.now();
+  // Keep last 20 results for trend
+  if (!conceptMastery[key].history) conceptMastery[key].history = [];
+  conceptMastery[key].history.push(isCorrect ? 1 : 0);
+  if (conceptMastery[key].history.length > 20) conceptMastery[key].history.shift();
+  // Also log for this lesson session
+  lessonQuestionLog.push({
+    questionText: currentQ?.text?.substring(0, 80) || '',
+    category: currentQ?.category || 'application',
+    diff: currentQ?.diff || 'medium',
+    correct: isCorrect,
+    timeSpent: 120 - timeLeft
+  });
+}
+
+// ─── CONCEPT MAP RENDERING ───
+window.showPage = (function(originalShowPage) {
+  return function(name) {
+    originalShowPage(name);
+    if (name === 'map') {
+      renderConceptMap();
+      renderHomeWeakness();
+    }
+    if (name === 'home') {
+      renderHomeWeakness();
+    }
+  };
+})(window.showPage);
+
+function renderConceptMap() {
+  const concepts = buildConceptMap();
+  const container = document.getElementById('cn-nodes');
+  const svg = document.getElementById('cn-svg');
+  if (!container) return;
+
+  // Count stats
+  let nMastered=0, nLearning=0, nWeak=0, nLocked=0;
+  concepts.forEach(c => {
+    if(c.state==='mastered') nMastered++;
+    else if(c.state==='learning') nLearning++;
+    else if(c.state==='weak') nWeak++;
+    else nLocked++;
+  });
+  const setEl = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  setEl('map-stat-mastered', nMastered);
+  setEl('map-stat-learning', nLearning);
+  setEl('map-stat-weak', nWeak);
+  setEl('map-stat-locked', nLocked);
+
+  if (!concepts.length) {
+    container.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.8rem;color:var(--text2)"><div style="font-size:2.5rem">📚</div><div>أضف وحدات ودروساً من لوحة الإدارة</div></div>';
+    return;
+  }
+
+  // Layout: arrange by unit rows, lessons as columns
+  const unitGroups = {};
+  concepts.forEach(c => {
+    if (!unitGroups[c.unitId]) unitGroups[c.unitId] = [];
+    unitGroups[c.unitId].push(c);
+  });
+  const unitIds = Object.keys(unitGroups);
+  const W = container.offsetWidth || 600;
+  const H = Math.max(500, unitIds.length * 140);
+  container.style.height = H + 'px';
+  svg.style.height = H + 'px';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  container.innerHTML = '';
+  svg.innerHTML = '';
+
+  const positions = {};
+  unitIds.forEach((uid, row) => {
+    const lessons = unitGroups[uid];
+    const y = 80 + row * (H / unitIds.length);
+    lessons.forEach((c, col) => {
+      const totalCols = lessons.length;
+      const x = ((col + 0.5) / totalCols) * W;
+      positions[c.key] = { x, y };
+    });
+  });
+
+  // Draw SVG connector lines between sequential lessons
+  unitIds.forEach(uid => {
+    const lessons = unitGroups[uid];
+    for (let i = 1; i < lessons.length; i++) {
+      const prev = positions[lessons[i-1].key];
+      const curr = positions[lessons[i].key];
+      if (!prev || !curr) continue;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', prev.x); line.setAttribute('y1', prev.y);
+      line.setAttribute('x2', curr.x); line.setAttribute('y2', curr.y);
+      line.setAttribute('stroke', 'rgba(255,255,255,0.07)');
+      line.setAttribute('stroke-width', '1.5');
+      line.setAttribute('stroke-dasharray', '4,4');
+      svg.appendChild(line);
+    }
+  });
+
+  // Draw nodes
+  concepts.forEach(c => {
+    const pos = positions[c.key];
+    if (!pos) return;
+    const node = document.createElement('div');
+    node.className = `concept-node cn-${c.state}`;
+    node.style.left = pos.x + 'px';
+    node.style.top = pos.y + 'px';
+    node.onclick = () => showConceptDetail(c);
+    const scoreHTML = c.total > 0 ? `<span class="cn-score">${c.mastPct}%</span>` : '';
+    node.innerHTML = `
+      <div class="cn-circle">
+        ${scoreHTML}
+        <span>${c.icon}</span>
+      </div>
+      <div class="cn-label">${c.name.length > 12 ? c.name.substring(0,11)+'…' : c.name}</div>
+    `;
+    container.appendChild(node);
+  });
+}
+
+// ─── CONCEPT DETAIL PANEL ───
+function showConceptDetail(c) {
+  const panel = document.getElementById('concept-panel');
+  if (!panel) return;
+  const stateColors = { mastered: 'var(--green)', learning: 'var(--gold)', weak: 'var(--red)', locked: 'var(--text3)' };
+  const stateLabels = { mastered: '✅ متقن', learning: '📚 جارٍ التعلم', weak: '⚠️ يحتاج تركيزاً', locked: '🔒 مقفل' };
+  const color = stateColors[c.state] || 'var(--text2)';
+  const mastPct = c.mastPct;
+
+  // Ring SVG
+  const r = 42, circ = 2 * Math.PI * r;
+  const dash = (mastPct / 100) * circ;
+  const ringColor = c.state === 'mastered' ? '#05d890' : c.state === 'weak' ? '#f0454a' : '#f0b429';
+
+  const trend = conceptMastery[c.key]?.history || [];
+  const last5 = trend.slice(-5);
+  const trendStr = last5.map(v => v ? '✓' : '✗').join(' ') || '—';
+
+  const catCC = c.catCounts;
+  const catLine = [
+    catCC.application ? `🔵 ${catCC.application} تطبيق` : '',
+    catCC.exercise ? `🟡 ${catCC.exercise} تدريب` : '',
+    catCC.comprehensive ? `🔮 ${catCC.comprehensive} شامل` : ''
+  ].filter(Boolean).join(' · ') || '—';
+
+  const actionLabel = c.state === 'locked' ? 'مقفل — أكمل الدروس السابقة' :
+                      c.state === 'weak' ? '🔴 تدريب مكثف الآن' :
+                      c.state === 'mastered' ? '✅ مراجعة سريعة' : '▶ متابعة التدريب';
+  const actionCls = c.state === 'locked' ? 'locked-btn' : c.state === 'weak' ? 'weak-btn' : '';
+  const actionClick = c.state === 'locked' ? '' : `onclick="openLessonStartModal('${c.unitId}','${c.lessonId}','${c.name.replace(/'/g,"\'")}');document.getElementById('page-map').style.display='none'"`;
+
+  panel.innerHTML = `
+    <div class="cp-header">
+      <div class="cp-icon" style="background:${c.unitColor}18;color:${c.unitColor}">${c.icon}</div>
+      <div>
+        <div class="cp-title">${c.name}</div>
+        <div class="cp-subtitle">${c.unitName} · <span style="color:${color}">${stateLabels[c.state]}</span></div>
+      </div>
+    </div>
+    <div class="mastery-ring-wrap">
+      <div class="mastery-ring">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+          <circle cx="55" cy="55" r="${r}" fill="none" stroke="${ringColor}" stroke-width="8"
+            stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"
+            stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+        </svg>
+        <div class="mastery-ring-val">
+          <span class="mastery-pct" style="color:${color}">${c.total > 0 ? mastPct+'%' : '—'}</span>
+          <span class="mastery-lbl">إتقان</span>
+        </div>
+      </div>
+    </div>
+    <div class="cp-stats">
+      <div class="cp-stat">
+        <div class="cp-stat-val" style="color:var(--green)">${c.correct}</div>
+        <div class="cp-stat-lbl">إجابات صحيحة</div>
+      </div>
+      <div class="cp-stat">
+        <div class="cp-stat-val" style="color:var(--text2)">${c.total}</div>
+        <div class="cp-stat-lbl">إجمالي المحاولات</div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border-radius:9px;padding:0.6rem 0.8rem;margin-bottom:0.8rem;font-size:0.77rem;color:var(--text2)">
+      <div style="margin-bottom:0.25rem">آخر 5 محاولات: <span style="font-family:JetBrains Mono,monospace;letter-spacing:2px">${trendStr}</span></div>
+      <div>التمارين: <span style="color:var(--text)">${catLine}</span></div>
+    </div>
+    <button class="cp-action-btn ${actionCls}" ${actionClick}>${actionLabel}</button>
+    <button style="width:100%;background:none;border:1px solid rgba(255,255,255,0.07);color:var(--text2);padding:0.5rem;border-radius:9px;font-size:0.8rem;cursor:pointer;margin-top:0.5rem;font-family:IBM Plex Sans Arabic,sans-serif" onclick="openAIReport()">🤖 تحليل هذا المفهوم</button>
+  `;
+}
+
+// ─── HOME WEAKNESS WIDGET ───
+function renderHomeWeakness() {
+  const concepts = buildConceptMap();
+  const weakSection = document.getElementById('home-weakness-section');
+  if (!weakSection) return;
+  const weak = concepts.filter(c => c.state === 'weak' && c.total > 0)
+    .sort((a,b) => a.mastPct - b.mastPct).slice(0,4);
+  if (!weak.length && !window._currentUser) { weakSection.style.display = 'none'; return; }
+  weakSection.style.display = 'block';
+  const list = document.getElementById('home-weakness-list');
+  if (!list) return;
+  if (!weak.length) {
+    list.innerHTML = '<div style="color:var(--text2);font-size:0.82rem;padding:0.3rem 0">حلّ دروساً لاكتشاف نقاط ضعفك!</div>';
+    return;
+  }
+  list.innerHTML = weak.map(c => `
+    <div class="ww-item">
+      <span style="font-size:1rem">${c.icon}</span>
+      <span style="font-size:0.83rem;font-weight:600;flex:none;width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</span>
+      <div class="ww-bar-wrap"><div class="ww-bar" style="width:${c.mastPct}%"></div></div>
+      <span class="ww-pct">${c.mastPct}%</span>
+    </div>
+  `).join('');
+  // AI snippet
+  const snippetEl = document.getElementById('home-ai-snippet');
+  if (snippetEl && weak.length) {
+    snippetEl.textContent = `الأولوية: "${weak[0].name}" — معدل الإجابة الصحيحة ${weak[0].mastPct}% فقط`;
+  }
+}
+
+// ─── AI REPORT (GEMINI) ───
+window.openAIReport = async function() {
+  const overlay = document.getElementById('ai-report-overlay');
+  overlay.classList.add('open');
+  document.getElementById('report-date').textContent = new Date().toLocaleDateString('ar-DZ', {day:'numeric',month:'long',year:'numeric'});
+  const body = document.getElementById('ai-report-body');
+
+  // Show loading
+  body.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text2)">
+    <div class="ai-dots" style="justify-content:center;margin-bottom:1rem"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+    <div style="font-size:0.9rem;margin-bottom:0.4rem">جارٍ تحليل بياناتك...</div>
+    <div style="font-size:0.75rem;opacity:0.6">يستغرق هذا بضع ثوانٍ</div>
+  </div>`;
+
+  // Build context from concept mastery data
+  const concepts = buildConceptMap();
+  const weak = concepts.filter(c => c.state === 'weak' && c.total > 0).sort((a,b) => a.mastPct-b.mastPct);
+  const strong = concepts.filter(c => c.state === 'mastered').sort((a,b) => b.mastPct-a.mastPct);
+  const learning = concepts.filter(c => c.state === 'learning');
+  const totalAttempted = concepts.reduce((s,c) => s + c.total, 0);
+  const totalCorrect = concepts.reduce((s,c) => s + c.correct, 0);
+  const globalRate = totalAttempted ? Math.round(totalCorrect/totalAttempted*100) : 0;
+  const bacReadiness = Math.round(
+    (strong.length * 100 + learning.length * 60 + weak.length * 20) /
+    Math.max(1, concepts.filter(c=>c.total>0).length)
+  );
+
+  // Render structured report first (fast, no AI needed for structure)
+  renderReportStructure(body, { weak, strong, learning, globalRate, bacReadiness, totalAttempted });
+
+  // Then call Gemini for the AI narrative
+  if (GEMINI_API_KEY && GEMINI_API_KEY !== 'REPLACE_WITH_YOUR_GEMINI_KEY') {
+    fetchAINarrative(weak, strong, globalRate, bacReadiness);
+  }
+};
+
+function renderReportStructure(body, { weak, strong, learning, globalRate, bacReadiness, totalAttempted }) {
+  const bacColor = bacReadiness >= 80 ? 'var(--green)' : bacReadiness >= 60 ? 'var(--gold)' : 'var(--red)';
+  const daysLeft = Math.round((100-bacReadiness) * 2.5);
+
+  let weakHTML = weak.length ? weak.slice(0,4).map(c => {
+    const history = conceptMastery[c.key]?.history || [];
+    const errRate = 100 - c.mastPct;
+    return `<div class="weakness-item">
+      <div class="wi-icon">${c.icon}</div>
+      <div class="wi-body">
+        <div class="wi-title">${c.name}</div>
+        <div class="wi-detail">${c.unitName}</div>
+        <div class="wi-rate">معدل الخطأ: ${errRate}% · ${c.total} محاولة</div>
+      </div>
+    </div>`;
+  }).join('') : '<div style="color:var(--text2);font-size:0.83rem;padding:0.5rem">لا توجد نقاط ضعف محددة بعد — واصل التدريب!</div>';
+
+  let strongHTML = strong.length ? strong.slice(0,3).map(c =>
+    `<div class="strength-item">
+      <span class="si-icon">${c.icon}</span>
+      <span class="si-body">${c.name}</span>
+      <span class="si-rate">${c.mastPct}% ✓</span>
+    </div>`
+  ).join('') : '<div style="color:var(--text2);font-size:0.83rem;padding:0.5rem">لا مفاهيم متقنة بعد</div>';
+
+  // Study plan based on weak concepts
+  const planDays = weak.slice(0,3).map((c,i) =>
+    `<div class="sp-day">
+      <div class="sp-day-num">${i+1}</div>
+      <div class="sp-day-content"><strong style="color:var(--text)">${c.name}</strong> — ركّز على التطبيقات الأساسية وحلّ 10 تمارين على الأقل</div>
+    </div>`
+  );
+  if (!planDays.length) planDays.push(`<div class="sp-day"><div class="sp-day-num">1</div><div class="sp-day-content">أكمل الدروس المتاحة لبناء خطة دراسية مخصصة</div></div>`);
+
+  body.innerHTML = `
+    <!-- BAC Readiness -->
+    <div class="bac-readiness">
+      <div class="bac-label">جاهزية البكالوريا</div>
+      <div class="bac-score-big" style="background:linear-gradient(135deg,${bacColor},${bacColor}cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${bacReadiness}%</div>
+      <div class="bac-bar-wrap">
+        <div class="bac-bar-fill" id="bac-bar-fill" style="width:0%"></div>
+      </div>
+      <div class="bac-days">
+        ${bacReadiness >= 90 ? '🎉 أنت جاهز تقريباً للبكالوريا!' :
+          `تقدير: <strong>${daysLeft}</strong> يوم دراسي لبلوغ الجاهزية الكاملة`}
+      </div>
+      <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:0.8rem;font-size:0.75rem;color:var(--text2)">
+        <span>📊 ${totalAttempted} محاولة</span>
+        <span>✅ ${globalRate}% معدل نجاح</span>
+        <span>💪 ${strong.length} مفهوم متقن</span>
+      </div>
+    </div>
+
+    <!-- AI Narrative -->
+    <div class="ai-stream-wrap" id="ai-narrative-wrap">
+      <div class="ai-stream-label">🤖 <span>تشخيص الذكاء الاصطناعي</span></div>
+      <div class="ai-stream-text" id="ai-narrative-text">
+        <div class="ai-dots" style="margin:0.5rem 0"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- Weaknesses -->
+    <div style="font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.95rem;margin-bottom:0.7rem;display:flex;align-items:center;gap:0.4rem">
+      ⚠️ <span style="color:var(--red)">نقاط الضعف المكتشفة</span>
+    </div>
+    <div class="weakness-list">${weakHTML}</div>
+
+    <!-- Strengths -->
+    <div style="font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.95rem;margin-bottom:0.7rem;display:flex;align-items:center;gap:0.4rem">
+      💪 <span style="color:var(--green)">نقاط القوة</span>
+    </div>
+    <div class="strength-list">${strongHTML}</div>
+
+    <!-- Study Plan -->
+    <div class="study-plan">
+      <div class="sp-title">📅 خطة الدراسة المقترحة</div>
+      ${planDays.join('')}
+    </div>
+
+    <button onclick="closeAIReport()" style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--text2);padding:0.7rem;border-radius:10px;cursor:pointer;font-family:IBM Plex Sans Arabic,sans-serif;font-size:0.88rem;transition:all 0.2s" onmouseover="this.style.borderColor='rgba(240,180,41,0.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">إغلاق التقرير</button>
+  `;
+
+  // Animate BAC bar
+  setTimeout(() => {
+    const bar = document.getElementById('bac-bar-fill');
+    if (bar) bar.style.width = bacReadiness + '%';
+  }, 100);
+}
+
+async function fetchAINarrative(weak, strong, globalRate, bacReadiness) {
+  const weakNames = weak.slice(0,3).map(c => `${c.name} (${c.mastPct}%)`).join('، ');
+  const strongNames = strong.slice(0,3).map(c => c.name).join('، ');
+  const prompt = `أنت محلل تعليمي ذكي لمنصة Infinitum لتعليم الرياضيات لطلاب البكالوريا الجزائريين.
+
+بيانات الطالب:
+- معدل النجاح الإجمالي: ${globalRate}%
+- جاهزية البكالوريا: ${bacReadiness}%
+- نقاط الضعف: ${weakNames || 'لا توجد بعد'}
+- نقاط القوة: ${strongNames || 'لا توجد بعد'}
+
+اكتب تشخيصاً دقيقاً بـ 3-4 جمل بالعربية، مخصصاً لهذا الطالب تحديداً. كن صريحاً ومشجعاً في نفس الوقت. ركّز على ما يجب فعله الآن. لا تستخدم قوائم أو نقاط — فقرة واحدة متماسكة.`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ contents:[{parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:200,temperature:0.8} }) }
+    );
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!text) return;
+    // Typewriter effect
+    const el = document.getElementById('ai-narrative-text');
+    if (!el) return;
+    el.innerHTML = '<span class="ai-cursor"></span>';
+    let i = 0;
+    const cursor = el.querySelector('.ai-cursor');
+    const interval = setInterval(() => {
+      if (i >= text.length) { clearInterval(interval); if(cursor) cursor.remove(); return; }
+      el.insertBefore(document.createTextNode(text[i]), cursor);
+      i++;
+    }, 18);
+  } catch(e) {
+    const el = document.getElementById('ai-narrative-text');
+    if (el) el.innerHTML = '<span style="color:var(--text2);font-size:0.82rem">حلّ المزيد من التمارين لتفعيل التحليل الذكي.</span>';
+  }
+}
+
+window.closeAIReport = function() {
+  document.getElementById('ai-report-overlay').classList.remove('open');
+};
+
+// ─── LESSON POST-ANALYSIS (after each lesson) ───
+async function analyzeLessonPerformance() {
+  const el = document.getElementById('lesson-analysis-content');
+  if (!el || !lessonQuestionLog.length) return;
+
+  const correct = lessonQuestionLog.filter(q => q.correct).length;
+  const total = lessonQuestionLog.length;
+  const pct = Math.round(correct/total*100);
+
+  // Find which category had the most errors
+  const catErrors = {};
+  lessonQuestionLog.filter(q => !q.correct).forEach(q => {
+    catErrors[q.category] = (catErrors[q.category]||0)+1;
+  });
+  const worstCat = Object.entries(catErrors).sort((a,b)=>b[1]-a[1])[0];
+
+  // Fast local analysis (no API needed)
+  const avgTime = Math.round(lessonQuestionLog.reduce((s,q)=>s+q.timeSpent,0)/total);
+  let localInsight = '';
+  if (pct >= 90) localInsight = 'أداء ممتاز! المفهوم متقن بشكل جيد جداً.';
+  else if (pct >= 70) localInsight = `جيد — ركّز أكثر على ${worstCat ? CATEGORIES[worstCat[0]]?.label || worstCat[0] : 'الأخطاء المتكررة'}.`;
+  else if (pct >= 50) localInsight = `تحتاج مراجعة — معدل الصواب ${pct}%. راجع المفهوم الأساسي قبل المتابعة.`;
+  else localInsight = `معدل الخطأ مرتفع (${100-pct}%). أنصح بمراجعة شرح الدرس وإعادة المحاولة.`;
+
+  el.className = 'las-content';
+  el.innerHTML = `<span style="color:var(--text)">${localInsight}</span>
+    <div style="display:flex;gap:0.8rem;margin-top:0.6rem;flex-wrap:wrap">
+      ${Object.entries(catErrors).map(([cat,n]) =>
+        `<span class="cat-badge ${CATEGORIES[cat]?.cls||'cat-app'}" style="font-size:0.68rem">${CATEGORIES[cat]?.icon||''} ${n} خطأ</span>`
+      ).join('')}
+      <span style="font-size:0.72rem;color:var(--text3);margin-right:auto">متوسط الوقت: ${avgTime}ث</span>
+    </div>`;
+
+  // Background: call Gemini for deep analysis if API available
+  if (GEMINI_API_KEY && GEMINI_API_KEY !== 'REPLACE_WITH_YOUR_GEMINI_KEY' && pct < 80) {
+    deepAnalyzeWithAI(el);
+  }
+}
+
+async function deepAnalyzeWithAI(el) {
+  const errors = lessonQuestionLog.filter(q => !q.correct);
+  if (!errors.length) return;
+  const unit = units.find(u => u.id === currentUnitId);
+  const prompt = `أنت محلل تعليمي لطلاب البكالوريا الجزائريين. حلّل هذه الأخطاء في جملة واحدة مفيدة بالعربية:
+الدرس: ${currentLessonName} | الوحدة: ${unit?.name||''}
+عدد الأخطاء: ${errors.length} من ${lessonQuestionLog.length}
+أنواع الأخطاء: ${errors.map(e=>e.category).join(', ')}
+متوسط الوقت عند الخطأ: ${Math.round(errors.reduce((s,e)=>s+e.timeSpent,0)/errors.length)}ث
+اكتب جملة واحدة تشخيصية مع نصيحة عملية محددة جداً.`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ contents:[{parts:[{text:prompt}]}], generationConfig:{maxOutputTokens:120,temperature:0.7} }) }
+    );
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (text && el) {
+      const aiLine = document.createElement('div');
+      aiLine.style.cssText = 'margin-top:0.6rem;padding:0.55rem 0.8rem;background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.15);border-radius:8px;font-size:0.8rem;color:var(--purple);display:flex;gap:0.4rem;align-items:flex-start';
+      aiLine.innerHTML = `<span style="flex-shrink:0">🤖</span><span>${text}</span>`;
+      el.appendChild(aiLine);
+    }
+  } catch(e) {}
+}
+
+// ─── HOOKS APPLIED DIRECTLY ───
+
+// (Hooks applied directly to original functions above)
 
 // ─── INIT ───
 updateUI();
