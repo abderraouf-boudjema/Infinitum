@@ -2009,22 +2009,24 @@ let adminSection = 'overview';
 let adminCorrectOpt = 0;
 let adminSelectedCategory = 'application'; // default category for new questions
 
-window.openAdmin = function() {
+window.openAdmin = async function() {
   if(!window._isAdmin) return;
   document.getElementById('admin-page').classList.add('open');
-  renderAdminSection('overview');
+  await renderAdminSection('overview');
 };
 window.closeAdmin = function() { document.getElementById('admin-page').classList.remove('open'); };
 
-window.adminTab = function(section, el) {
+window.adminTab = async function(section, el) {
   adminSection = section;
   document.querySelectorAll('.admin-menu-item').forEach(i=>i.classList.remove('active'));
   el.classList.add('active');
-  renderAdminSection(section);
+  await renderAdminSection(section);
 };
 
 async function renderAdminSection(section) {
   const content = document.getElementById('admin-content');
+  // Show loading state
+  content.innerHTML = `<div style="display:flex;align-items:center;gap:0.8rem;padding:2rem;color:var(--text2);font-size:0.9rem"><div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div> جارٍ التحميل...</div>`;
 
   if(section==='overview') {
     let userCount=0, qCount=0, unitCount=0, catCounts={application:0,exercise:0,comprehensive:0};
@@ -2082,6 +2084,7 @@ async function renderAdminSection(section) {
   }
 
   else if(section==='units') {
+    await loadUnits();
     content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">🗂 الوحدات</div></div>
       <div class="form-msg" id="unit-msg"></div>
       <div class="form-card">
@@ -2105,6 +2108,7 @@ async function renderAdminSection(section) {
   }
 
   else if(section==='lessons') {
+    await loadUnits();
     const unitOpts = units.map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
     content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">📝 الدروس</div></div>
       <div class="form-msg" id="lesson-msg"></div>
@@ -2130,6 +2134,8 @@ async function renderAdminSection(section) {
   }
 
   else if(section==='questions') {
+    // Always reload units fresh before rendering this section
+    await loadUnits();
     const unitOpts = units.map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
     content.innerHTML = `<div class="admin-topbar"><div class="admin-page-title">❓ التمارين</div></div>
       <div class="form-msg" id="q-msg"></div>
